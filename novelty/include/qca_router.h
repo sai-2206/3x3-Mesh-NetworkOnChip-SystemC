@@ -147,6 +147,26 @@ private:
         int one_hop_first_choice = -1;
         std::size_t one_hop_best_credits = 0;
 
+        // Compute what v1.0 fixed-priority 1-hop West-First (EAST > NORTH > SOUTH > WEST)
+        // would choose so rci_detour_decisions accurately counts 2-hop / RCI deviations.
+        for (noc::Port candidate : DIRECTIONAL_PORTS) {
+            if (!route.contains(candidate)) {
+                continue;
+            }
+            const std::size_t output = static_cast<std::size_t>(candidate);
+            if (!reservations.can_start_head(output)) {
+                continue;
+            }
+            const std::size_t avail = credits[output].get_available_credits();
+            if (avail == 0) {
+                continue;
+            }
+            if (one_hop_first_choice < 0 || avail > one_hop_best_credits) {
+                one_hop_first_choice = static_cast<int>(output);
+                one_hop_best_credits = avail;
+            }
+        }
+
         const std::size_t start = static_cast<std::size_t>(cycle_count % 4ULL);
         for (std::size_t offset = 0; offset < 4; ++offset) {
             const noc::Port candidate = DIRECTIONAL_PORTS[(start + offset) % 4];
@@ -160,11 +180,6 @@ private:
             const std::size_t avail = credits[output].get_available_credits();
             if (avail == 0) {
                 continue;
-            }
-
-            if (one_hop_first_choice < 0 || avail > one_hop_best_credits) {
-                one_hop_first_choice = static_cast<int>(output);
-                one_hop_best_credits = avail;
             }
 
             const int rci = static_cast<int>(congestion_monitor.get_neighbor_rci(output));
