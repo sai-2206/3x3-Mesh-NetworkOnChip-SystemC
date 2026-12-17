@@ -52,8 +52,9 @@ jobs:
           cmake -S /tmp/systemc-3.0.2 -B /tmp/systemc-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=20 -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=/tmp/systemc
           cmake --build /tmp/systemc-build -j"$(nproc)"
           cmake --install /tmp/systemc-build
-      - name: Configure, build, and run portable QCA-WF SystemC testbench
-        run: |
-          SYSTEMC_ROOT=/tmp/systemc cmake -B build -DCMAKE_BUILD_TYPE=Release
-          cmake --build build --target noc_qca_novelty_tb
-          ./bin/noc_qca_novelty_tb --verify
+      - name: Configure CMake
+        run: SYSTEMC_ROOT=/tmp/systemc cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build noc_qca_novelty_tb
+        run: cmake --build build --target noc_qca_novelty_tb
+      - name: Run noc_qca_novelty_tb --verify
+        run: ./bin/noc_qca_novelty_tb --verify

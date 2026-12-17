@@ -112,9 +112,9 @@ std::vector<MixedPacketSpec> build_mixed_workload(unsigned seed, bool hotspot_mo
 
     std::vector<MixedPacketSpec> specs;
     uint16_t pid = 1;
-    for (uint64_t cycle = 0; cycle < 400; cycle += 4) {
+    for (uint64_t cycle = 0; cycle < 800; cycle += 4) {
         for (int src = 0; src < 9; ++src) {
-            if (prob(rng) > 0.22) continue;
+            if (prob(rng) > 0.25) continue;
             int dst = hotspot_mode ? 4 : dst_dist(rng);
             if (hotspot_mode && prob(rng) < 0.20) dst = dst_dist(rng);
             if (dst == src) dst = (src + 1) % 9;
@@ -303,7 +303,7 @@ int sc_main(int argc, char* argv[]) {
         sc_core::sc_start(30, sc_core::SC_NS);
         reset.write(false);
 
-        for (uint64_t cycle = 0; cycle < 3000; ++cycle) {
+        for (uint64_t cycle = 0; cycle < 8000; ++cycle) {
             xy_bench.step_io(cycle);
             wf_bench.step_io(cycle);
             qca_bench.step_io(cycle);
