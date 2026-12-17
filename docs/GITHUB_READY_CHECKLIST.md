@@ -31,6 +31,6 @@ git config user.email "kvnpsaidineshmuvvala@gmail.com"
 git add .
 git status
 git commit -m "3x3 Mesh Network-on-Chip using SystemC with QoS-aware and 2-hop congestion-aware adaptive routing"
-git remote add origin https://github.com/sai-2206/3x3-mesh-noc-systemc.git
+git remote add origin https://github.com/sai-2206/3x3-Mesh-NetworkOnChip-SystemC.git
 git push -u origin main
 ```
