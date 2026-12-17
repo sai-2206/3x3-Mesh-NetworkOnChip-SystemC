@@ -1,0 +1,12 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_mesh_waveform_demo
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/mesh_packet_transmission.vcd)
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/mesh_credit_flow_control.vcd)
+Received target flits: 4/4
+[PASS] 3x3 mesh packet waveform completed.
+[PASS] Mesh VCD files written to results/waveforms/.

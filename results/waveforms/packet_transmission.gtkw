@@ -1,0 +1,28 @@
+[size] 1400 850
+[timestart] 0
+[sst_width] 160
+[signals_width] 350
+@28
+SystemC.clk
+@28
+SystemC.reset
+@22
+SystemC.cycle[31:0]
+@28
+SystemC.input_valid
+@22
+SystemC.input_flit_type[31:0]
+@22
+SystemC.input_sequence[31:0]
+@22
+SystemC.input_packet_id[31:0]
+@28
+SystemC.output_valid
+@22
+SystemC.output_port[31:0]
+@22
+SystemC.output_flit_type[31:0]
+@22
+SystemC.output_sequence[31:0]
+@22
+SystemC.output_packet_id[31:0]

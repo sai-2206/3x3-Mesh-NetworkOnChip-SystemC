@@ -1,0 +1,11 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_fifo_smoke
+Starting SystemC FIFO test...
+[PASS] SystemC FIFO transferred custom Flit.
+Lower 64 bits : 1311768467463790320
+Upper 8 bits  : 171
+
+Info: /OSCI/SystemC: Simulation stopped by user.

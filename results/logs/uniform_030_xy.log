@@ -1,0 +1,84 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_noc_traffic_sweep
+Routing: XY
+Traffic: Uniform Random
+Injection probability: 0.3
+Random seed: 101
+Generation cycles: 500
+Packet length: 4
+Generated packets: 591
+Completed injection packets: 591
+Generated flits: 2364
+PE transmitted flits: 2364
+PE received flits: 2364
+Collected flits: 2364
+Drain cycles: 194
+[PASS] Traffic generator produced packets
+[PASS] Generator cutoff counters consistent
+[PASS] Network drained before timeout
+[PASS] All packets completely injected
+[PASS] All flit counts conserved
+Unique received packets: 591
+Complete packets: 591
+Incomplete packets: 0
+Missing packets: 0
+Received flits: 2364
+Duplicate flits: 0
+Invalid flits: 0
+Wrong-destination flits: 0
+Metadata errors: 0
+Packet-format errors: 0
+[PASS] All collected flits accepted and counted
+[PASS] Traffic payload and per-packet arrival order preserved
+[PASS] Every generated packet complete
+[PASS] Packet scoreboard reports PASS
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+Successful HEAD decisions: 1772
+Trace entries: 1772
+XY-equivalent decisions: 1772
+Adaptive alternative decisions: 0
+Credit-override decisions: 0
+Contention events: 197
+LOCAL selections: 591
+NORTH selections: 297
+EAST selections: 296
+SOUTH selections: 296
+WEST selections: 292
+[PASS] One trace entry per committed HEAD decision
+[PASS] Routing classifications account for HEAD transfers
+[PASS] XY makes no adaptive alternative decisions
+[PASS] One latency sample per packet
+[PASS] Latency instrumentation has no unmatched or pending events
+[PASS] Latency statistics match independently recomputed samples
+[PASS] Latency statistics positive and ordered
+Average latency: 24.022 cycles
+Minimum latency: 10 cycles
+Maximum latency: 75 cycles
+Median latency (P50): 20 cycles
+95th percentile latency (P95): 49 cycles
+99th percentile latency (P99): 66 cycles
+Standard deviation: 12.0136 cycles
+Average latency: 240.22 ns
+Total Passed: 34
+Total Failed: 0
+XY Uniform Random TEST: PASS

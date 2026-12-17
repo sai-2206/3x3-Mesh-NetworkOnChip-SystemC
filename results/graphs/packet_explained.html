@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>R6 to R4: router explanations</title>
+<style>body{margin:0;background:#edf2f7;font:18px system-ui;color:#183047}header{position:sticky;top:0;background:white;padding:15px 25px;border-bottom:1px solid #cbd5e1}select{font:inherit;padding:8px;margin:0 15px 0 5px}img{display:block;width:min(100%,1680px);margin:20px auto;background:white}p{margin:8px 0;font-size:15px}</style></head>
+<body><header><b>R6 -> R4 | one router at a time</b>
+<select id="mode"><option value="xy">XY</option><option value="west_first">West-First</option></select>
+<select id="router"><option value="r6">R6: LOCAL -> EAST</option><option value="r7">R7: WEST -> SOUTH</option><option value="r4">R4: NORTH -> LOCAL</option></select>
+<p>Read each flit row left to right. Both modes take the same path here because there is no background congestion. Generate both modes before switching.</p></header>
+<img id="diagram" alt="Router mechanism explanation">
+<script>function update(){document.getElementById('diagram').src='packet_explained_'+document.getElementById('mode').value+'_'+document.getElementById('router').value+'.png'}document.querySelectorAll('select').forEach(s=>s.onchange=update);update();</script></body></html>

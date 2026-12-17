@@ -1,0 +1,35 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: router_test
+
+===== ROUTER CORE TESTS =====
+
+[PASS] Router ID initialization
+[PASS] Local FIFO empty after reset
+[PASS] East output starts with four credits
+[PASS] East output is initially unreserved
+[PASS] Accept HEAD at LOCAL input
+[PASS] HEAD enters LOCAL FIFO
+[PASS] No transfer in ingress cycle
+[PASS] One flit forwarded in next cycle
+[PASS] East output becomes valid
+[PASS] Correct packet reaches EAST output
+[PASS] HEAD acquires EAST reservation
+[PASS] Packet HEAD forwarded EAST
+[PASS] Reservation held after HEAD
+[PASS] Packet BODY forwarded EAST
+[PASS] Reservation retained after BODY
+[PASS] Packet TAIL forwarded EAST
+[PASS] Reservation released after TAIL
+[PASS] Accept first contending HEAD
+[PASS] Accept second contending HEAD
+[PASS] Only one transfer wins EAST contention
+[PASS] Contended EAST output is valid
+[PASS] Winning packet reserves EAST output
+[PASS] Losing input remains buffered
+
+===== TEST SUMMARY =====
+Passed: 23
+Failed: 0

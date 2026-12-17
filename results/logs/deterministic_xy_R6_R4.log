@@ -1,0 +1,90 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: deterministic_routing_demo
+============================================================
+3x3 MESH NoC - FINAL DETERMINISTIC ROUTING DEMONSTRATION
+Routing mode: xy
+Source      : R6
+Destination : R4
+============================================================
+
+============================================================
+TEST 1: WEST-FIRST ROUTER-LEVEL CONGESTION FALLBACK
+============================================================
+
+[STEP 1] Generating EAST output congestion
+Router       : R6
+Destination  : R8
+Packet ID    : 256
+Packet flits : 4
+  Background flit 0 transferred EAST: PASS
+  Background flit 1 transferred EAST: PASS
+  Background flit 2 transferred EAST: PASS
+  Background flit 3 transferred EAST: PASS
+
+[STEP 1 RESULT]
+Background packet transfer : PASS
+EAST available credits     : 0
+SOUTH available credits    : 4
+EAST reservation released  : YES
+
+[STEP 2] Injecting target HEAD
+Source       : R6
+Destination  : R4
+Packet ID    : 66
+
+[STEP 2 RESULT]
+EAST credits before decision  : 0
+SOUTH credits before decision : 4
+Selected EAST                 : NO
+Selected SOUTH                : YES
+
+[WEST-FIRST CONGESTION FALLBACK VERIFICATION]
+XY preferred candidate       : EAST
+West-First SOUTH candidate   : LEGAL
+Actual selected output       : SOUTH
+West-First fallback          : PASS
+
+TEST 1: PASS
+
+============================================================
+TEST 2: END-TO-END SYSTEMC PACKET VERIFICATION
+============================================================
+Routing mode : xy
+Source       : R6
+Destination  : R4
+Packet ID    : 66
+Packet flits : 4
+
+[PACKET RECEPTION]
+Received flits: 4/4
+  flit[0] type=HEAD expected_type=HEAD seq=0 payload=0xa5000000 expected_payload=0xa5000000 qos=1 checks={encoding:PASS,metadata:PASS,type:PASS,payload:PASS,qos:PASS} integrity=PASS
+  flit[1] type=BODY expected_type=BODY seq=1 payload=0xa5000001 expected_payload=0xa5000001 qos=1 checks={encoding:PASS,metadata:PASS,type:PASS,payload:PASS,qos:PASS} integrity=PASS
+  flit[2] type=BODY expected_type=BODY seq=2 payload=0xa5000002 expected_payload=0xa5000002 qos=1 checks={encoding:PASS,metadata:PASS,type:PASS,payload:PASS,qos:PASS} integrity=PASS
+  flit[3] type=TAIL expected_type=TAIL seq=3 payload=0xa5000003 expected_payload=0xa5000003 qos=1 checks={encoding:PASS,metadata:PASS,type:PASS,payload:PASS,qos:PASS} integrity=PASS
+
+[COMMITTED HEAD ROUTING DECISIONS]
+  cycle=2 packet=66 router=R6 input=LOCAL candidates={EAST} credits={LOCAL=4 NORTH=4 EAST=4 SOUTH=4 WEST=4} selected=EAST next=R7 reason=XY-equivalent/tie-priority
+  cycle=5 packet=66 router=R7 input=WEST candidates={SOUTH} credits={LOCAL=4 NORTH=4 EAST=4 SOUTH=4 WEST=4} selected=SOUTH next=R4 reason=XY-equivalent/tie-priority
+  cycle=8 packet=66 router=R4 input=NORTH candidates={LOCAL} credits={LOCAL=4 NORTH=4 EAST=4 SOUTH=4 WEST=4} selected=LOCAL next=PE(destination) reason=XY-equivalent/tie-priority
+
+[END-TO-END VERIFICATION SUMMARY]
+Packet integrity : PASS
+HEAD route trace : PASS (3 committed decisions)
+Router errors    : 0
+PE errors        : 0
+Latency samples  : 1
+Latency monitor  : PASS
+
+TEST 2: PASS
+
+============================================================
+FINAL VERIFICATION SUMMARY
+============================================================
+West-First congestion test: PASS
+End-to-end packet test: PASS
+============================================================
+DETERMINISTIC ROUTING DEMO: PASS
+============================================================

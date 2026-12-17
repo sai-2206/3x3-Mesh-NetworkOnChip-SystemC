@@ -1,0 +1,4 @@
+PASS: 64 chronological transport events match the supplied detailed runs in time, flit, sequence and action.
+PASS: 120 sampled FIFO/credit fields and 6 routing snapshots preserved.
+PASS: stage/state column starts at column 26 and details at column 43.
+PASS: XY and West-First both receive 4/4 flits at 13 cycles; detailed and compact batch commands return zero.

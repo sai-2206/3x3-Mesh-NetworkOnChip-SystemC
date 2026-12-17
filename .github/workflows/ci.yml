@@ -1,0 +1,57 @@
+name: NoC CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  design-lock-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify frozen v1.0 design lock and 21 headers
+        shell: cmd
+        run: |
+          verify_design_lock.bat
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify_headers.ps1
+
+  novelty-python-and-waveform-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: pip install numpy matplotlib pytest
+      - name: Run QCA-WF novelty unit tests and benchmark verification
+        run: |
+          pytest -v novelty/tests/test_novelty.py
+          python novelty/sim/qca_noc_sim.py --verify
+
+  systemc-novelty-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools and SystemC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ libsystemc-dev || true
+      - name: Configure and build portable QCA-WF SystemC testbench (if SystemC available)
+        run: |
+          if [ -f /usr/include/systemc ] || [ -f /usr/include/systemc.h ]; then
+            cmake -B build -DCMAKE_BUILD_TYPE=Release
+            cmake --build build --target noc_qca_novelty_tb
+            ./bin/noc_qca_novelty_tb --verify
+          else
+            echo "libsystemc-dev not packaged in runner apt; building from source..."
+            curl -sL https://github.com/accellera-official/systemc/archive/refs/tags/3.0.0.tar.gz | tar xz
+            cmake -S systemc-3.0.0 -B systemc-build -DCMAKE_CXX_STANDARD=20 -DCMAKE_INSTALL_PREFIX=/tmp/systemc
+            cmake --build systemc-build -j"$(nproc)"
+            cmake --install systemc-build
+            SYSTEMC_ROOT=/tmp/systemc cmake -B build -DCMAKE_BUILD_TYPE=Release
+            cmake --build build --target noc_qca_novelty_tb
+            LD_LIBRARY_PATH=/tmp/systemc/lib ./bin/noc_qca_novelty_tb --verify
+          fi

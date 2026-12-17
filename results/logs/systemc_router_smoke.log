@@ -1,0 +1,21 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_router_smoke
+
+Starting clocked SystemC Router test...
+
+TEST 1: LOCAL packet forwarding
+[PASS] Four flits injected successfully.
+[PASS] All four flits exited through LOCAL output.
+[PASS] LOCAL packet data integrity verified.
+
+TEST 2: EAST directional forwarding
+[PASS] Four flits forwarded through EAST output.
+[PASS] EAST packet data integrity verified.
+[PASS] No router protocol errors.
+
+====================================
+ SYSTEMC ROUTER TESTS: PASS
+====================================

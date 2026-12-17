@@ -1,0 +1,7 @@
+case,status,exit_code,log
+single_uniform_p100_s101_xy,PASS,0,results/logs/single_uniform_p100_s101_xy.log
+single_uniform_p100_s101_west_first,PASS,0,results/logs/single_uniform_p100_s101_west_first.log
+single_hotspot_p100_s101_xy,PASS,0,results/logs/single_hotspot_p100_s101_xy.log
+single_hotspot_p100_s101_west_first,PASS,0,results/logs/single_hotspot_p100_s101_west_first.log
+single_transpose_p100_s101_xy,PASS,0,results/logs/single_transpose_p100_s101_xy.log
+single_transpose_p100_s101_west_first,PASS,0,results/logs/single_transpose_p100_s101_west_first.log

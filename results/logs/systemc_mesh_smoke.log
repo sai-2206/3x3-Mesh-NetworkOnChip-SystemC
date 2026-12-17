@@ -1,0 +1,46 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_mesh_smoke
+
+====================================
+ 3x3 MESH SYSTEMC SMOKE TEST
+====================================
+
+[PASS] All nine routers initialized.
+
+Injecting packet at R0...
+[PASS] Four flits injected into R0.
+
+Running 3x3 mesh simulation...
+
+Checking R8 LOCAL output...
+
+--- Packet Delivery ---
+Expected flits: 4
+Received flits: 4
+[PASS] All four flits received at R8.
+[PASS] Packet contents preserved.
+
+--- Link Credit Verification ---
+R0 output port 2 credits: 4/4
+R1 output port 2 credits: 4/4
+R2 output port 1 credits: 4/4
+R5 output port 1 credits: 4/4
+[PASS] All four route links restored their credits.
+
+--- Router Protocol Error Check ---
+R0 protocol errors: 0
+R1 protocol errors: 0
+R2 protocol errors: 0
+R3 protocol errors: 0
+R4 protocol errors: 0
+R5 protocol errors: 0
+R6 protocol errors: 0
+R7 protocol errors: 0
+R8 protocol errors: 0
+
+====================================
+ 3x3 MESH SYSTEMC TEST: PASS
+====================================

@@ -1,0 +1,29 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: router_adaptive_test
+
+====================================
+  ADAPTIVE ROUTING TESTS
+====================================
+
+[PASS] EAST and NORTH initially have equal credits
+[PASS] EAST wins equal-credit tie against NORTH
+[PASS] NORTH does not win equal-credit tie
+[PASS] First packet successfully forwarded EAST
+[PASS] Second packet successfully forwarded EAST
+[PASS] EAST credits exhausted
+[PASS] NORTH retains four credits
+[PASS] Adaptive routing selects NORTH with more credits
+[PASS] Adaptive routing avoids EAST with zero credits
+[PASS] NORTH reservation acquired after HEAD transfer
+
+====================================
+          TEST SUMMARY
+====================================
+Passed : 10
+Failed : 0
+Total  : 10
+
+ALL ADAPTIVE ROUTING TESTS PASSED!

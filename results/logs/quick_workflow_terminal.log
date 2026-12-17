@@ -1,0 +1,319 @@
+[PASS] All 21 include headers match the original ZIP byte for byte.
+Workflow mode: quick
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+[PASS] flit_test  (exit 0)
+[PASS] fifo_test  (exit 0)
+[PASS] routing_test  (exit 0)
+[PASS] arbiter_test  (exit 0)
+[PASS] crossbar_test  (exit 0)
+[PASS] reservation_test  (exit 0)
+[PASS] credit_cycle_test  (exit 0)
+[PASS] router_test  (exit 0)
+[PASS] router_reservation_test  (exit 0)
+[PASS] router_adaptive_test  (exit 0)
+[PASS] router_fifo_replacement_test  (exit 0)
+[PASS] processing_element_test  (exit 0)
+[PASS] systemc_backpressure_smoke  (exit 0)
+[PASS] systemc_multi_packet_smoke  (exit 0)
+[PASS] systemc_mesh_smoke  (exit 0)
+[PASS] deterministic_xy_R6_R4  (exit 0)
+[PASS] deterministic_west_first_R6_R4  (exit 0)
+
+Cases: 17  Passed: 17  Failed: 0
+Overall: PASS
+Detailed logs: results/logs
+
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+[PASS] single_uniform_p100_s101_xy  (exit 0)
+[PASS] single_uniform_p100_s101_west_first  (exit 0)
+[PASS] single_hotspot_p100_s101_xy  (exit 0)
+[PASS] single_hotspot_p100_s101_west_first  (exit 0)
+[PASS] single_transpose_p100_s101_xy  (exit 0)
+[PASS] single_transpose_p100_s101_west_first  (exit 0)
+
+Cases: 6  Passed: 6  Failed: 0
+Overall: PASS
+Detailed logs: results/logs
+
+
+SIX COMBINATIONS: p=0.1, seed=101, cycles=2000
+
+Traffic   Routing    packets Avg cycles P95 Drain
+-------   -------    ------- ---------- --- -----
+uniform   XY         1276    17.163     31  25   
+uniform   West-First 1276    17.174     30  25   
+hotspot   XY         1292    85.1656    205 5769 
+hotspot   West-First 1292    92.4706    205 5764 
+transpose XY         1292    17.1741    36  65   
+transpose West-First 1292    14.9102    36  27
+[PASS] Generated single_average_latency.png
+[PASS] Generated single_p95_latency.png
+[PASS] Generated single_drain_cycles.png
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+============================================================
+XY R6 -> R4 PACKET WALKTHROUGH
+============================================================
+R6=(0,2), R4=(1,1); displacement dx=+1, dy=-1.
+Packet 66: HEAD[0], BODY[1], BODY[2], TAIL[3].
+Clock 10 ns. No background traffic in this full-mesh experiment.
+XY: finish horizontal displacement before vertical displacement.
+LINK events below are successful FIFO-channel transfers.
+ACCEPT means the wrapper read the transport channel into input staging.
+STATE/HEAD observations are sampled after clock activity, not new pipeline stages.
+
+Packet rule: HEAD establishes each router's output reservation; BODY follows it; TAIL releases it.
+
+[t=30 ns] HEAD[0]     INJECT PE6 -> R6 LOCAL channel
+[sample t=35 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=4/4
+[sample t=35 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=4/4
+[sample t=35 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=4/4
+[t=40 ns] HEAD[0]     ACCEPT R6 LOCAL input staging
+[t=40 ns] BODY[1]     INJECT PE6 -> R6 LOCAL channel
+[sample t=45 ns] STATE R6 LOCAL FIFO=1/4; EAST credits=4/4
+[t=50 ns] BODY[1]     ACCEPT R6 LOCAL input staging
+[t=50 ns] BODY[2]     INJECT PE6 -> R6 LOCAL channel
+[sample t=55 ns] HEAD COMMIT R6 input=LOCAL legal={EAST} chosen=EAST candidate_credits={EAST:4} local_core_cycle=2
+[sample t=55 ns] STATE R6 LOCAL FIFO=1/4; EAST credits=3/4
+[t=60 ns] HEAD[0]     LINK R6 EAST -> R7 WEST
+[t=60 ns] BODY[2]     ACCEPT R6 LOCAL input staging
+[t=60 ns] TAIL[3]     INJECT PE6 -> R6 LOCAL channel
+[sample t=65 ns] STATE R6 LOCAL FIFO=1/4; EAST credits=2/4
+[t=70 ns] BODY[1]     LINK R6 EAST -> R7 WEST
+[t=70 ns] TAIL[3]     ACCEPT R6 LOCAL input staging
+[t=70 ns] HEAD[0]     ACCEPT R7 WEST input staging
+[sample t=75 ns] STATE R6 LOCAL FIFO=1/4; EAST credits=1/4
+[sample t=75 ns] STATE R7 WEST FIFO=1/4; SOUTH credits=4/4
+[t=80 ns] BODY[2]     LINK R6 EAST -> R7 WEST
+[t=80 ns] BODY[1]     ACCEPT R7 WEST input staging
+[sample t=85 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=0/4
+[sample t=85 ns] HEAD COMMIT R7 input=WEST legal={SOUTH} chosen=SOUTH candidate_credits={SOUTH:4} local_core_cycle=5
+[sample t=85 ns] STATE R7 WEST FIFO=1/4; SOUTH credits=3/4
+[t=90 ns] TAIL[3]     LINK R6 EAST -> R7 WEST
+[t=90 ns] HEAD[0]     LINK R7 SOUTH -> R4 NORTH
+[t=90 ns] BODY[2]     ACCEPT R7 WEST input staging
+[sample t=95 ns] STATE R7 WEST FIFO=1/4; SOUTH credits=2/4
+[t=100 ns] HEAD[0]     ACCEPT R4 NORTH input staging
+[t=100 ns] BODY[1]     LINK R7 SOUTH -> R4 NORTH
+[t=100 ns] TAIL[3]     ACCEPT R7 WEST input staging
+[sample t=105 ns] STATE R7 WEST FIFO=1/4; SOUTH credits=1/4
+[sample t=105 ns] STATE R4 NORTH FIFO=1/4; LOCAL credits=4/4
+[t=110 ns] BODY[1]     ACCEPT R4 NORTH input staging
+[t=110 ns] BODY[2]     LINK R7 SOUTH -> R4 NORTH
+[sample t=115 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=1/4
+[sample t=115 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=0/4
+[sample t=115 ns] HEAD COMMIT R4 input=NORTH legal={LOCAL} chosen=LOCAL candidate_credits={LOCAL:4} local_core_cycle=8
+[sample t=115 ns] STATE R4 NORTH FIFO=1/4; LOCAL credits=3/4
+[t=120 ns] HEAD[0]     EJECT R4 LOCAL -> PE4
+[t=120 ns] BODY[2]     ACCEPT R4 NORTH input staging
+[t=120 ns] TAIL[3]     LINK R7 SOUTH -> R4 NORTH
+[sample t=125 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=2/4
+[sample t=125 ns] STATE R4 NORTH FIFO=1/4; LOCAL credits=2/4
+[t=130 ns] BODY[1]     EJECT R4 LOCAL -> PE4
+[t=130 ns] TAIL[3]     ACCEPT R4 NORTH input staging
+[t=130 ns] HEAD[0]     DELIVER PE4 -> receive FIFO
+[sample t=135 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=3/4
+[sample t=135 ns] STATE R4 NORTH FIFO=1/4; LOCAL credits=1/4
+[t=140 ns] BODY[2]     EJECT R4 LOCAL -> PE4
+[t=140 ns] BODY[1]     DELIVER PE4 -> receive FIFO
+[sample t=145 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=4/4
+[sample t=145 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=1/4
+[sample t=145 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=0/4
+[t=150 ns] TAIL[3]     EJECT R4 LOCAL -> PE4
+[t=150 ns] BODY[2]     DELIVER PE4 -> receive FIFO
+[sample t=155 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=2/4
+[t=160 ns] TAIL[3]     DELIVER PE4 -> receive FIFO
+[sample t=165 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=3/4
+[sample t=165 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=1/4
+[sample t=175 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=4/4
+[sample t=175 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=2/4
+[sample t=185 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=3/4
+[sample t=195 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=4/4
+[PASS] seq=0 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=1 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=2 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=3 complete 72-bit encoding, payload, QoS and order
+
+ACTUAL SUCCESSFUL CHANNEL PATH
+  HEAD[0] INJECT PE6 -> R6 LOCAL channel @30 ns | LINK R6 EAST -> R7 WEST @60 ns | LINK R7 SOUTH -> R4 NORTH @90 ns | EJECT R4 LOCAL -> PE4 @120 ns | 
+  BODY[1] INJECT PE6 -> R6 LOCAL channel @40 ns | LINK R6 EAST -> R7 WEST @70 ns | LINK R7 SOUTH -> R4 NORTH @100 ns | EJECT R4 LOCAL -> PE4 @130 ns | 
+  BODY[2] INJECT PE6 -> R6 LOCAL channel @50 ns | LINK R6 EAST -> R7 WEST @80 ns | LINK R7 SOUTH -> R4 NORTH @110 ns | EJECT R4 LOCAL -> PE4 @140 ns | 
+  TAIL[3] INJECT PE6 -> R6 LOCAL channel @60 ns | LINK R6 EAST -> R7 WEST @90 ns | LINK R7 SOUTH -> R4 NORTH @120 ns | EJECT R4 LOCAL -> PE4 @150 ns | 
+Received 4/4 flits; packet latency=13 cycles.
+[PASS] Full-mesh packet path, delivery, integrity and protocol checks
+
+CONTROLLED ROUTER-ONLY CREDIT EXPERIMENT (separate from full-mesh delivery)
+  Background seq=0 -> EAST; available EAST credits=3
+  Background seq=1 -> EAST; available EAST credits=2
+  Background seq=2 -> EAST; available EAST credits=1
+  Background seq=3 -> EAST; available EAST credits=0
+  Background TAIL released EAST reservation. Downstream dequeues are withheld.
+  Target HEAD: R6 -> R4. EAST credits=0; SOUTH credits=4.
+  XY: EAST is the only legal output -> WAIT. HEAD remains queued; no credit.
+[PASS] Controlled credit experiment
+
+============================================================
+WEST-FIRST R6 -> R4 PACKET WALKTHROUGH
+============================================================
+R6=(0,2), R4=(1,1); displacement dx=+1, dy=-1.
+Packet 66: HEAD[0], BODY[1], BODY[2], TAIL[3].
+Clock 10 ns. No background traffic in this full-mesh experiment.
+West-First: obey legal turns, then use the highest-credit eligible output.
+At R6, EAST and SOUTH are legal; equal credits use EAST tie priority.
+LINK events below are successful FIFO-channel transfers.
+ACCEPT means the wrapper read the transport channel into input staging.
+STATE/HEAD observations are sampled after clock activity, not new pipeline stages.
+
+Packet rule: HEAD establishes each router's output reservation; BODY follows it; TAIL releases it.
+
+[t=30 ns] HEAD[0]     INJECT PE6 -> R6 LOCAL channel
+[sample t=35 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=4/4
+[sample t=35 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=4/4
+[sample t=35 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=4/4
+[t=40 ns] HEAD[0]     ACCEPT R6 LOCAL input staging
+[t=40 ns] BODY[1]     INJECT PE6 -> R6 LOCAL channel
+[sample t=45 ns] STATE R6 LOCAL FIFO=1/4; EAST credits=4/4
+[t=50 ns] BODY[1]     ACCEPT R6 LOCAL input staging
+[t=50 ns] BODY[2]     INJECT PE6 -> R6 LOCAL channel
+[sample t=55 ns] HEAD COMMIT R6 input=LOCAL legal={EAST,SOUTH} chosen=EAST candidate_credits={EAST:4,SOUTH:4} local_core_cycle=2
+[sample t=55 ns] STATE R6 LOCAL FIFO=1/4; EAST credits=3/4
+[t=60 ns] HEAD[0]     LINK R6 EAST -> R7 WEST
+[t=60 ns] BODY[2]     ACCEPT R6 LOCAL input staging
+[t=60 ns] TAIL[3]     INJECT PE6 -> R6 LOCAL channel
+[sample t=65 ns] STATE R6 LOCAL FIFO=1/4; EAST credits=2/4
+[t=70 ns] BODY[1]     LINK R6 EAST -> R7 WEST
+[t=70 ns] TAIL[3]     ACCEPT R6 LOCAL input staging
+[t=70 ns] HEAD[0]     ACCEPT R7 WEST input staging
+[sample t=75 ns] STATE R6 LOCAL FIFO=1/4; EAST credits=1/4
+[sample t=75 ns] STATE R7 WEST FIFO=1/4; SOUTH credits=4/4
+[t=80 ns] BODY[2]     LINK R6 EAST -> R7 WEST
+[t=80 ns] BODY[1]     ACCEPT R7 WEST input staging
+[sample t=85 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=0/4
+[sample t=85 ns] HEAD COMMIT R7 input=WEST legal={SOUTH} chosen=SOUTH candidate_credits={SOUTH:4} local_core_cycle=5
+[sample t=85 ns] STATE R7 WEST FIFO=1/4; SOUTH credits=3/4
+[t=90 ns] TAIL[3]     LINK R6 EAST -> R7 WEST
+[t=90 ns] HEAD[0]     LINK R7 SOUTH -> R4 NORTH
+[t=90 ns] BODY[2]     ACCEPT R7 WEST input staging
+[sample t=95 ns] STATE R7 WEST FIFO=1/4; SOUTH credits=2/4
+[t=100 ns] HEAD[0]     ACCEPT R4 NORTH input staging
+[t=100 ns] BODY[1]     LINK R7 SOUTH -> R4 NORTH
+[t=100 ns] TAIL[3]     ACCEPT R7 WEST input staging
+[sample t=105 ns] STATE R7 WEST FIFO=1/4; SOUTH credits=1/4
+[sample t=105 ns] STATE R4 NORTH FIFO=1/4; LOCAL credits=4/4
+[t=110 ns] BODY[1]     ACCEPT R4 NORTH input staging
+[t=110 ns] BODY[2]     LINK R7 SOUTH -> R4 NORTH
+[sample t=115 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=1/4
+[sample t=115 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=0/4
+[sample t=115 ns] HEAD COMMIT R4 input=NORTH legal={LOCAL} chosen=LOCAL candidate_credits={LOCAL:4} local_core_cycle=8
+[sample t=115 ns] STATE R4 NORTH FIFO=1/4; LOCAL credits=3/4
+[t=120 ns] HEAD[0]     EJECT R4 LOCAL -> PE4
+[t=120 ns] BODY[2]     ACCEPT R4 NORTH input staging
+[t=120 ns] TAIL[3]     LINK R7 SOUTH -> R4 NORTH
+[sample t=125 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=2/4
+[sample t=125 ns] STATE R4 NORTH FIFO=1/4; LOCAL credits=2/4
+[t=130 ns] BODY[1]     EJECT R4 LOCAL -> PE4
+[t=130 ns] TAIL[3]     ACCEPT R4 NORTH input staging
+[t=130 ns] HEAD[0]     DELIVER PE4 -> receive FIFO
+[sample t=135 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=3/4
+[sample t=135 ns] STATE R4 NORTH FIFO=1/4; LOCAL credits=1/4
+[t=140 ns] BODY[2]     EJECT R4 LOCAL -> PE4
+[t=140 ns] BODY[1]     DELIVER PE4 -> receive FIFO
+[sample t=145 ns] STATE R6 LOCAL FIFO=0/4; EAST credits=4/4
+[sample t=145 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=1/4
+[sample t=145 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=0/4
+[t=150 ns] TAIL[3]     EJECT R4 LOCAL -> PE4
+[t=150 ns] BODY[2]     DELIVER PE4 -> receive FIFO
+[sample t=155 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=2/4
+[t=160 ns] TAIL[3]     DELIVER PE4 -> receive FIFO
+[sample t=165 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=3/4
+[sample t=165 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=1/4
+[sample t=175 ns] STATE R7 WEST FIFO=0/4; SOUTH credits=4/4
+[sample t=175 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=2/4
+[sample t=185 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=3/4
+[sample t=195 ns] STATE R4 NORTH FIFO=0/4; LOCAL credits=4/4
+[PASS] seq=0 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=1 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=2 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=3 complete 72-bit encoding, payload, QoS and order
+
+ACTUAL SUCCESSFUL CHANNEL PATH
+  HEAD[0] INJECT PE6 -> R6 LOCAL channel @30 ns | LINK R6 EAST -> R7 WEST @60 ns | LINK R7 SOUTH -> R4 NORTH @90 ns | EJECT R4 LOCAL -> PE4 @120 ns | 
+  BODY[1] INJECT PE6 -> R6 LOCAL channel @40 ns | LINK R6 EAST -> R7 WEST @70 ns | LINK R7 SOUTH -> R4 NORTH @100 ns | EJECT R4 LOCAL -> PE4 @130 ns | 
+  BODY[2] INJECT PE6 -> R6 LOCAL channel @50 ns | LINK R6 EAST -> R7 WEST @80 ns | LINK R7 SOUTH -> R4 NORTH @110 ns | EJECT R4 LOCAL -> PE4 @140 ns | 
+  TAIL[3] INJECT PE6 -> R6 LOCAL channel @60 ns | LINK R6 EAST -> R7 WEST @90 ns | LINK R7 SOUTH -> R4 NORTH @120 ns | EJECT R4 LOCAL -> PE4 @150 ns | 
+Received 4/4 flits; packet latency=13 cycles.
+[PASS] Full-mesh packet path, delivery, integrity and protocol checks
+
+CONTROLLED ROUTER-ONLY CREDIT EXPERIMENT (separate from full-mesh delivery)
+  Background seq=0 -> EAST; available EAST credits=3
+  Background seq=1 -> EAST; available EAST credits=2
+  Background seq=2 -> EAST; available EAST credits=1
+  Background seq=3 -> EAST; available EAST credits=0
+  Background TAIL released EAST reservation. Downstream dequeues are withheld.
+  Target HEAD: R6 -> R4. EAST credits=0; SOUTH credits=4.
+  West-First: legal outputs {EAST,SOUTH} -> SOUTH transfers the HEAD.
+  This verifies a legal credit-aware alternative, not end-to-end congested delivery.
+[PASS] Controlled credit experiment
+
+PACKET WALKTHROUGH OVERALL: PASS
+
+Walkthrough log: C:\Users\thali\OneDrive\Desktop\Soc_proj\Codex\NoC_Consolidated\results\logs\packet_walkthrough_both.log
+Generating traces with systemc_mesh_waveform_demo ...
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_mesh_waveform_demo
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/mesh_packet_transmission.vcd)
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/mesh_credit_flow_control.vcd)
+Received target flits: 4/4
+[PASS] 3x3 mesh packet waveform completed.
+[PASS] Mesh VCD files written to results/waveforms/.
+
+Generating traces with systemc_waveform_demo ...
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_waveform_demo
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/packet_transmission.vcd)
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/credit_flow_control.vcd)
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/congestion_routing.vcd)
+[WAVEFORM] Starting SystemC RouterCore trace experiment.
+[PASS] Background packet exhausted EAST credits.
+[PASS] Target HEAD selected SOUTH while EAST had zero credits.
+[PASS] EAST credits returned through the registered pipeline.
+[PASS] Router waveform experiment completed.
+
+Info: /OSCI/SystemC: Simulation stopped by user.
+[PASS] VCD files written to results/waveforms/.
+
+
+[PASS] Five VCD traces generated in results\waveforms.
+[PASS] All five original VCD traces match (creation date excluded).
+Run .\open_waveforms.bat to display the three main GTKWave views.
+[PASS] All 21 include headers match the original ZIP byte for byte.
+
+Completed. CSV and PNG graphs: C:\Users\thali\OneDrive\Desktop\Soc_proj\Codex\NoC_Consolidated\results\graphs

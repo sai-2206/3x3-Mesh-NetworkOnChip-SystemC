@@ -1,0 +1,1258 @@
+[
+  {
+    "case": "arbiter_test",
+    "metrics": []
+  },
+  {
+    "case": "credit_cycle_test",
+    "metrics": []
+  },
+  {
+    "case": "credit_test",
+    "metrics": []
+  },
+  {
+    "case": "crossbar_test",
+    "metrics": []
+  },
+  {
+    "case": "fifo_test",
+    "metrics": []
+  },
+  {
+    "case": "flit_test",
+    "metrics": []
+  },
+  {
+    "case": "processing_element_test",
+    "metrics": []
+  },
+  {
+    "case": "reservation_test",
+    "metrics": []
+  },
+  {
+    "case": "router_adaptive_test",
+    "metrics": []
+  },
+  {
+    "case": "router_fifo_replacement_test",
+    "metrics": []
+  },
+  {
+    "case": "router_reservation_test",
+    "metrics": []
+  },
+  {
+    "case": "router_test",
+    "metrics": []
+  },
+  {
+    "case": "routing_test",
+    "metrics": []
+  },
+  {
+    "case": "systemc_backpressure_smoke",
+    "metrics": []
+  },
+  {
+    "case": "systemc_fifo_smoke",
+    "metrics": []
+  },
+  {
+    "case": "systemc_mesh_smoke",
+    "metrics": []
+  },
+  {
+    "case": "systemc_mesh_waveform_demo",
+    "metrics": []
+  },
+  {
+    "case": "systemc_multi_packet_smoke",
+    "metrics": []
+  },
+  {
+    "case": "systemc_noc_smoke",
+    "metrics": []
+  },
+  {
+    "case": "systemc_noc_traffic_test",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "176"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "176"
+      }
+    ]
+  },
+  {
+    "case": "systemc_noc_west_first_hotspot_latency",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "614"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "82.8242"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "181"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "435"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "21"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "290"
+      }
+    ]
+  },
+  {
+    "case": "systemc_noc_west_first_hotspot_test",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "614"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "435"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "21"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "290"
+      }
+    ]
+  },
+  {
+    "case": "systemc_noc_west_first_test",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "176"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "176"
+      }
+    ]
+  },
+  {
+    "case": "systemc_noc_west_first_transpose_test",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "182"
+      }
+    ]
+  },
+  {
+    "case": "systemc_noc_xy_hotspot_baseline",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "616"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "435"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "227"
+      }
+    ]
+  },
+  {
+    "case": "systemc_noc_xy_hotspot_latency",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "616"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "78.1099"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "193"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "435"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "227"
+      }
+    ]
+  },
+  {
+    "case": "systemc_router_smoke",
+    "metrics": []
+  },
+  {
+    "case": "systemc_router_test",
+    "metrics": []
+  },
+  {
+    "case": "systemc_test",
+    "metrics": []
+  },
+  {
+    "case": "systemc_traffic_generator_test",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "18"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "72"
+      }
+    ]
+  },
+  {
+    "case": "systemc_two_router_smoke",
+    "metrics": []
+  },
+  {
+    "case": "systemc_waveform_demo",
+    "metrics": []
+  },
+  {
+    "case": "traffic_generator_test",
+    "metrics": []
+  },
+  {
+    "case": "deterministic_xy_R6_R4",
+    "metrics": []
+  },
+  {
+    "case": "deterministic_xy_R0_R8",
+    "metrics": []
+  },
+  {
+    "case": "deterministic_xy_R8_R0",
+    "metrics": []
+  },
+  {
+    "case": "deterministic_xy_R4_R4",
+    "metrics": []
+  },
+  {
+    "case": "systemc_noc_uniform_random_latency_xy",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "23"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "17.3535"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "33"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "952"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "44"
+      }
+    ]
+  },
+  {
+    "case": "systemc_noc_uniform_random_latency_010_xy",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "23"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "17.3535"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "33"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "952"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "44"
+      }
+    ]
+  },
+  {
+    "case": "uniform_010_xy",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "23"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "17.3535"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "33"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "952"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "44"
+      }
+    ]
+  },
+  {
+    "case": "uniform_020_xy",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "505"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "2020"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "505"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "2020"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "148"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "23.5069"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "48"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "1517"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "174"
+      }
+    ]
+  },
+  {
+    "case": "uniform_030_xy",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "591"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "2364"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "591"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "2364"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "194"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "24.022"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "49"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "1772"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "197"
+      }
+    ]
+  },
+  {
+    "case": "transpose_xy",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "13"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "13.8407"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "25"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "516"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "12"
+      }
+    ]
+  },
+  {
+    "case": "hotspot_xy",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "616"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "78.1099"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "193"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "435"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "227"
+      }
+    ]
+  },
+  {
+    "case": "deterministic_west_first_R6_R4",
+    "metrics": []
+  },
+  {
+    "case": "deterministic_west_first_R0_R8",
+    "metrics": []
+  },
+  {
+    "case": "deterministic_west_first_R8_R0",
+    "metrics": []
+  },
+  {
+    "case": "deterministic_west_first_R4_R4",
+    "metrics": []
+  },
+  {
+    "case": "systemc_noc_uniform_random_latency_west_first",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "20"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "16.5669"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "27"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "952"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "33"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "11"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "34"
+      }
+    ]
+  },
+  {
+    "case": "systemc_noc_uniform_random_latency_010_west_first",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "20"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "16.5669"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "27"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "952"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "33"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "11"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "34"
+      }
+    ]
+  },
+  {
+    "case": "uniform_010_west_first",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "314"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "1256"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "20"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "16.5669"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "27"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "952"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "33"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "11"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "34"
+      }
+    ]
+  },
+  {
+    "case": "uniform_020_west_first",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "505"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "2020"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "505"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "2020"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "223"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "25.6871"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "58"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "1516"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "64"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "8"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "213"
+      }
+    ]
+  },
+  {
+    "case": "uniform_030_west_first",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "570"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "2280"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "570"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "2280"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "275"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "26.8456"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "63"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "1702"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "80"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "2"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "245"
+      }
+    ]
+  },
+  {
+    "case": "transpose_west_first",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "13"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "13.4451"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "23"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "516"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "20"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "5"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "10"
+      }
+    ]
+  },
+  {
+    "case": "hotspot_west_first",
+    "metrics": [
+      {
+        "name": "packets",
+        "pattern": "^Generated packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "generated_flits",
+        "pattern": "^Generated flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "complete_packets",
+        "pattern": "^Complete packets: (\\d+)",
+        "value": "182"
+      },
+      {
+        "name": "collected_flits",
+        "pattern": "^Collected flits: (\\d+)",
+        "value": "728"
+      },
+      {
+        "name": "drain_cycles",
+        "pattern": "^Drain cycles: (\\d+)",
+        "value": "614"
+      },
+      {
+        "name": "average_latency_cycles",
+        "pattern": "^Average latency: ([\\d.]+) cycles",
+        "value": "82.8242"
+      },
+      {
+        "name": "p95_latency_cycles",
+        "pattern": "^95th percentile latency \\(P95\\): ([\\d.]+) cycles",
+        "value": "181"
+      },
+      {
+        "name": "head_decisions",
+        "pattern": "^Successful HEAD decisions: (\\d+)",
+        "value": "435"
+      },
+      {
+        "name": "adaptive_decisions",
+        "pattern": "^Adaptive alternative decisions: (\\d+)",
+        "value": "21"
+      },
+      {
+        "name": "credit_overrides",
+        "pattern": "^Credit-override decisions: (\\d+)",
+        "value": "0"
+      },
+      {
+        "name": "contention_events",
+        "pattern": "^Contention events: (\\d+)",
+        "value": "290"
+      }
+    ]
+  },
+  {
+    "case": "fixed_manifest_comparison",
+    "metrics": []
+  }
+]

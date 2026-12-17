@@ -1,0 +1,94 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+Routing: WEST-FIRST
+Traffic: Transpose
+Injection probability: 0.02
+Random seed: 202
+Generation cycles: 2000
+Packet length: 4
+[PASS] Traffic manifest CSV written
+Manifest packets: 331
+Manifest flits: 1324
+Manifest replay cycles: 2000
+Manifest FNV-1a hash: 0x783a6f1fc9513d9f
+Manifest local packets: 125
+Mean minimal hops: 1.63142
+Generated packets: 331
+Completed injection packets: 331
+Generated flits: 1324
+PE transmitted flits: 1324
+PE received flits: 1324
+Collected flits: 1324
+Drain cycles: 10
+Manifest scheduled flits: 1324
+Manifest FIFO-forward backpressure events: 0
+[PASS] All manifest events scheduled
+[PASS] Replayed flits match manifest
+[PASS] Packet count matches independent manifest
+[PASS] Generator cutoff counters consistent
+[PASS] Network drained before timeout
+[PASS] All packets completely injected
+[PASS] All flit counts conserved
+Unique received packets: 331
+Complete packets: 331
+Incomplete packets: 0
+Missing packets: 0
+Received flits: 1324
+Duplicate flits: 0
+Invalid flits: 0
+Wrong-destination flits: 0
+Metadata errors: 0
+Packet-format errors: 0
+[PASS] All collected flits accepted and counted
+[PASS] Traffic payload and per-packet arrival order preserved
+[PASS] Every generated packet complete
+[PASS] Packet scoreboard reports PASS
+[PASS] Received packet metadata matches manifest
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+Successful HEAD decisions: 871
+Trace entries: 871
+XY-equivalent decisions: 854
+Adaptive alternative decisions: 17
+Credit-override decisions: 5
+Contention events: 0
+LOCAL selections: 331
+NORTH selections: 130
+EAST selections: 140
+SOUTH selections: 140
+WEST selections: 130
+[PASS] One trace entry per committed HEAD decision
+[PASS] Routing classifications account for HEAD transfers
+[PASS] One latency sample per packet
+[PASS] Latency instrumentation has no unmatched or pending events
+[PASS] Latency statistics match independently recomputed samples
+[PASS] Latency statistics positive and ordered
+Average latency: 12.0393 cycles
+Minimum latency: 7 cycles
+Maximum latency: 24 cycles
+Median latency (P50): 13 cycles
+95th percentile latency (P95): 19 cycles
+99th percentile latency (P99): 20 cycles
+Standard deviation: 4.52068 cycles
+Average latency: 120.393 ns
+Total Passed: 37
+Total Failed: 0
+WEST-FIRST Transpose TEST: PASS

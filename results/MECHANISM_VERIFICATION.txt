@@ -1,0 +1,6 @@
+PASS: both routing modes, 4/4 flits, 13-cycle latency, no failure markers.
+PASS: 76 declared signals per VCD; all saved-layout signal paths resolve.
+PASS: each reconstructed request/grant/crossbar/credit-send pulse matches checked transfer timing.
+PASS: HEAD acquires and TAIL releases reservations at each router; correct route outputs and legal masks.
+PASS: each measured sampled-credit history is 4,3,2,1,0,1,2,3,4.
+PASS: original 21 include headers verified unchanged during build.

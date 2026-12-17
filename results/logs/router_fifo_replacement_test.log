@@ -1,0 +1,31 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: router_fifo_replacement_test
+
+====================================
+  FULL FIFO REPLACEMENT TESTS
+====================================
+
+[PASS] Four-flit packet successfully forwarded EAST
+[PASS] All EAST credits consumed
+[PASS] Four waiting packet flits accepted
+[PASS] LOCAL FIFO reaches full capacity
+[PASS] Blocked HEAD remains in full FIFO
+[PASS] Replacement flit accepted into ingress staging
+[PASS] Downstream dequeue notification accepted
+[PASS] Credit not returned immediately
+[PASS] One EAST credit restored
+[PASS] Waiting HEAD forwarded EAST
+[PASS] Replacement flit accepted in same tick
+[PASS] FIFO remains full after replacement
+
+====================================
+          TEST SUMMARY
+====================================
+Passed : 12
+Failed : 0
+Total  : 12
+
+ALL FIFO REPLACEMENT TESTS PASSED!

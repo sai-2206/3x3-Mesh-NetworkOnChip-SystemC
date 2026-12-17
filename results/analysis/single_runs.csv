@@ -1,0 +1,7 @@
+traffic_pattern,injection_probability,seed,generation_cycles,routing_mode,manifest_hash,packets,flits,average_latency_cycles,p95_latency_cycles,drain_cycles,manifest_backpressure_events,local_packets,mean_minimal_hops,log
+uniform,0.1,101,2000,XY,0x58c788310786e7eb,1276,5104,17.163,31,25,0,0,2.01489,results/logs/single_uniform_p100_s101_xy.log
+uniform,0.1,101,2000,West-First,0x58c788310786e7eb,1276,5104,17.174,30,25,0,0,2.01489,results/logs/single_uniform_p100_s101_west_first.log
+hotspot,0.1,101,2000,XY,0xf838e6ec887f95af,1292,5168,85.1656,205,5769,46510,128,1.35449,results/logs/single_hotspot_p100_s101_xy.log
+hotspot,0.1,101,2000,West-First,0xf838e6ec887f95af,1292,5168,92.4706,205,5764,46324,128,1.35449,results/logs/single_hotspot_p100_s101_west_first.log
+transpose,0.1,101,2000,XY,0x21f51ff6ae7058a,1292,5168,17.1741,36,65,0,420,1.80495,results/logs/single_transpose_p100_s101_xy.log
+transpose,0.1,101,2000,West-First,0x21f51ff6ae7058a,1292,5168,14.9102,36,27,0,420,1.80495,results/logs/single_transpose_p100_s101_west_first.log

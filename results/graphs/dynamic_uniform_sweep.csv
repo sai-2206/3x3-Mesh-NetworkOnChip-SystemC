@@ -1,0 +1,7 @@
+﻿"injection_probability","routing_mode","completed_packets","average_latency_cycles","p95_latency_cycles","drain_cycles","comparison_note"
+"0.1","XY","314","17.3535","33","23","Packet counts match; offered schedules not independently checked"
+"0.1","West-First","314","16.5669","27","20","Packet counts match; offered schedules not independently checked"
+"0.2","XY","505","23.5069","48","148","Packet counts match; offered schedules not independently checked"
+"0.2","West-First","505","25.6871","58","223","Packet counts match; offered schedules not independently checked"
+"0.3","XY","591","24.022","49","194","Packet counts differ; exploratory only"
+"0.3","West-First","570","26.8456","63","275","Packet counts differ; exploratory only"

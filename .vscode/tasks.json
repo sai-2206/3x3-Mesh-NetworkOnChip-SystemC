@@ -1,0 +1,249 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "NoC: paragraph packet explanation",
+      "type": "shell",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "packet_demo.bat",
+        "-Explain"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: chronological packet timeline",
+      "type": "shell",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "packet_demo.bat",
+        "-Timeline"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: aligned compact packet walkthrough",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "packet_demo.bat",
+        "-Compact"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: six-combination single-setting analysis",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "run_analysis.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: quick verification and evaluator demo",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "run_all.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "NoC: full historical regression",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "run_full.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: optional multi-seed multi-load study",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "run_analysis.bat",
+        "-Extended"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: evaluator packet walkthrough both modes",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "packet_demo.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: evaluator packet walkthrough XY",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "packet_demo.bat",
+        "-Routing",
+        "xy"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: evaluator packet walkthrough West-First",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "packet_demo.bat",
+        "-Routing",
+        "west_first"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: build only",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "build.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: regenerate waveforms",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "generate_waveforms.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: open all three main GTKWave views",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "open_waveforms.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: GTKWave packet transmission",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "open_waveforms.bat",
+        "mesh_packet"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: GTKWave credit flow",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "open_waveforms.bat",
+        "mesh_credit"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NoC: GTKWave congestion routing",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": [
+        "/d",
+        "/c",
+        "open_waveforms.bat",
+        "congestion"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: reservation_test
+
+====================================
+  OUTPUT RESERVATION TESTS
+====================================
+
+[PASS] EAST output initially free
+[PASS] EAST output initially unreserved
+[PASS] HEAD can start on free output
+[PASS] BODY cannot continue without reservation
+[PASS] HEAD successfully acquires EAST output
+[PASS] EAST output becomes reserved
+[PASS] EAST output is no longer free
+[PASS] Correct input and packet own EAST output
+[PASS] Another HEAD cannot start on reserved output
+[PASS] Another input cannot acquire reserved output
+[PASS] Different input cannot continue reserved packet
+[PASS] Same input with wrong packet ID cannot continue
+[PASS] Correct BODY can continue using reservation
+[PASS] Correct TAIL can use reservation before transfer
+[PASS] Reservation remains active before TAIL transfer
+[PASS] Matching TAIL releases EAST output
+[PASS] EAST output becomes free after release
+[PASS] EAST output is no longer reserved
+[PASS] Previous packet no longer owns EAST output
+[PASS] Second packet acquires EAST output
+[PASS] Wrong input cannot release reservation
+[PASS] Wrong packet ID cannot release reservation
+[PASS] Reservation remains after incorrect release
+[PASS] Correct owner successfully releases reservation
+[PASS] LOCAL output independently acquired
+[PASS] NORTH output independently acquired
+[PASS] EAST output independently acquired
+[PASS] SOUTH output independently acquired
+[PASS] WEST output independently acquired
+[PASS] All five output reservations coexist
+[PASS] Invalid output index rejected
+[PASS] Invalid input index rejected
+[PASS] Invalid output release rejected
+[PASS] Invalid output is not reported reserved
+[PASS] Reset clears all output reservations
+[PASS] HEAD can start after reset
+
+====================================
+          TEST SUMMARY
+====================================
+Passed : 36
+Failed : 0
+Total  : 36
+
+ALL RESERVATION TESTS PASSED!

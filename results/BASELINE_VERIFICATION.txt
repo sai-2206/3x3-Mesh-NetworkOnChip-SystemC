@@ -1,0 +1,8 @@
+﻿PASS: 57 top-level scenario jobs; zero failed jobs.
+PASS: fixed_manifest_comparison.csv matches every original numerical field and identity field.
+PASS: dynamic_uniform_sweep.csv matches every original numerical field and identity field.
+PASS: all five generated VCD traces match the originals after excluding creation date and normalizing line endings.
+PASS: seven PNG comparison graphs generated.
+PASS: nine extended-study graphs generated; sixteen legacy/extended PNGs, with single-setting graphs separate.
+PASS: all 21 headers match the original ZIP SHA256 manifest.
+The top-level suite includes a legacy manifest comparison and a separate six-combination study.

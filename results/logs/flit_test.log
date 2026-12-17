@@ -1,0 +1,50 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: flit_test
+
+====================================
+       72-BIT FLIT TESTBENCH
+====================================
+
+[PASS] HEAD flit is valid
+[PASS] HEAD type extraction
+[PASS] HEAD packet ID extraction
+[PASS] HEAD source extraction
+[PASS] HEAD destination extraction
+[PASS] HEAD sequence extraction
+[PASS] HEAD QoS extraction
+[PASS] HEAD payload extraction
+[PASS] BODY flit is valid
+[PASS] BODY type extraction
+[PASS] BODY packet ID extraction
+[PASS] BODY source extraction
+[PASS] BODY destination extraction
+[PASS] BODY sequence extraction
+[PASS] BODY QoS extraction
+[PASS] BODY payload extraction
+[PASS] TAIL flit is valid
+[PASS] TAIL type extraction
+[PASS] TAIL sequence extraction
+[PASS] TAIL QoS extraction
+[PASS] Maximum payload extraction
+[PASS] Maximum packet ID
+[PASS] Maximum source router ID
+[PASS] Maximum destination router ID
+[PASS] Reject invalid source router ID
+[PASS] Reject invalid destination router ID
+[PASS] Reject HEAD with nonzero sequence
+[PASS] Reject BODY with zero sequence
+[PASS] Reject invalid flit type
+[PASS] Reject flit with nonzero reserved bits
+[PASS] Verify field isolation
+
+====================================
+TEST SUMMARY
+====================================
+Tests passed : 31
+Tests failed : 0
+
+RESULT: ALL TESTS PASSED
+====================================

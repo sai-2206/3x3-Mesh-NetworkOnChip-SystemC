@@ -1,0 +1,774 @@
+$version Observed, sampled and explicitly inferred packet mechanisms $end
+$comment inferred signals are code-based reconstructions, not internal hardware probes; pulses mark events for 1 ns $end
+$timescale 1 ns $end
+$scope module packet $end
+$var wire 1 s0 clk $end
+$var wire 1 s1 reset $end
+$var wire 1 s2 routing_mode_0XY_1WestFirst $end
+$scope module r6 $end
+$var wire 1 s3 observed_input_FIFO_to_staging $end
+$var wire 2 s4 observed_input_sequence $end
+$var wire 2 s5 observed_input_type_0HEAD_1BODY_2TAIL $end
+$var wire 3 s6 sampled_LOCAL_FIFO_occupancy $end
+$var wire 3 s7 sampled_EAST_credits $end
+$var wire 1 s8 sampled_returned_credit_available $end
+$var wire 1 s9 sampled_HEAD_route_commit $end
+$var wire 3 s10 sampled_output_0L_1N_2E_3S_4W $end
+$var wire 5 s11 sampled_legal_mask_1L_2N_4E_8S_16W $end
+$var wire 1 s12 inferred_enter_core_FIFO $end
+$var wire 1 s13 inferred_HEAD_routing $end
+$var wire 1 s14 inferred_output_request $end
+$var wire 1 s15 inferred_arbiter_grant $end
+$var wire 1 s16 inferred_crossbar_transfer $end
+$var wire 2 s17 inferred_crossbar_sequence $end
+$var wire 2 s18 inferred_crossbar_type_0HEAD_1BODY_2TAIL $end
+$var wire 1 s19 inferred_output_reserved $end
+$var wire 1 s20 inferred_HEAD_acquires_reservation $end
+$var wire 1 s21 inferred_TAIL_releases_reservation $end
+$var wire 1 s22 inferred_spend_downstream_credit $end
+$var wire 1 s23 inferred_return_upstream_credit_queued $end
+$var wire 1 s24 observed_EAST_channel_write $end
+$var wire 2 s25 observed_output_sequence $end
+$upscope $end
+$scope module r7 $end
+$var wire 1 s26 observed_input_FIFO_to_staging $end
+$var wire 2 s27 observed_input_sequence $end
+$var wire 2 s28 observed_input_type_0HEAD_1BODY_2TAIL $end
+$var wire 3 s29 sampled_WEST_FIFO_occupancy $end
+$var wire 3 s30 sampled_SOUTH_credits $end
+$var wire 1 s31 sampled_returned_credit_available $end
+$var wire 1 s32 sampled_HEAD_route_commit $end
+$var wire 3 s33 sampled_output_0L_1N_2E_3S_4W $end
+$var wire 5 s34 sampled_legal_mask_1L_2N_4E_8S_16W $end
+$var wire 1 s35 inferred_enter_core_FIFO $end
+$var wire 1 s36 inferred_HEAD_routing $end
+$var wire 1 s37 inferred_output_request $end
+$var wire 1 s38 inferred_arbiter_grant $end
+$var wire 1 s39 inferred_crossbar_transfer $end
+$var wire 2 s40 inferred_crossbar_sequence $end
+$var wire 2 s41 inferred_crossbar_type_0HEAD_1BODY_2TAIL $end
+$var wire 1 s42 inferred_output_reserved $end
+$var wire 1 s43 inferred_HEAD_acquires_reservation $end
+$var wire 1 s44 inferred_TAIL_releases_reservation $end
+$var wire 1 s45 inferred_spend_downstream_credit $end
+$var wire 1 s46 inferred_return_upstream_credit_queued $end
+$var wire 1 s47 observed_SOUTH_channel_write $end
+$var wire 2 s48 observed_output_sequence $end
+$upscope $end
+$scope module r4 $end
+$var wire 1 s49 observed_input_FIFO_to_staging $end
+$var wire 2 s50 observed_input_sequence $end
+$var wire 2 s51 observed_input_type_0HEAD_1BODY_2TAIL $end
+$var wire 3 s52 sampled_NORTH_FIFO_occupancy $end
+$var wire 3 s53 sampled_LOCAL_credits $end
+$var wire 1 s54 sampled_returned_credit_available $end
+$var wire 1 s55 sampled_HEAD_route_commit $end
+$var wire 3 s56 sampled_output_0L_1N_2E_3S_4W $end
+$var wire 5 s57 sampled_legal_mask_1L_2N_4E_8S_16W $end
+$var wire 1 s58 inferred_enter_core_FIFO $end
+$var wire 1 s59 inferred_HEAD_routing $end
+$var wire 1 s60 inferred_output_request $end
+$var wire 1 s61 inferred_arbiter_grant $end
+$var wire 1 s62 inferred_crossbar_transfer $end
+$var wire 2 s63 inferred_crossbar_sequence $end
+$var wire 2 s64 inferred_crossbar_type_0HEAD_1BODY_2TAIL $end
+$var wire 1 s65 inferred_output_reserved $end
+$var wire 1 s66 inferred_HEAD_acquires_reservation $end
+$var wire 1 s67 inferred_TAIL_releases_reservation $end
+$var wire 1 s68 inferred_spend_downstream_credit $end
+$var wire 1 s69 inferred_return_upstream_credit_queued $end
+$var wire 1 s70 observed_LOCAL_channel_write $end
+$var wire 2 s71 observed_output_sequence $end
+$upscope $end
+$scope module pe $end
+$var wire 1 s72 observed_PE6_injection $end
+$var wire 2 s73 observed_PE6_sequence $end
+$var wire 1 s74 observed_PE4_delivery $end
+$var wire 2 s75 observed_PE4_sequence $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+1s0
+1s1
+0s2
+0s3
+bxx s4
+bxx s5
+bxxx s6
+bxxx s7
+0s8
+0s9
+bxxx s10
+bxxxxx s11
+0s12
+0s13
+0s14
+0s15
+0s16
+bxx s17
+bxx s18
+0s19
+0s20
+0s21
+0s22
+0s23
+0s24
+bxx s25
+0s26
+bxx s27
+bxx s28
+bxxx s29
+bxxx s30
+0s31
+0s32
+bxxx s33
+bxxxxx s34
+0s35
+0s36
+0s37
+0s38
+0s39
+bxx s40
+bxx s41
+0s42
+0s43
+0s44
+0s45
+0s46
+0s47
+bxx s48
+0s49
+bxx s50
+bxx s51
+bxxx s52
+bxxx s53
+0s54
+0s55
+bxxx s56
+bxxxxx s57
+0s58
+0s59
+0s60
+0s61
+0s62
+bxx s63
+bxx s64
+0s65
+0s66
+0s67
+0s68
+0s69
+0s70
+bxx s71
+0s72
+bxx s73
+0s74
+bxx s75
+#1
+#2
+#3
+#4
+#5
+0s0
+#6
+#7
+#8
+#9
+#10
+1s0
+#11
+#12
+#13
+#14
+#15
+0s0
+#16
+#17
+#18
+#19
+#20
+1s0
+#21
+#22
+#23
+#24
+#25
+0s0
+#26
+#27
+#28
+#29
+#30
+1s0
+0s1
+1s72
+b00 s73
+#31
+0s72
+#32
+#33
+#34
+#35
+0s0
+b000 s6
+b100 s7
+b000 s29
+b100 s30
+b000 s52
+b100 s53
+#36
+#37
+#38
+#39
+#40
+1s0
+1s3
+b00 s4
+b00 s5
+1s12
+1s72
+b01 s73
+#41
+0s3
+0s12
+0s72
+#42
+#43
+#44
+#45
+0s0
+b001 s6
+#46
+#47
+#48
+#49
+#50
+1s0
+1s3
+b01 s4
+b01 s5
+1s12
+1s13
+1s14
+1s15
+1s16
+b00 s17
+b00 s18
+1s19
+1s20
+1s22
+1s23
+1s72
+b10 s73
+#51
+0s3
+0s12
+0s13
+0s14
+0s15
+0s16
+0s20
+0s22
+0s23
+0s72
+#52
+#53
+#54
+#55
+0s0
+b011 s7
+1s9
+b010 s10
+b00100 s11
+#56
+0s9
+#57
+#58
+#59
+#60
+1s0
+1s3
+b10 s4
+1s12
+1s14
+1s15
+1s16
+b01 s17
+b01 s18
+1s22
+1s23
+1s24
+b00 s25
+1s72
+b11 s73
+#61
+0s3
+0s12
+0s14
+0s15
+0s16
+0s22
+0s23
+0s24
+0s72
+#62
+#63
+#64
+#65
+0s0
+b010 s7
+#66
+#67
+#68
+#69
+#70
+1s0
+1s3
+b11 s4
+b10 s5
+1s12
+1s14
+1s15
+1s16
+b10 s17
+1s22
+1s23
+1s24
+b01 s25
+1s26
+b00 s27
+b00 s28
+1s35
+#71
+0s3
+0s12
+0s14
+0s15
+0s16
+0s22
+0s23
+0s24
+0s26
+0s35
+#72
+#73
+#74
+#75
+0s0
+b001 s7
+b001 s29
+#76
+#77
+#78
+#79
+#80
+1s0
+1s14
+1s15
+1s16
+b11 s17
+b10 s18
+0s19
+1s21
+1s22
+1s23
+1s24
+b10 s25
+1s26
+b01 s27
+b01 s28
+1s35
+1s36
+1s37
+1s38
+1s39
+b00 s40
+b00 s41
+1s42
+1s43
+1s45
+1s46
+#81
+0s14
+0s15
+0s16
+0s21
+0s22
+0s23
+0s24
+0s26
+0s35
+0s36
+0s37
+0s38
+0s39
+0s43
+0s45
+0s46
+#82
+#83
+#84
+#85
+0s0
+b000 s6
+b000 s7
+b011 s30
+1s32
+b011 s33
+b01000 s34
+#86
+0s32
+#87
+#88
+#89
+#90
+1s0
+1s24
+b11 s25
+1s26
+b10 s27
+1s35
+1s37
+1s38
+1s39
+b01 s40
+b01 s41
+1s45
+1s46
+1s47
+b00 s48
+#91
+0s24
+0s26
+0s35
+0s37
+0s38
+0s39
+0s45
+0s46
+0s47
+#92
+#93
+#94
+#95
+0s0
+b010 s30
+#96
+#97
+#98
+#99
+#100
+1s0
+1s26
+b11 s27
+b10 s28
+1s35
+1s37
+1s38
+1s39
+b10 s40
+1s45
+1s46
+1s47
+b01 s48
+1s49
+b00 s50
+b00 s51
+1s58
+#101
+0s26
+0s35
+0s37
+0s38
+0s39
+0s45
+0s46
+0s47
+0s49
+0s58
+#102
+#103
+#104
+#105
+0s0
+b001 s30
+b001 s52
+#106
+#107
+#108
+#109
+#110
+1s0
+1s37
+1s38
+1s39
+b11 s40
+b10 s41
+0s42
+1s44
+1s45
+1s46
+1s47
+b10 s48
+1s49
+b01 s50
+b01 s51
+1s58
+1s59
+1s60
+1s61
+1s62
+b00 s63
+b00 s64
+1s65
+1s66
+1s68
+1s69
+#111
+0s37
+0s38
+0s39
+0s44
+0s45
+0s46
+0s47
+0s49
+0s58
+0s59
+0s60
+0s61
+0s62
+0s66
+0s68
+0s69
+#112
+#113
+#114
+#115
+0s0
+b001 s7
+1s8
+b000 s29
+b000 s30
+b011 s53
+1s55
+b000 s56
+b00001 s57
+#116
+0s8
+0s55
+#117
+#118
+#119
+#120
+1s0
+1s47
+b11 s48
+1s49
+b10 s50
+1s58
+1s60
+1s61
+1s62
+b01 s63
+b01 s64
+1s68
+1s69
+1s70
+b00 s71
+#121
+0s47
+0s49
+0s58
+0s60
+0s61
+0s62
+0s68
+0s69
+0s70
+#122
+#123
+#124
+#125
+0s0
+b010 s7
+1s8
+b010 s53
+#126
+0s8
+#127
+#128
+#129
+#130
+1s0
+1s49
+b11 s50
+b10 s51
+1s58
+1s60
+1s61
+1s62
+b10 s63
+1s68
+1s69
+1s70
+b01 s71
+1s74
+b00 s75
+#131
+0s49
+0s58
+0s60
+0s61
+0s62
+0s68
+0s69
+0s70
+0s74
+#132
+#133
+#134
+#135
+0s0
+b011 s7
+1s8
+b001 s53
+#136
+0s8
+#137
+#138
+#139
+#140
+1s0
+1s60
+1s61
+1s62
+b11 s63
+b10 s64
+0s65
+1s67
+1s68
+1s69
+1s70
+b10 s71
+1s74
+b01 s75
+#141
+0s60
+0s61
+0s62
+0s67
+0s68
+0s69
+0s70
+0s74
+#142
+#143
+#144
+#145
+0s0
+b100 s7
+1s8
+b001 s30
+1s31
+b000 s52
+b000 s53
+#146
+0s8
+0s31
+#147
+#148
+#149
+#150
+1s0
+1s70
+b11 s71
+1s74
+b10 s75
+#151
+0s70
+0s74
+#152
+#153
+#154
+#155
+0s0
+b010 s30
+1s31
+#156
+0s31
+#157
+#158
+#159
+#160
+1s0
+1s74
+b11 s75
+#161
+0s74
+#162
+#163
+#164
+#165
+0s0
+b011 s30
+1s31
+b001 s53
+1s54
+#166
+0s31
+0s54
+#167
+#168
+#169
+#170
+1s0
+#171
+#172
+#173
+#174
+#175
+0s0
+b100 s30
+1s31
+b010 s53
+1s54
+#176
+0s31
+0s54
+#177
+#178
+#179
+#180
+1s0
+#181
+#182
+#183
+#184
+#185
+0s0
+b011 s53
+1s54
+#186
+0s54
+#187
+#188
+#189
+#190
+1s0
+#191
+#192
+#193
+#194
+#195
+0s0
+b100 s53
+1s54
+#196
+0s54
+#197
+#198
+#199
+#200
+1s0

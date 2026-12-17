@@ -1,0 +1,410 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+============================================================
+XY R6 -> R4 PACKET WALKTHROUGH
+============================================================
+R6=(0,2), R4=(1,1); displacement dx=+1, dy=-1.
+Packet 66: HEAD[0], BODY[1], BODY[2], TAIL[3].
+Clock 10 ns. No background traffic in this full-mesh experiment.
+XY: finish horizontal displacement before vertical displacement.
+LINK events below are successful FIFO-channel transfers.
+Data path: PE -> transport FIFO -> staging -> core FIFO -> output.
+SAMPLE observations are taken after clock activity.
+They are not new pipeline stages or clock edges.
+
+HEAD establishes the reservation; BODY follows it; TAIL releases it.
+
+FLOW VIEW: read downward in simulation-time order.
+* = internal action reconstructed from unchanged code, not a separate probe.
+Internal times are checked against HEAD traces and per-flit credit changes.
+Rows at the same time share a clock edge; each row is not an extra cycle.
+Sending permission rows show credit recovery at the observation time.
+
+TIME         FLIT        STATE                  DETAILS
+----------------------------------------------------------------------------------------------------------------
+[t=30 ns]    HEAD[0]     PE injection           PE6 -> R6 LOCAL transport FIFO
+[t=40 ns]    HEAD[0]     Input buffering        R6 LOCAL transport FIFO -> staging
+[t=40 ns]    HEAD[0]     Enter router FIFO*     R6 LOCAL: staging -> core input FIFO
+[t=40 ns]    BODY[1]     PE injection           PE6 -> R6 LOCAL transport FIFO
+[t=50 ns]    BODY[1]     Input buffering        R6 LOCAL transport FIFO -> staging
+[t=50 ns]    BODY[1]     Enter router FIFO*     R6 LOCAL: staging -> core input FIFO
+[t=50 ns]    BODY[2]     PE injection           PE6 -> R6 LOCAL transport FIFO
+[t=50 ns]    HEAD[0]     Routing*               R6: choose EAST (X first)
+[t=50 ns]    HEAD[0]     Permission check*      R6: EAST free; 4 credits -> allowed
+[t=50 ns]    HEAD[0]     Request output*        R6: LOCAL input requests EAST output
+[t=50 ns]    HEAD[0]     Arbitration*           R6: EAST arbiter grants LOCAL input
+[t=50 ns]    HEAD[0]     Crossbar transfer*     R6: LOCAL FIFO -> EAST output staging; pop FIFO
+[t=50 ns]    HEAD[0]     Reserve output*        R6: lock EAST to packet 66 until TAIL crosses
+[t=50 ns]    HEAD[0]     Spend credit*          R6: EAST credits 4 -> 3
+[t=50 ns]    HEAD[0]     Return input slot*     R6: queue one credit return to upstream sender
+[t=60 ns]    HEAD[0]     Send to next router    R6 EAST -> R7 WEST
+[t=60 ns]    BODY[2]     Input buffering        R6 LOCAL transport FIFO -> staging
+[t=60 ns]    BODY[2]     Enter router FIFO*     R6 LOCAL: staging -> core input FIFO
+[t=60 ns]    TAIL[3]     PE injection           PE6 -> R6 LOCAL transport FIFO
+[t=60 ns]    BODY[1]     Follow reservation*    R6: use EAST reserved by HEAD; no new route
+[t=60 ns]    BODY[1]     Permission check*      R6: EAST has 3 credits -> allowed
+[t=60 ns]    BODY[1]     Request output*        R6: LOCAL input requests EAST output
+[t=60 ns]    BODY[1]     Arbitration*           R6: EAST arbiter grants LOCAL input
+[t=60 ns]    BODY[1]     Crossbar transfer*     R6: LOCAL FIFO -> EAST output staging; pop FIFO
+[t=60 ns]    BODY[1]     Spend credit*          R6: EAST credits 3 -> 2
+[t=60 ns]    BODY[1]     Return input slot*     R6: queue one credit return to upstream sender
+[t=70 ns]    BODY[1]     Send to next router    R6 EAST -> R7 WEST
+[t=70 ns]    TAIL[3]     Input buffering        R6 LOCAL transport FIFO -> staging
+[t=70 ns]    TAIL[3]     Enter router FIFO*     R6 LOCAL: staging -> core input FIFO
+[t=70 ns]    HEAD[0]     Input buffering        R7 WEST transport FIFO -> staging
+[t=70 ns]    HEAD[0]     Enter router FIFO*     R7 WEST: staging -> core input FIFO
+[t=70 ns]    BODY[2]     Follow reservation*    R6: use EAST reserved by HEAD; no new route
+[t=70 ns]    BODY[2]     Permission check*      R6: EAST has 2 credits -> allowed
+[t=70 ns]    BODY[2]     Request output*        R6: LOCAL input requests EAST output
+[t=70 ns]    BODY[2]     Arbitration*           R6: EAST arbiter grants LOCAL input
+[t=70 ns]    BODY[2]     Crossbar transfer*     R6: LOCAL FIFO -> EAST output staging; pop FIFO
+[t=70 ns]    BODY[2]     Spend credit*          R6: EAST credits 2 -> 1
+[t=70 ns]    BODY[2]     Return input slot*     R6: queue one credit return to upstream sender
+[t=80 ns]    BODY[2]     Send to next router    R6 EAST -> R7 WEST
+[t=80 ns]    BODY[1]     Input buffering        R7 WEST transport FIFO -> staging
+[t=80 ns]    BODY[1]     Enter router FIFO*     R7 WEST: staging -> core input FIFO
+[t=80 ns]    TAIL[3]     Follow reservation*    R6: use EAST reserved by HEAD; no new route
+[t=80 ns]    TAIL[3]     Permission check*      R6: EAST has 1 credits -> allowed
+[t=80 ns]    TAIL[3]     Request output*        R6: LOCAL input requests EAST output
+[t=80 ns]    TAIL[3]     Arbitration*           R6: EAST arbiter grants LOCAL input
+[t=80 ns]    TAIL[3]     Crossbar transfer*     R6: LOCAL FIFO -> EAST output staging; pop FIFO
+[t=80 ns]    TAIL[3]     Spend credit*          R6: EAST credits 1 -> 0
+[t=80 ns]    TAIL[3]     Return input slot*     R6: queue one credit return to upstream sender
+[t=80 ns]    TAIL[3]     Release output*        R6: TAIL frees EAST reservation
+[t=80 ns]    HEAD[0]     Routing*               R7: choose SOUTH (X matches; change Y)
+[t=80 ns]    HEAD[0]     Permission check*      R7: SOUTH free; 4 credits -> allowed
+[t=80 ns]    HEAD[0]     Request output*        R7: WEST input requests SOUTH output
+[t=80 ns]    HEAD[0]     Arbitration*           R7: SOUTH arbiter grants WEST input
+[t=80 ns]    HEAD[0]     Crossbar transfer*     R7: WEST FIFO -> SOUTH output staging; pop FIFO
+[t=80 ns]    HEAD[0]     Reserve output*        R7: lock SOUTH to packet 66 until TAIL crosses
+[t=80 ns]    HEAD[0]     Spend credit*          R7: SOUTH credits 4 -> 3
+[t=80 ns]    HEAD[0]     Return input slot*     R7: queue one credit return to upstream sender
+[t=90 ns]    TAIL[3]     Send to next router    R6 EAST -> R7 WEST
+[t=90 ns]    HEAD[0]     Send to next router    R7 SOUTH -> R4 NORTH
+[t=90 ns]    BODY[2]     Input buffering        R7 WEST transport FIFO -> staging
+[t=90 ns]    BODY[2]     Enter router FIFO*     R7 WEST: staging -> core input FIFO
+[t=90 ns]    BODY[1]     Follow reservation*    R7: use SOUTH reserved by HEAD; no new route
+[t=90 ns]    BODY[1]     Permission check*      R7: SOUTH has 3 credits -> allowed
+[t=90 ns]    BODY[1]     Request output*        R7: WEST input requests SOUTH output
+[t=90 ns]    BODY[1]     Arbitration*           R7: SOUTH arbiter grants WEST input
+[t=90 ns]    BODY[1]     Crossbar transfer*     R7: WEST FIFO -> SOUTH output staging; pop FIFO
+[t=90 ns]    BODY[1]     Spend credit*          R7: SOUTH credits 3 -> 2
+[t=90 ns]    BODY[1]     Return input slot*     R7: queue one credit return to upstream sender
+[t=100 ns]   HEAD[0]     Input buffering        R4 NORTH transport FIFO -> staging
+[t=100 ns]   HEAD[0]     Enter router FIFO*     R4 NORTH: staging -> core input FIFO
+[t=100 ns]   BODY[1]     Send to next router    R7 SOUTH -> R4 NORTH
+[t=100 ns]   TAIL[3]     Input buffering        R7 WEST transport FIFO -> staging
+[t=100 ns]   TAIL[3]     Enter router FIFO*     R7 WEST: staging -> core input FIFO
+[t=100 ns]   BODY[2]     Follow reservation*    R7: use SOUTH reserved by HEAD; no new route
+[t=100 ns]   BODY[2]     Permission check*      R7: SOUTH has 2 credits -> allowed
+[t=100 ns]   BODY[2]     Request output*        R7: WEST input requests SOUTH output
+[t=100 ns]   BODY[2]     Arbitration*           R7: SOUTH arbiter grants WEST input
+[t=100 ns]   BODY[2]     Crossbar transfer*     R7: WEST FIFO -> SOUTH output staging; pop FIFO
+[t=100 ns]   BODY[2]     Spend credit*          R7: SOUTH credits 2 -> 1
+[t=100 ns]   BODY[2]     Return input slot*     R7: queue one credit return to upstream sender
+[t=110 ns]   BODY[1]     Input buffering        R4 NORTH transport FIFO -> staging
+[t=110 ns]   BODY[1]     Enter router FIFO*     R4 NORTH: staging -> core input FIFO
+[t=110 ns]   BODY[2]     Send to next router    R7 SOUTH -> R4 NORTH
+[t=110 ns]   TAIL[3]     Follow reservation*    R7: use SOUTH reserved by HEAD; no new route
+[t=110 ns]   TAIL[3]     Permission check*      R7: SOUTH has 1 credits -> allowed
+[t=110 ns]   TAIL[3]     Request output*        R7: WEST input requests SOUTH output
+[t=110 ns]   TAIL[3]     Arbitration*           R7: SOUTH arbiter grants WEST input
+[t=110 ns]   TAIL[3]     Crossbar transfer*     R7: WEST FIFO -> SOUTH output staging; pop FIFO
+[t=110 ns]   TAIL[3]     Spend credit*          R7: SOUTH credits 1 -> 0
+[t=110 ns]   TAIL[3]     Return input slot*     R7: queue one credit return to upstream sender
+[t=110 ns]   TAIL[3]     Release output*        R7: TAIL frees SOUTH reservation
+[t=110 ns]   HEAD[0]     Routing*               R4: choose LOCAL (destination reached)
+[t=110 ns]   HEAD[0]     Permission check*      R4: LOCAL free; 4 credits -> allowed
+[t=110 ns]   HEAD[0]     Request output*        R4: NORTH input requests LOCAL output
+[t=110 ns]   HEAD[0]     Arbitration*           R4: LOCAL arbiter grants NORTH input
+[t=110 ns]   HEAD[0]     Crossbar transfer*     R4: NORTH FIFO -> LOCAL output staging; pop FIFO
+[t=110 ns]   HEAD[0]     Reserve output*        R4: lock LOCAL to packet 66 until TAIL crosses
+[t=110 ns]   HEAD[0]     Spend credit*          R4: LOCAL credits 4 -> 3
+[t=110 ns]   HEAD[0]     Return input slot*     R4: queue one credit return to upstream sender
+[t=115 ns]   --          Sending permission     R6 EAST: returned credits now available=1/4
+[t=120 ns]   HEAD[0]     Send to PE4            R4 LOCAL -> PE4 input channel
+[t=120 ns]   BODY[2]     Input buffering        R4 NORTH transport FIFO -> staging
+[t=120 ns]   BODY[2]     Enter router FIFO*     R4 NORTH: staging -> core input FIFO
+[t=120 ns]   TAIL[3]     Send to next router    R7 SOUTH -> R4 NORTH
+[t=120 ns]   BODY[1]     Follow reservation*    R4: use LOCAL reserved by HEAD; no new route
+[t=120 ns]   BODY[1]     Permission check*      R4: LOCAL has 3 credits -> allowed
+[t=120 ns]   BODY[1]     Request output*        R4: NORTH input requests LOCAL output
+[t=120 ns]   BODY[1]     Arbitration*           R4: LOCAL arbiter grants NORTH input
+[t=120 ns]   BODY[1]     Crossbar transfer*     R4: NORTH FIFO -> LOCAL output staging; pop FIFO
+[t=120 ns]   BODY[1]     Spend credit*          R4: LOCAL credits 3 -> 2
+[t=120 ns]   BODY[1]     Return input slot*     R4: queue one credit return to upstream sender
+[t=125 ns]   --          Sending permission     R6 EAST: returned credits now available=2/4
+[t=130 ns]   BODY[1]     Send to PE4            R4 LOCAL -> PE4 input channel
+[t=130 ns]   TAIL[3]     Input buffering        R4 NORTH transport FIFO -> staging
+[t=130 ns]   TAIL[3]     Enter router FIFO*     R4 NORTH: staging -> core input FIFO
+[t=130 ns]   HEAD[0]     Packet delivery        PE4 -> receive FIFO
+[t=130 ns]   BODY[2]     Follow reservation*    R4: use LOCAL reserved by HEAD; no new route
+[t=130 ns]   BODY[2]     Permission check*      R4: LOCAL has 2 credits -> allowed
+[t=130 ns]   BODY[2]     Request output*        R4: NORTH input requests LOCAL output
+[t=130 ns]   BODY[2]     Arbitration*           R4: LOCAL arbiter grants NORTH input
+[t=130 ns]   BODY[2]     Crossbar transfer*     R4: NORTH FIFO -> LOCAL output staging; pop FIFO
+[t=130 ns]   BODY[2]     Spend credit*          R4: LOCAL credits 2 -> 1
+[t=130 ns]   BODY[2]     Return input slot*     R4: queue one credit return to upstream sender
+[t=135 ns]   --          Sending permission     R6 EAST: returned credits now available=3/4
+[t=140 ns]   BODY[2]     Send to PE4            R4 LOCAL -> PE4 input channel
+[t=140 ns]   BODY[1]     Packet delivery        PE4 -> receive FIFO
+[t=140 ns]   TAIL[3]     Follow reservation*    R4: use LOCAL reserved by HEAD; no new route
+[t=140 ns]   TAIL[3]     Permission check*      R4: LOCAL has 1 credits -> allowed
+[t=140 ns]   TAIL[3]     Request output*        R4: NORTH input requests LOCAL output
+[t=140 ns]   TAIL[3]     Arbitration*           R4: LOCAL arbiter grants NORTH input
+[t=140 ns]   TAIL[3]     Crossbar transfer*     R4: NORTH FIFO -> LOCAL output staging; pop FIFO
+[t=140 ns]   TAIL[3]     Spend credit*          R4: LOCAL credits 1 -> 0
+[t=140 ns]   TAIL[3]     Return input slot*     R4: queue one credit return to upstream sender
+[t=140 ns]   TAIL[3]     Release output*        R4: TAIL frees LOCAL reservation
+[t=145 ns]   --          Sending permission     R6 EAST: returned credits now available=4/4
+[t=145 ns]   --          Sending permission     R7 SOUTH: returned credits now available=1/4
+[t=150 ns]   TAIL[3]     Send to PE4            R4 LOCAL -> PE4 input channel
+[t=150 ns]   BODY[2]     Packet delivery        PE4 -> receive FIFO
+[t=155 ns]   --          Sending permission     R7 SOUTH: returned credits now available=2/4
+[t=160 ns]   TAIL[3]     Packet delivery        PE4 -> receive FIFO
+[t=165 ns]   --          Sending permission     R7 SOUTH: returned credits now available=3/4
+[t=165 ns]   --          Sending permission     R4 LOCAL: returned credits now available=1/4
+[t=175 ns]   --          Sending permission     R7 SOUTH: returned credits now available=4/4
+[t=175 ns]   --          Sending permission     R4 LOCAL: returned credits now available=2/4
+[t=185 ns]   --          Sending permission     R4 LOCAL: returned credits now available=3/4
+[t=195 ns]   --          Sending permission     R4 LOCAL: returned credits now available=4/4
+
+[PASS] seq=0 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=1 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=2 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=3 complete 72-bit encoding, payload, QoS and order
+
+PER-FLIT TIMING SUMMARY (ns; successful channel operations)
+FLIT        INJECT    R6 LINK   R7 LINK   EJECT     DELIVER   
+HEAD[0]     30 ns     60 ns     90 ns     120 ns    130 ns    
+BODY[1]     40 ns     70 ns     100 ns    130 ns    140 ns    
+BODY[2]     50 ns     80 ns     110 ns    140 ns    150 ns    
+TAIL[3]     60 ns     90 ns     120 ns    150 ns    160 ns    
+Received 4/4 flits; packet latency=13 cycles.
+[PASS] Full-mesh packet path, delivery, integrity and protocol checks
+[PASS] Exported measured packet CSV and 12-signal VCD (xy)
+
+CONTROLLED ROUTER-ONLY CREDIT EXPERIMENT
+Separate from the full-mesh packet delivery above.
+  Background seq=0 -> EAST; available EAST credits=3
+  Background seq=1 -> EAST; available EAST credits=2
+  Background seq=2 -> EAST; available EAST credits=1
+  Background seq=3 -> EAST; available EAST credits=0
+  Background TAIL released EAST reservation. Downstream dequeues are withheld.
+  Target HEAD: R6 -> R4. EAST credits=0; SOUTH credits=4.
+  XY: EAST is the only legal output -> WAIT. HEAD remains queued; no credit.
+[PASS] Controlled credit experiment
+
+============================================================
+WEST-FIRST R6 -> R4 PACKET WALKTHROUGH
+============================================================
+R6=(0,2), R4=(1,1); displacement dx=+1, dy=-1.
+Packet 66: HEAD[0], BODY[1], BODY[2], TAIL[3].
+Clock 10 ns. No background traffic in this full-mesh experiment.
+West-First: obey legal turns, then use the highest-credit eligible output.
+At R6, EAST and SOUTH are legal; equal credits use EAST tie priority.
+LINK events below are successful FIFO-channel transfers.
+Data path: PE -> transport FIFO -> staging -> core FIFO -> output.
+SAMPLE observations are taken after clock activity.
+They are not new pipeline stages or clock edges.
+
+HEAD establishes the reservation; BODY follows it; TAIL releases it.
+
+FLOW VIEW: read downward in simulation-time order.
+* = internal action reconstructed from unchanged code, not a separate probe.
+Internal times are checked against HEAD traces and per-flit credit changes.
+Rows at the same time share a clock edge; each row is not an extra cycle.
+Sending permission rows show credit recovery at the observation time.
+
+TIME         FLIT        STATE                  DETAILS
+----------------------------------------------------------------------------------------------------------------
+[t=30 ns]    HEAD[0]     PE injection           PE6 -> R6 LOCAL transport FIFO
+[t=40 ns]    HEAD[0]     Input buffering        R6 LOCAL transport FIFO -> staging
+[t=40 ns]    HEAD[0]     Enter router FIFO*     R6 LOCAL: staging -> core input FIFO
+[t=40 ns]    BODY[1]     PE injection           PE6 -> R6 LOCAL transport FIFO
+[t=50 ns]    BODY[1]     Input buffering        R6 LOCAL transport FIFO -> staging
+[t=50 ns]    BODY[1]     Enter router FIFO*     R6 LOCAL: staging -> core input FIFO
+[t=50 ns]    BODY[2]     PE injection           PE6 -> R6 LOCAL transport FIFO
+[t=50 ns]    HEAD[0]     Routing*               R6: choose EAST (EAST/SOUTH=4 credits; EAST wins tie)
+[t=50 ns]    HEAD[0]     Permission check*      R6: EAST free; 4 credits -> allowed
+[t=50 ns]    HEAD[0]     Request output*        R6: LOCAL input requests EAST output
+[t=50 ns]    HEAD[0]     Arbitration*           R6: EAST arbiter grants LOCAL input
+[t=50 ns]    HEAD[0]     Crossbar transfer*     R6: LOCAL FIFO -> EAST output staging; pop FIFO
+[t=50 ns]    HEAD[0]     Reserve output*        R6: lock EAST to packet 66 until TAIL crosses
+[t=50 ns]    HEAD[0]     Spend credit*          R6: EAST credits 4 -> 3
+[t=50 ns]    HEAD[0]     Return input slot*     R6: queue one credit return to upstream sender
+[t=60 ns]    HEAD[0]     Send to next router    R6 EAST -> R7 WEST
+[t=60 ns]    BODY[2]     Input buffering        R6 LOCAL transport FIFO -> staging
+[t=60 ns]    BODY[2]     Enter router FIFO*     R6 LOCAL: staging -> core input FIFO
+[t=60 ns]    TAIL[3]     PE injection           PE6 -> R6 LOCAL transport FIFO
+[t=60 ns]    BODY[1]     Follow reservation*    R6: use EAST reserved by HEAD; no new route
+[t=60 ns]    BODY[1]     Permission check*      R6: EAST has 3 credits -> allowed
+[t=60 ns]    BODY[1]     Request output*        R6: LOCAL input requests EAST output
+[t=60 ns]    BODY[1]     Arbitration*           R6: EAST arbiter grants LOCAL input
+[t=60 ns]    BODY[1]     Crossbar transfer*     R6: LOCAL FIFO -> EAST output staging; pop FIFO
+[t=60 ns]    BODY[1]     Spend credit*          R6: EAST credits 3 -> 2
+[t=60 ns]    BODY[1]     Return input slot*     R6: queue one credit return to upstream sender
+[t=70 ns]    BODY[1]     Send to next router    R6 EAST -> R7 WEST
+[t=70 ns]    TAIL[3]     Input buffering        R6 LOCAL transport FIFO -> staging
+[t=70 ns]    TAIL[3]     Enter router FIFO*     R6 LOCAL: staging -> core input FIFO
+[t=70 ns]    HEAD[0]     Input buffering        R7 WEST transport FIFO -> staging
+[t=70 ns]    HEAD[0]     Enter router FIFO*     R7 WEST: staging -> core input FIFO
+[t=70 ns]    BODY[2]     Follow reservation*    R6: use EAST reserved by HEAD; no new route
+[t=70 ns]    BODY[2]     Permission check*      R6: EAST has 2 credits -> allowed
+[t=70 ns]    BODY[2]     Request output*        R6: LOCAL input requests EAST output
+[t=70 ns]    BODY[2]     Arbitration*           R6: EAST arbiter grants LOCAL input
+[t=70 ns]    BODY[2]     Crossbar transfer*     R6: LOCAL FIFO -> EAST output staging; pop FIFO
+[t=70 ns]    BODY[2]     Spend credit*          R6: EAST credits 2 -> 1
+[t=70 ns]    BODY[2]     Return input slot*     R6: queue one credit return to upstream sender
+[t=80 ns]    BODY[2]     Send to next router    R6 EAST -> R7 WEST
+[t=80 ns]    BODY[1]     Input buffering        R7 WEST transport FIFO -> staging
+[t=80 ns]    BODY[1]     Enter router FIFO*     R7 WEST: staging -> core input FIFO
+[t=80 ns]    TAIL[3]     Follow reservation*    R6: use EAST reserved by HEAD; no new route
+[t=80 ns]    TAIL[3]     Permission check*      R6: EAST has 1 credits -> allowed
+[t=80 ns]    TAIL[3]     Request output*        R6: LOCAL input requests EAST output
+[t=80 ns]    TAIL[3]     Arbitration*           R6: EAST arbiter grants LOCAL input
+[t=80 ns]    TAIL[3]     Crossbar transfer*     R6: LOCAL FIFO -> EAST output staging; pop FIFO
+[t=80 ns]    TAIL[3]     Spend credit*          R6: EAST credits 1 -> 0
+[t=80 ns]    TAIL[3]     Return input slot*     R6: queue one credit return to upstream sender
+[t=80 ns]    TAIL[3]     Release output*        R6: TAIL frees EAST reservation
+[t=80 ns]    HEAD[0]     Routing*               R7: choose SOUTH (X matches; change Y)
+[t=80 ns]    HEAD[0]     Permission check*      R7: SOUTH free; 4 credits -> allowed
+[t=80 ns]    HEAD[0]     Request output*        R7: WEST input requests SOUTH output
+[t=80 ns]    HEAD[0]     Arbitration*           R7: SOUTH arbiter grants WEST input
+[t=80 ns]    HEAD[0]     Crossbar transfer*     R7: WEST FIFO -> SOUTH output staging; pop FIFO
+[t=80 ns]    HEAD[0]     Reserve output*        R7: lock SOUTH to packet 66 until TAIL crosses
+[t=80 ns]    HEAD[0]     Spend credit*          R7: SOUTH credits 4 -> 3
+[t=80 ns]    HEAD[0]     Return input slot*     R7: queue one credit return to upstream sender
+[t=90 ns]    TAIL[3]     Send to next router    R6 EAST -> R7 WEST
+[t=90 ns]    HEAD[0]     Send to next router    R7 SOUTH -> R4 NORTH
+[t=90 ns]    BODY[2]     Input buffering        R7 WEST transport FIFO -> staging
+[t=90 ns]    BODY[2]     Enter router FIFO*     R7 WEST: staging -> core input FIFO
+[t=90 ns]    BODY[1]     Follow reservation*    R7: use SOUTH reserved by HEAD; no new route
+[t=90 ns]    BODY[1]     Permission check*      R7: SOUTH has 3 credits -> allowed
+[t=90 ns]    BODY[1]     Request output*        R7: WEST input requests SOUTH output
+[t=90 ns]    BODY[1]     Arbitration*           R7: SOUTH arbiter grants WEST input
+[t=90 ns]    BODY[1]     Crossbar transfer*     R7: WEST FIFO -> SOUTH output staging; pop FIFO
+[t=90 ns]    BODY[1]     Spend credit*          R7: SOUTH credits 3 -> 2
+[t=90 ns]    BODY[1]     Return input slot*     R7: queue one credit return to upstream sender
+[t=100 ns]   HEAD[0]     Input buffering        R4 NORTH transport FIFO -> staging
+[t=100 ns]   HEAD[0]     Enter router FIFO*     R4 NORTH: staging -> core input FIFO
+[t=100 ns]   BODY[1]     Send to next router    R7 SOUTH -> R4 NORTH
+[t=100 ns]   TAIL[3]     Input buffering        R7 WEST transport FIFO -> staging
+[t=100 ns]   TAIL[3]     Enter router FIFO*     R7 WEST: staging -> core input FIFO
+[t=100 ns]   BODY[2]     Follow reservation*    R7: use SOUTH reserved by HEAD; no new route
+[t=100 ns]   BODY[2]     Permission check*      R7: SOUTH has 2 credits -> allowed
+[t=100 ns]   BODY[2]     Request output*        R7: WEST input requests SOUTH output
+[t=100 ns]   BODY[2]     Arbitration*           R7: SOUTH arbiter grants WEST input
+[t=100 ns]   BODY[2]     Crossbar transfer*     R7: WEST FIFO -> SOUTH output staging; pop FIFO
+[t=100 ns]   BODY[2]     Spend credit*          R7: SOUTH credits 2 -> 1
+[t=100 ns]   BODY[2]     Return input slot*     R7: queue one credit return to upstream sender
+[t=110 ns]   BODY[1]     Input buffering        R4 NORTH transport FIFO -> staging
+[t=110 ns]   BODY[1]     Enter router FIFO*     R4 NORTH: staging -> core input FIFO
+[t=110 ns]   BODY[2]     Send to next router    R7 SOUTH -> R4 NORTH
+[t=110 ns]   TAIL[3]     Follow reservation*    R7: use SOUTH reserved by HEAD; no new route
+[t=110 ns]   TAIL[3]     Permission check*      R7: SOUTH has 1 credits -> allowed
+[t=110 ns]   TAIL[3]     Request output*        R7: WEST input requests SOUTH output
+[t=110 ns]   TAIL[3]     Arbitration*           R7: SOUTH arbiter grants WEST input
+[t=110 ns]   TAIL[3]     Crossbar transfer*     R7: WEST FIFO -> SOUTH output staging; pop FIFO
+[t=110 ns]   TAIL[3]     Spend credit*          R7: SOUTH credits 1 -> 0
+[t=110 ns]   TAIL[3]     Return input slot*     R7: queue one credit return to upstream sender
+[t=110 ns]   TAIL[3]     Release output*        R7: TAIL frees SOUTH reservation
+[t=110 ns]   HEAD[0]     Routing*               R4: choose LOCAL (destination reached)
+[t=110 ns]   HEAD[0]     Permission check*      R4: LOCAL free; 4 credits -> allowed
+[t=110 ns]   HEAD[0]     Request output*        R4: NORTH input requests LOCAL output
+[t=110 ns]   HEAD[0]     Arbitration*           R4: LOCAL arbiter grants NORTH input
+[t=110 ns]   HEAD[0]     Crossbar transfer*     R4: NORTH FIFO -> LOCAL output staging; pop FIFO
+[t=110 ns]   HEAD[0]     Reserve output*        R4: lock LOCAL to packet 66 until TAIL crosses
+[t=110 ns]   HEAD[0]     Spend credit*          R4: LOCAL credits 4 -> 3
+[t=110 ns]   HEAD[0]     Return input slot*     R4: queue one credit return to upstream sender
+[t=115 ns]   --          Sending permission     R6 EAST: returned credits now available=1/4
+[t=120 ns]   HEAD[0]     Send to PE4            R4 LOCAL -> PE4 input channel
+[t=120 ns]   BODY[2]     Input buffering        R4 NORTH transport FIFO -> staging
+[t=120 ns]   BODY[2]     Enter router FIFO*     R4 NORTH: staging -> core input FIFO
+[t=120 ns]   TAIL[3]     Send to next router    R7 SOUTH -> R4 NORTH
+[t=120 ns]   BODY[1]     Follow reservation*    R4: use LOCAL reserved by HEAD; no new route
+[t=120 ns]   BODY[1]     Permission check*      R4: LOCAL has 3 credits -> allowed
+[t=120 ns]   BODY[1]     Request output*        R4: NORTH input requests LOCAL output
+[t=120 ns]   BODY[1]     Arbitration*           R4: LOCAL arbiter grants NORTH input
+[t=120 ns]   BODY[1]     Crossbar transfer*     R4: NORTH FIFO -> LOCAL output staging; pop FIFO
+[t=120 ns]   BODY[1]     Spend credit*          R4: LOCAL credits 3 -> 2
+[t=120 ns]   BODY[1]     Return input slot*     R4: queue one credit return to upstream sender
+[t=125 ns]   --          Sending permission     R6 EAST: returned credits now available=2/4
+[t=130 ns]   BODY[1]     Send to PE4            R4 LOCAL -> PE4 input channel
+[t=130 ns]   TAIL[3]     Input buffering        R4 NORTH transport FIFO -> staging
+[t=130 ns]   TAIL[3]     Enter router FIFO*     R4 NORTH: staging -> core input FIFO
+[t=130 ns]   HEAD[0]     Packet delivery        PE4 -> receive FIFO
+[t=130 ns]   BODY[2]     Follow reservation*    R4: use LOCAL reserved by HEAD; no new route
+[t=130 ns]   BODY[2]     Permission check*      R4: LOCAL has 2 credits -> allowed
+[t=130 ns]   BODY[2]     Request output*        R4: NORTH input requests LOCAL output
+[t=130 ns]   BODY[2]     Arbitration*           R4: LOCAL arbiter grants NORTH input
+[t=130 ns]   BODY[2]     Crossbar transfer*     R4: NORTH FIFO -> LOCAL output staging; pop FIFO
+[t=130 ns]   BODY[2]     Spend credit*          R4: LOCAL credits 2 -> 1
+[t=130 ns]   BODY[2]     Return input slot*     R4: queue one credit return to upstream sender
+[t=135 ns]   --          Sending permission     R6 EAST: returned credits now available=3/4
+[t=140 ns]   BODY[2]     Send to PE4            R4 LOCAL -> PE4 input channel
+[t=140 ns]   BODY[1]     Packet delivery        PE4 -> receive FIFO
+[t=140 ns]   TAIL[3]     Follow reservation*    R4: use LOCAL reserved by HEAD; no new route
+[t=140 ns]   TAIL[3]     Permission check*      R4: LOCAL has 1 credits -> allowed
+[t=140 ns]   TAIL[3]     Request output*        R4: NORTH input requests LOCAL output
+[t=140 ns]   TAIL[3]     Arbitration*           R4: LOCAL arbiter grants NORTH input
+[t=140 ns]   TAIL[3]     Crossbar transfer*     R4: NORTH FIFO -> LOCAL output staging; pop FIFO
+[t=140 ns]   TAIL[3]     Spend credit*          R4: LOCAL credits 1 -> 0
+[t=140 ns]   TAIL[3]     Return input slot*     R4: queue one credit return to upstream sender
+[t=140 ns]   TAIL[3]     Release output*        R4: TAIL frees LOCAL reservation
+[t=145 ns]   --          Sending permission     R6 EAST: returned credits now available=4/4
+[t=145 ns]   --          Sending permission     R7 SOUTH: returned credits now available=1/4
+[t=150 ns]   TAIL[3]     Send to PE4            R4 LOCAL -> PE4 input channel
+[t=150 ns]   BODY[2]     Packet delivery        PE4 -> receive FIFO
+[t=155 ns]   --          Sending permission     R7 SOUTH: returned credits now available=2/4
+[t=160 ns]   TAIL[3]     Packet delivery        PE4 -> receive FIFO
+[t=165 ns]   --          Sending permission     R7 SOUTH: returned credits now available=3/4
+[t=165 ns]   --          Sending permission     R4 LOCAL: returned credits now available=1/4
+[t=175 ns]   --          Sending permission     R7 SOUTH: returned credits now available=4/4
+[t=175 ns]   --          Sending permission     R4 LOCAL: returned credits now available=2/4
+[t=185 ns]   --          Sending permission     R4 LOCAL: returned credits now available=3/4
+[t=195 ns]   --          Sending permission     R4 LOCAL: returned credits now available=4/4
+
+[PASS] seq=0 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=1 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=2 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=3 complete 72-bit encoding, payload, QoS and order
+
+PER-FLIT TIMING SUMMARY (ns; successful channel operations)
+FLIT        INJECT    R6 LINK   R7 LINK   EJECT     DELIVER   
+HEAD[0]     30 ns     60 ns     90 ns     120 ns    130 ns    
+BODY[1]     40 ns     70 ns     100 ns    130 ns    140 ns    
+BODY[2]     50 ns     80 ns     110 ns    140 ns    150 ns    
+TAIL[3]     60 ns     90 ns     120 ns    150 ns    160 ns    
+Received 4/4 flits; packet latency=13 cycles.
+[PASS] Full-mesh packet path, delivery, integrity and protocol checks
+[PASS] Exported measured packet CSV and 12-signal VCD (west_first)
+
+CONTROLLED ROUTER-ONLY CREDIT EXPERIMENT
+Separate from the full-mesh packet delivery above.
+  Background seq=0 -> EAST; available EAST credits=3
+  Background seq=1 -> EAST; available EAST credits=2
+  Background seq=2 -> EAST; available EAST credits=1
+  Background seq=3 -> EAST; available EAST credits=0
+  Background TAIL released EAST reservation. Downstream dequeues are withheld.
+  Target HEAD: R6 -> R4. EAST credits=0; SOUTH credits=4.
+  West-First: legal outputs {EAST,SOUTH} -> SOUTH transfers the HEAD.
+  This verifies a legal credit-aware alternative, not end-to-end congested delivery.
+[PASS] Controlled credit experiment
+
+PACKET WALKTHROUGH OVERALL: PASS
+
+[PASS] Packet timing graph: C:\Users\thali\OneDrive\Desktop\Soc_proj\Codex\NoC_Consolidated\results\graphs\packet_r6_r4_xy.png
+[PASS] Packet timing graph: C:\Users\thali\OneDrive\Desktop\Soc_proj\Codex\NoC_Consolidated\results\graphs\packet_r6_r4_west_first.png
+Walkthrough log: C:\Users\thali\OneDrive\Desktop\Soc_proj\Codex\NoC_Consolidated\results\logs\packet_walkthrough_both.log

@@ -1,0 +1,54 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: fifo_test
+
+====================================
+        INPUT FIFO TESTBENCH
+====================================
+
+[PASS] FIFO initially empty
+[PASS] FIFO initially not full
+[PASS] Initial occupancy is zero
+[PASS] FIFO capacity is four
+[PASS] Four enqueue operations accepted
+[PASS] FIFO becomes full
+[PASS] Occupancy reaches four
+[PASS] Reject enqueue when FIFO is full
+[PASS] Overflow does not change occupancy
+[PASS] First flit is A
+[PASS] First dequeue returns A
+[PASS] Second dequeue returns B
+[PASS] Occupancy decreases after dequeue
+[PASS] FIFO becomes empty
+[PASS] Reject dequeue when FIFO is empty
+[PASS] Underflow does not change occupancy
+[PASS] Accept enqueue when empty
+[PASS] Reject simultaneous dequeue when initially empty
+[PASS] Occupancy becomes one
+[PASS] Inserted flit remains available
+[PASS] Accept simultaneous enqueue and dequeue
+[PASS] Simultaneous dequeue returns old head
+[PASS] Occupancy unchanged after simultaneous operations
+[PASS] New flit becomes the FIFO head
+[PASS] Accept simultaneous operations when FIFO is full
+[PASS] Full FIFO dequeue returns oldest flit
+[PASS] Full FIFO occupancy remains four
+[PASS] Correct next head after full FIFO replacement
+[PASS] Dequeue operations after pointer wraparound
+[PASS] Enqueue succeeds after pointer wraparound
+[PASS] Correct data after pointer wraparound
+[PASS] Reset empties FIFO
+[PASS] Reset clears occupancy
+[PASS] FIFO not full after reset
+[PASS] Reject front access on empty FIFO
+
+====================================
+TEST SUMMARY
+====================================
+Tests passed : 35
+Tests failed : 0
+
+RESULT: ALL TESTS PASSED
+====================================

@@ -1,0 +1,48 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_noc_smoke
+
+====================================
+ 3x3 SYSTEMC NOC INTEGRATION TEST
+====================================
+
+[PASS] Top-level NoC initialized.
+[PASS] Nine Processing Elements connected.
+[PASS] Nine routers connected.
+
+Injecting packet at PE0...
+[PASS] Four flits injected into PE0.
+
+Running NoC simulation...
+
+Checking PE8 reception...
+
+--- Packet Delivery ---
+Expected flits: 4
+Received flits: 4
+[PASS] All four flits received at PE8.
+[PASS] Packet contents and order preserved.
+
+--- Processing Element Statistics ---
+PE0 transmitted flits: 4
+PE8 received flits: 4
+PE0 available TX credits: 4/4
+[PASS] PE transmission and reception counters.
+[PASS] PE0 injection credits restored.
+
+--- Protocol Error Verification ---
+PE0 errors: 0 | Router R0 errors: 0
+PE1 errors: 0 | Router R1 errors: 0
+PE2 errors: 0 | Router R2 errors: 0
+PE3 errors: 0 | Router R3 errors: 0
+PE4 errors: 0 | Router R4 errors: 0
+PE5 errors: 0 | Router R5 errors: 0
+PE6 errors: 0 | Router R6 errors: 0
+PE7 errors: 0 | Router R7 errors: 0
+PE8 errors: 0 | Router R8 errors: 0
+
+====================================
+ 3x3 SYSTEMC NOC TEST: PASS
+====================================

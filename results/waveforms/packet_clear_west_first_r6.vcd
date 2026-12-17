@@ -1,0 +1,339 @@
+$timescale 1 ns $end
+$comment Educational stages: CORE* and _i are inferred; _s are sampled. FIFO and SENT boundaries are observed channel events. Event pulses are 1 ns markers. $end
+$scope module R6 $end
+$var wire 1 q0 clk $end
+$var string 1 q1 direction $end
+$var string 1 q2 HEAD_0_stage $end
+$var string 1 q3 BODY_1_stage $end
+$var string 1 q4 BODY_2_stage $end
+$var string 1 q5 TAIL_3_stage $end
+$var wire 1 q6 HEAD_routing_i $end
+$var wire 1 q7 request_output_i $end
+$var wire 1 q8 arbiter_grant_i $end
+$var wire 1 q9 crossbar_transfer_i $end
+$var wire 1 q10 output_reserved_i $end
+$var wire 3 q11 FIFO_used_s $end
+$var wire 3 q12 credits_free_s $end
+$var wire 1 q13 credit_back_s $end
+$upscope $end
+$enddefinitions $end
+#0
+1q0
+s- q1
+s- q2
+s- q3
+s- q4
+s- q5
+0q6
+0q7
+0q8
+0q9
+0q10
+bxxx q11
+bxxx q12
+0q13
+#1
+#2
+#3
+#4
+#5
+0q0
+#6
+#7
+#8
+#9
+#10
+1q0
+#11
+#12
+#13
+#14
+#15
+0q0
+#16
+#17
+#18
+#19
+#20
+1q0
+#21
+#22
+#23
+#24
+#25
+0q0
+#26
+#27
+#28
+#29
+#30
+1q0
+#31
+#32
+#33
+#34
+#35
+0q0
+b000 q11
+b100 q12
+#36
+#37
+#38
+#39
+#40
+1q0
+sFIFO q2
+#41
+#42
+#43
+#44
+#45
+0q0
+b001 q11
+#46
+#47
+#48
+#49
+#50
+1q0
+sEAST q1
+sCORE* q2
+sFIFO q3
+1q6
+1q7
+1q8
+1q9
+1q10
+#51
+0q6
+0q7
+0q8
+0q9
+#52
+#53
+#54
+#55
+0q0
+b011 q12
+#56
+#57
+#58
+#59
+#60
+1q0
+sSENT q2
+sCORE* q3
+sFIFO q4
+1q7
+1q8
+1q9
+#61
+0q7
+0q8
+0q9
+#62
+#63
+#64
+#65
+0q0
+b010 q12
+#66
+#67
+#68
+#69
+#70
+1q0
+s- q2
+sSENT q3
+sCORE* q4
+sFIFO q5
+1q7
+1q8
+1q9
+#71
+0q7
+0q8
+0q9
+#72
+#73
+#74
+#75
+0q0
+b001 q12
+#76
+#77
+#78
+#79
+#80
+1q0
+s- q3
+sSENT q4
+sCORE* q5
+1q7
+1q8
+1q9
+0q10
+#81
+0q7
+0q8
+0q9
+#82
+#83
+#84
+#85
+0q0
+b000 q11
+b000 q12
+#86
+#87
+#88
+#89
+#90
+1q0
+s- q4
+sSENT q5
+#91
+#92
+#93
+#94
+#95
+0q0
+#96
+#97
+#98
+#99
+#100
+1q0
+s- q5
+#101
+#102
+#103
+#104
+#105
+0q0
+#106
+#107
+#108
+#109
+#110
+1q0
+#111
+#112
+#113
+#114
+#115
+0q0
+b001 q12
+1q13
+#116
+0q13
+#117
+#118
+#119
+#120
+1q0
+#121
+#122
+#123
+#124
+#125
+0q0
+b010 q12
+1q13
+#126
+0q13
+#127
+#128
+#129
+#130
+1q0
+#131
+#132
+#133
+#134
+#135
+0q0
+b011 q12
+1q13
+#136
+0q13
+#137
+#138
+#139
+#140
+1q0
+#141
+#142
+#143
+#144
+#145
+0q0
+b100 q12
+1q13
+#146
+0q13
+#147
+#148
+#149
+#150
+1q0
+#151
+#152
+#153
+#154
+#155
+0q0
+#156
+#157
+#158
+#159
+#160
+1q0
+#161
+#162
+#163
+#164
+#165
+0q0
+#166
+#167
+#168
+#169
+#170
+1q0
+#171
+#172
+#173
+#174
+#175
+0q0
+#176
+#177
+#178
+#179
+#180
+1q0
+#181
+#182
+#183
+#184
+#185
+0q0
+#186
+#187
+#188
+#189
+#190
+1q0
+#191
+#192
+#193
+#194
+#195
+0q0
+#196
+#197
+#198
+#199
+#200
+1q0

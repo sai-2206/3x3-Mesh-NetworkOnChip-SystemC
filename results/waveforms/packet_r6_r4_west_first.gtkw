@@ -1,0 +1,25 @@
+[size] 1280 800
+[timestart] 0
+@28
+packet.clk
+packet.reset
+@28
+packet.pe6_inject_transfer
+@22
+packet.pe6_inject_sequence[1:0]
+@28
+packet.r6_to_r7_transfer
+@22
+packet.r6_to_r7_sequence[1:0]
+@28
+packet.r7_to_r4_transfer
+@22
+packet.r7_to_r4_sequence[1:0]
+@28
+packet.r4_to_pe4_transfer
+@22
+packet.r4_to_pe4_sequence[1:0]
+@28
+packet.pe4_deliver_transfer
+@22
+packet.pe4_deliver_sequence[1:0]

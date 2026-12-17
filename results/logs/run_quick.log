@@ -1,0 +1,25 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+[PASS] flit_test  (exit 0)
+[PASS] fifo_test  (exit 0)
+[PASS] routing_test  (exit 0)
+[PASS] arbiter_test  (exit 0)
+[PASS] crossbar_test  (exit 0)
+[PASS] reservation_test  (exit 0)
+[PASS] credit_cycle_test  (exit 0)
+[PASS] router_test  (exit 0)
+[PASS] router_reservation_test  (exit 0)
+[PASS] router_adaptive_test  (exit 0)
+[PASS] router_fifo_replacement_test  (exit 0)
+[PASS] processing_element_test  (exit 0)
+[PASS] systemc_backpressure_smoke  (exit 0)
+[PASS] systemc_multi_packet_smoke  (exit 0)
+[PASS] systemc_mesh_smoke  (exit 0)
+[PASS] deterministic_xy_R6_R4  (exit 0)
+[PASS] deterministic_west_first_R6_R4  (exit 0)
+
+Cases: 17  Passed: 17  Failed: 0
+Overall: PASS
+Detailed logs: results/logs

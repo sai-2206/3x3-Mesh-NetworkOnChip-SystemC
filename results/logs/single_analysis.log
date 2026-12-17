@@ -1,0 +1,14 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+[PASS] single_uniform_p100_s101_xy  (exit 0)
+[PASS] single_uniform_p100_s101_west_first  (exit 0)
+[PASS] single_hotspot_p100_s101_xy  (exit 0)
+[PASS] single_hotspot_p100_s101_west_first  (exit 0)
+[PASS] single_transpose_p100_s101_xy  (exit 0)
+[PASS] single_transpose_p100_s101_west_first  (exit 0)
+
+Cases: 6  Passed: 6  Failed: 0
+Overall: PASS
+Detailed logs: results/logs

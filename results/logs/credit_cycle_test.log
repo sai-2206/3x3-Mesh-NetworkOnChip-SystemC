@@ -1,0 +1,42 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: credit_cycle_test
+
+====================================
+  ATOMIC CREDIT CYCLE TESTS
+====================================
+
+[PASS] Initial available credits are four
+[PASS] Initial credit invariant holds
+[PASS] Setup transmission accepted
+[PASS] Setup transmission accepted
+[PASS] Setup transmission accepted
+[PASS] Setup flit arrival accepted
+[PASS] Setup flit arrival accepted
+[PASS] Setup downstream dequeue accepted
+[PASS] All four credit resources are available
+[PASS] Invariant holds before simultaneous events
+[PASS] Simultaneous send accepted
+[PASS] Simultaneous arrival accepted
+[PASS] Simultaneous dequeue accepted
+[PASS] Simultaneous credit return accepted
+[PASS] Available credits remain unchanged
+[PASS] FIFO occupancy remains unchanged
+[PASS] Forward pipeline occupancy remains unchanged
+[PASS] Return pipeline occupancy remains unchanged
+[PASS] Invariant holds after simultaneous events
+[PASS] Arrival rejected without pending flit
+[PASS] Dequeue rejected when FIFO is empty
+[PASS] Credit return rejected without pending credit
+[PASS] Invariant holds after rejected events
+
+====================================
+          TEST SUMMARY
+====================================
+Passed : 23
+Failed : 0
+Total  : 23
+
+ALL ATOMIC CREDIT TESTS PASSED!

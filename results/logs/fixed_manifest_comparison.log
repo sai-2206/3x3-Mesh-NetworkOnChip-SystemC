@@ -1,0 +1,17 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+[PASS] fixed_manifest_xy_020  (exit 0)
+[PASS] fixed_manifest_west_first_020  (exit 0)
+
+Cases: 2  Passed: 2  Failed: 0
+Overall: PASS
+Detailed logs: results/logs
+
+CONTROLLED COMPARISON: uniform p=0.20 seed=101
+Mode          Packets  Flits  Average   P95   Drain  Backpressure
+XY            505      2020   23.503    48    148    11
+West-First    505      2020   25.7089   58    239    27
+Manifest hash: 0xdbf648429815e464
+CSV: results/graphs/fixed_manifest_comparison.csv

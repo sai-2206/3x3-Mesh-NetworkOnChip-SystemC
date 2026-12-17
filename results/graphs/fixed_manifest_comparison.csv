@@ -1,0 +1,3 @@
+﻿"routing_mode","manifest_hash","packets","flits","average_latency_cycles","p95_latency_cycles","drain_cycles","manifest_backpressure_events"
+"XY","0xdbf648429815e464","505","2020","23.503","48","148","11"
+"West-First","0xdbf648429815e464","505","2020","25.7089","58","239","27"

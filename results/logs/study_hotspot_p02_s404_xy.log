@@ -1,0 +1,97 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+Routing: XY
+Traffic: Hotspot
+Injection probability: 0.02
+Random seed: 404
+Generation cycles: 2000
+Packet length: 4
+[PASS] Traffic manifest CSV written
+Manifest packets: 349
+Manifest flits: 1396
+Manifest replay cycles: 2003
+Manifest FNV-1a hash: 0x21fd9e46a5c87e37
+Manifest local packets: 43
+Mean minimal hops: 1.30659
+Generated packets: 349
+Completed injection packets: 349
+Generated flits: 1396
+PE transmitted flits: 1396
+PE received flits: 1396
+Collected flits: 1396
+Drain cycles: 112
+Manifest scheduled flits: 1396
+Manifest FIFO-forward backpressure events: 0
+[PASS] All manifest events scheduled
+[PASS] Replayed flits match manifest
+[PASS] Packet count matches independent manifest
+[PASS] Generator cutoff counters consistent
+[PASS] Network drained before timeout
+[PASS] All packets completely injected
+[PASS] All flit counts conserved
+Unique received packets: 349
+Complete packets: 349
+Incomplete packets: 0
+Missing packets: 0
+Received flits: 1396
+Duplicate flits: 0
+Invalid flits: 0
+Wrong-destination flits: 0
+Metadata errors: 0
+Packet-format errors: 0
+[PASS] All collected flits accepted and counted
+[PASS] Traffic payload and per-packet arrival order preserved
+[PASS] Every generated packet complete
+[PASS] Packet scoreboard reports PASS
+[PASS] Received packet metadata matches manifest
+Flits received at R4: 1396
+[PASS] All hotspot traffic delivered to configured PE
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+[PASS] PE protocol errors zero
+[PASS] Router protocol errors zero
+Successful HEAD decisions: 805
+Trace entries: 805
+XY-equivalent decisions: 805
+Adaptive alternative decisions: 0
+Credit-override decisions: 0
+Contention events: 425
+LOCAL selections: 349
+NORTH selections: 111
+EAST selections: 120
+SOUTH selections: 123
+WEST selections: 102
+[PASS] One trace entry per committed HEAD decision
+[PASS] Routing classifications account for HEAD transfers
+[PASS] XY makes no adaptive alternative decisions
+[PASS] One latency sample per packet
+[PASS] Latency instrumentation has no unmatched or pending events
+[PASS] Latency statistics match independently recomputed samples
+[PASS] Latency statistics positive and ordered
+Average latency: 50.4413 cycles
+Minimum latency: 7 cycles
+Maximum latency: 151 cycles
+Median latency (P50): 43 cycles
+95th percentile latency (P95): 115 cycles
+99th percentile latency (P99): 139 cycles
+Standard deviation: 33.2855 cycles
+Average latency: 504.413 ns
+Total Passed: 39
+Total Failed: 0
+XY Hotspot TEST: PASS

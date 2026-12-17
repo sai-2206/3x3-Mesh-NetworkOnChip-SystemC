@@ -1,0 +1,47 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: routing_test
+
+====================================
+     3x3 MESH NoC ROUTING TESTS
+====================================
+
+[PASS] R0 coordinates
+[PASS] R4 coordinates
+[PASS] R8 coordinates
+[PASS] Invalid router ID rejected
+[PASS] Coordinate to router ID conversion
+[PASS] Invalid coordinate rejected
+[PASS] R3 coordinate conversion
+[PASS] R4 NORTH neighbour is R7
+[PASS] R4 EAST neighbour is R5
+[PASS] R4 SOUTH neighbour is R1
+[PASS] R4 WEST neighbour is R3
+[PASS] R0 has no WEST neighbour
+[PASS] R8 has no NORTH neighbour
+[PASS] Invalid router has no neighbour
+[PASS] XY: R0 to R8 selects EAST first
+[PASS] XY: R2 to R8 selects NORTH
+[PASS] XY: R8 to R0 selects WEST first
+[PASS] XY: R6 to R0 selects SOUTH
+[PASS] West-First: R4 to R0 selects WEST
+[PASS] West-First: R4 to R8 has EAST and NORTH candidates
+[PASS] West-First: R4 to R2 has EAST and SOUTH candidates
+[PASS] West-First: NORTH-to-WEST turn prohibited
+[PASS] West-First: SOUTH-to-WEST turn prohibited
+[PASS] West-First: WEST input can select WEST output
+[PASS] Destination reached at current router
+[PASS] Invalid destination router rejected
+[PASS] Invalid current router rejected
+[PASS] Invalid input port rejected
+
+====================================
+             TEST SUMMARY
+====================================
+Passed : 28
+Failed : 0
+Total  : 28
+
+ALL ROUTING TESTS PASSED!

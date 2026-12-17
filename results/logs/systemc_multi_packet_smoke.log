@@ -1,0 +1,54 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_multi_packet_smoke
+
+====================================
+ SYSTEMC MULTI-PACKET TEST
+====================================
+
+[PASS] R0 and R1 initialized.
+
+--- Traffic Configuration ---
+Packet 30: 4 flits
+Packet 31: 8 flits
+Packet 32: 4 flits
+Total: 16 flits
+
+Injecting packets into R0 LOCAL...
+[PASS] All 16 flits injected.
+
+Creating congestion at R1 LOCAL...
+
+--- Congestion Status ---
+R1 LOCAL occupancy: 1/1
+R0 EAST credits: 0/4
+[PASS] R1 LOCAL output is full.
+[PASS] R0 EAST credits exhausted.
+
+Draining R1 LOCAL output...
+
+--- Packet Delivery ---
+Expected flits: 16
+Received flits: 16
+[PASS] All 16 flits received.
+[PASS] All flit contents preserved.
+[PASS] No flit loss, duplication, or reordering.
+
+--- Individual Packet Results ---
+Packet 30: 4/4 flits
+Packet 31: 8/8 flits
+Packet 32: 4/4 flits
+[PASS] All three packets delivered completely.
+
+--- Final Credit Status ---
+R0 EAST credits: 4/4
+R1 LOCAL credits: 4/4
+[PASS] All credits restored.
+[PASS] R0 protocol errors: 0
+[PASS] R1 protocol errors: 0
+
+====================================
+ MULTI-PACKET SYSTEMC TEST: PASS
+====================================

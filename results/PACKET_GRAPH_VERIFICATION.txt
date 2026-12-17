@@ -1,0 +1,4 @@
+PASS: packet_demo.bat -SkipBuild exits 0; both modes deliver 4/4 flits with 13-cycle latency.
+PASS: 20 CSV timing points per mode; 12 VCD signals per mode; every transfer pulse matches the CSV.
+PASS: both PNGs generated; XY graph visually reviewed for labels, legend and clipping.
+PASS: all 21 include headers unchanged, verified during build.

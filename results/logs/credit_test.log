@@ -1,0 +1,78 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: credit_test
+
+====================================
+  CREDIT-BASED FLOW CONTROL TESTS
+====================================
+
+[PASS] Default FIFO depth is 4
+[PASS] Initial available credits equal 4
+[PASS] Initial FIFO occupancy is 0
+[PASS] Initial pending pipeline count is 0
+[PASS] Transmission allowed initially
+[PASS] Arrival unavailable without pending flit
+[PASS] Dequeue unavailable when FIFO is empty
+[PASS] Credit return unavailable initially
+[PASS] Initial credit invariant holds
+[PASS] First flit successfully transmitted
+[PASS] First transmission consumes one credit
+[PASS] Second flit successfully transmitted
+[PASS] Third flit successfully transmitted
+[PASS] Fourth flit successfully transmitted
+[PASS] All four credits consumed
+[PASS] Transmission blocked when credits are exhausted
+[PASS] Fifth transmission rejected
+[PASS] Invariant holds after credit exhaustion
+[PASS] First flit arrives downstream
+[PASS] First flit moves into downstream FIFO
+[PASS] Second flit arrives downstream
+[PASS] Third flit arrives downstream
+[PASS] Fourth flit arrives downstream
+[PASS] Downstream FIFO reaches full capacity
+[PASS] No pending flit remains to arrive
+[PASS] Dequeue allowed when FIFO is full
+[PASS] Invariant holds with full FIFO
+[PASS] First downstream dequeue succeeds
+[PASS] Freed slot enters return pipeline
+[PASS] Credit not restored before return arrives
+[PASS] Second downstream dequeue succeeds
+[PASS] Third downstream dequeue succeeds
+[PASS] Fourth downstream dequeue succeeds
+[PASS] All four slots enter return pipeline
+[PASS] Dequeue blocked when FIFO is empty
+[PASS] Extra dequeue rejected
+[PASS] Invariant holds with all credits pending return
+[PASS] First credit successfully returned
+[PASS] First returned credit restores availability
+[PASS] New transmission allowed after credit return
+[PASS] New transmission consumes returned credit
+[PASS] New flit enters forward pipeline
+[PASS] Invariant holds after return and retransmission
+[PASS] Second credit returned
+[PASS] Third credit returned
+[PASS] Fourth credit returned
+[PASS] Three credits available after returns
+[PASS] Newly transmitted flit arrives downstream
+[PASS] New flit occupies downstream FIFO
+[PASS] Invariant holds after pipeline completion
+[PASS] Custom FIFO depth initializes correctly
+[PASS] Custom depth allows two transmissions
+[PASS] Custom depth prevents third transmission
+[PASS] Custom depth invariant holds
+[PASS] Reset restores four credits
+[PASS] Reset clears FIFO occupancy
+[PASS] Reset clears both pipeline counts
+[PASS] Invariant holds after reset
+[PASS] Zero FIFO depth rejected
+
+====================================
+          TEST SUMMARY
+====================================
+Passed : 59
+Failed : 0
+Total  : 59
+
+ALL CREDIT TESTS PASSED!

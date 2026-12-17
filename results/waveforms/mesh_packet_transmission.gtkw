@@ -1,0 +1,28 @@
+[*]
+[*] GTKWave Analyzer v3.3.127 (w)1999-2026 BSI
+[*] Mon Nov  9 17:34:38 2026
+[*]
+[dumpfile] "mesh_packet_transmission.vcd"
+[savefile] "mesh_packet_transmission.gtkw"
+[timestart] 0
+[size] 1280 800
+[pos] 50 50
+*-18.138666 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 310
+[signals_width] 390
+[sst_expanded] 1
+[sst_vpaned_height] 304
+@28
+SystemC.clk
+SystemC.reset
+@22
+SystemC.cycle[31:0]
+SystemC.pe6_transmitted_flits[31:0]
+SystemC.pe4_received_flits[31:0]
+SystemC.committed_head_decisions[31:0]
+SystemC.r6_selected_output[31:0]
+SystemC.r7_selected_output[31:0]
+@23
+SystemC.r4_selected_output[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

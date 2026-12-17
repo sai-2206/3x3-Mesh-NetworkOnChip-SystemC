@@ -1,0 +1,45 @@
+# Compiled binaries and build artifacts
+bin/
+build/
+out/
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Temporary waveform/log scratch outputs
+*.tmp
+*.bak
+results/waveform_audit/*.vcd
+results/waveform_audit/*.fst
+!results/waveform_audit/*.fst
+results/logs/*.tmp
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vs/
+*.user
+*.suo

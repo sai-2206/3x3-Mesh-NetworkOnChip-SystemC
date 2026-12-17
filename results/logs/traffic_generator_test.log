@@ -1,0 +1,44 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: traffic_generator_test
+
+====================================
+ TRAFFIC GENERATOR TEST
+====================================
+
+[TEST 1] Uniform Random Traffic
+[PASS] Uniform Random selects a valid non-local destination
+[PASS] Uniform Random is reproducible with the same seed
+
+[TEST 2] Transpose Traffic
+[PASS] Transpose destination mapping is correct
+
+[TEST 3] Hotspot Traffic
+[PASS] All sources select hotspot router R4
+[PASS] Hotspot destination can be changed to R8
+
+[TEST 4] Four-Flit Packet Generation
+[PASS] Four-flit packet generated with valid flits
+[PASS] Four-flit packet has correct HEAD/BODY/TAIL fields
+
+[TEST 5] Eight-Flit Packet Generation
+[PASS] Eight-flit packet generated with valid flits
+
+[TEST 6] Injection Probability
+[PASS] Injection probability 0.0 never injects
+[PASS] Injection probability 1.0 always injects
+
+[TEST 7] Invalid Input Handling
+[PASS] Invalid source ID rejected
+[PASS] Invalid packet length rejected
+[PASS] Invalid packet ID rejected
+[PASS] Invalid injection probability rejected
+[PASS] Invalid hotspot ID rejected
+
+====================================
+Total Passed: 15
+Total Failed: 0
+TRAFFIC GENERATOR TEST: PASS
+====================================

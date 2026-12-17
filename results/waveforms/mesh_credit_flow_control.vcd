@@ -1,0 +1,1257 @@
+$date
+     Nov 14, 2026       01:44:47
+$end
+
+$version
+ SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+$end
+
+$timescale
+     1 ps
+$end
+
+$scope module SystemC $end
+$var wire    1  aaaaa  clk       $end
+$var wire    1  aaaab  reset       $end
+$var wire   32  aaaac  cycle [31:0]  $end
+$var wire   32  aaaad  r6_east_credits [31:0]  $end
+$var wire   32  aaaae  r6_south_credits [31:0]  $end
+$var wire   32  aaaaf  r6_local_fifo_occupancy [31:0]  $end
+$var wire   32  aaaag  r7_west_fifo_occupancy [31:0]  $end
+$var wire   32  aaaah  r7_south_credits [31:0]  $end
+$var wire   32  aaaai  r4_north_fifo_occupancy [31:0]  $end
+$upscope $end
+$enddefinitions  $end
+
+$comment
+All initial values are dumped below at time 0 sec = 0 timescale units.
+$end
+
+$dumpvars
+1aaaaa
+1aaaab
+b0 aaaac
+b0 aaaad
+b0 aaaae
+b0 aaaaf
+b0 aaaag
+b0 aaaah
+b0 aaaai
+$end
+
+#5000
+0aaaaa
+
+#10000
+1aaaaa
+
+#15000
+0aaaaa
+
+#20000
+1aaaaa
+0aaaab
+
+#25000
+0aaaaa
+b1 aaaac
+b100 aaaad
+b100 aaaae
+b100 aaaah
+
+#30000
+1aaaaa
+
+#35000
+0aaaaa
+b10 aaaac
+
+#40000
+1aaaaa
+
+#45000
+0aaaaa
+b11 aaaac
+b1 aaaaf
+
+#50000
+1aaaaa
+
+#55000
+0aaaaa
+b100 aaaac
+b11 aaaad
+
+#60000
+1aaaaa
+
+#65000
+0aaaaa
+b101 aaaac
+b10 aaaad
+
+#70000
+1aaaaa
+
+#75000
+0aaaaa
+b110 aaaac
+b1 aaaad
+b1 aaaag
+
+#80000
+1aaaaa
+
+#85000
+0aaaaa
+b111 aaaac
+b0 aaaad
+b0 aaaaf
+b11 aaaah
+
+#90000
+1aaaaa
+
+#95000
+0aaaaa
+b1000 aaaac
+b10 aaaah
+
+#100000
+1aaaaa
+
+#105000
+0aaaaa
+b1001 aaaac
+b1 aaaah
+b1 aaaai
+
+#110000
+1aaaaa
+
+#115000
+0aaaaa
+b1010 aaaac
+b1 aaaad
+b0 aaaag
+b0 aaaah
+
+#120000
+1aaaaa
+
+#125000
+0aaaaa
+b1011 aaaac
+b10 aaaad
+
+#130000
+1aaaaa
+
+#135000
+0aaaaa
+b1100 aaaac
+b11 aaaad
+
+#140000
+1aaaaa
+
+#145000
+0aaaaa
+b1101 aaaac
+b100 aaaad
+b1 aaaah
+b0 aaaai
+
+#150000
+1aaaaa
+
+#155000
+0aaaaa
+b1110 aaaac
+b10 aaaah
+
+#160000
+1aaaaa
+
+#165000
+0aaaaa
+b1111 aaaac
+b11 aaaah
+
+#170000
+1aaaaa
+
+#175000
+0aaaaa
+b10000 aaaac
+b100 aaaah
+
+#180000
+1aaaaa
+
+#185000
+0aaaaa
+b10001 aaaac
+
+#190000
+1aaaaa
+
+#195000
+0aaaaa
+b10010 aaaac
+
+#200000
+1aaaaa
+
+#205000
+0aaaaa
+b10011 aaaac
+
+#210000
+1aaaaa
+
+#215000
+0aaaaa
+b10100 aaaac
+
+#220000
+1aaaaa
+
+#225000
+0aaaaa
+b10101 aaaac
+
+#230000
+1aaaaa
+
+#235000
+0aaaaa
+b10110 aaaac
+
+#240000
+1aaaaa
+
+#245000
+0aaaaa
+b10111 aaaac
+
+#250000
+1aaaaa
+
+#255000
+0aaaaa
+b11000 aaaac
+
+#260000
+1aaaaa
+
+#265000
+0aaaaa
+b11001 aaaac
+
+#270000
+1aaaaa
+
+#275000
+0aaaaa
+b11010 aaaac
+
+#280000
+1aaaaa
+
+#285000
+0aaaaa
+b11011 aaaac
+
+#290000
+1aaaaa
+
+#295000
+0aaaaa
+b11100 aaaac
+
+#300000
+1aaaaa
+
+#305000
+0aaaaa
+b11101 aaaac
+
+#310000
+1aaaaa
+
+#315000
+0aaaaa
+b11110 aaaac
+
+#320000
+1aaaaa
+
+#325000
+0aaaaa
+b11111 aaaac
+
+#330000
+1aaaaa
+
+#335000
+0aaaaa
+b100000 aaaac
+
+#340000
+1aaaaa
+
+#345000
+0aaaaa
+b100001 aaaac
+
+#350000
+1aaaaa
+
+#355000
+0aaaaa
+b100010 aaaac
+
+#360000
+1aaaaa
+
+#365000
+0aaaaa
+b100011 aaaac
+
+#370000
+1aaaaa
+
+#375000
+0aaaaa
+b100100 aaaac
+
+#380000
+1aaaaa
+
+#385000
+0aaaaa
+b100101 aaaac
+
+#390000
+1aaaaa
+
+#395000
+0aaaaa
+b100110 aaaac
+
+#400000
+1aaaaa
+
+#405000
+0aaaaa
+b100111 aaaac
+
+#410000
+1aaaaa
+
+#415000
+0aaaaa
+b101000 aaaac
+
+#420000
+1aaaaa
+
+#425000
+0aaaaa
+b101001 aaaac
+
+#430000
+1aaaaa
+
+#435000
+0aaaaa
+b101010 aaaac
+
+#440000
+1aaaaa
+
+#445000
+0aaaaa
+b101011 aaaac
+
+#450000
+1aaaaa
+
+#455000
+0aaaaa
+b101100 aaaac
+
+#460000
+1aaaaa
+
+#465000
+0aaaaa
+b101101 aaaac
+
+#470000
+1aaaaa
+
+#475000
+0aaaaa
+b101110 aaaac
+
+#480000
+1aaaaa
+
+#485000
+0aaaaa
+b101111 aaaac
+
+#490000
+1aaaaa
+
+#495000
+0aaaaa
+b110000 aaaac
+
+#500000
+1aaaaa
+
+#505000
+0aaaaa
+b110001 aaaac
+
+#510000
+1aaaaa
+
+#515000
+0aaaaa
+b110010 aaaac
+
+#520000
+1aaaaa
+
+#525000
+0aaaaa
+b110011 aaaac
+
+#530000
+1aaaaa
+
+#535000
+0aaaaa
+b110100 aaaac
+
+#540000
+1aaaaa
+
+#545000
+0aaaaa
+b110101 aaaac
+
+#550000
+1aaaaa
+
+#555000
+0aaaaa
+b110110 aaaac
+
+#560000
+1aaaaa
+
+#565000
+0aaaaa
+b110111 aaaac
+
+#570000
+1aaaaa
+
+#575000
+0aaaaa
+b111000 aaaac
+
+#580000
+1aaaaa
+
+#585000
+0aaaaa
+b111001 aaaac
+
+#590000
+1aaaaa
+
+#595000
+0aaaaa
+b111010 aaaac
+
+#600000
+1aaaaa
+
+#605000
+0aaaaa
+b111011 aaaac
+
+#610000
+1aaaaa
+
+#615000
+0aaaaa
+b111100 aaaac
+
+#620000
+1aaaaa
+
+#625000
+0aaaaa
+b111101 aaaac
+
+#630000
+1aaaaa
+
+#635000
+0aaaaa
+b111110 aaaac
+
+#640000
+1aaaaa
+
+#645000
+0aaaaa
+b111111 aaaac
+
+#650000
+1aaaaa
+
+#655000
+0aaaaa
+b1000000 aaaac
+
+#660000
+1aaaaa
+
+#665000
+0aaaaa
+b1000001 aaaac
+
+#670000
+1aaaaa
+
+#675000
+0aaaaa
+b1000010 aaaac
+
+#680000
+1aaaaa
+
+#685000
+0aaaaa
+b1000011 aaaac
+
+#690000
+1aaaaa
+
+#695000
+0aaaaa
+b1000100 aaaac
+
+#700000
+1aaaaa
+
+#705000
+0aaaaa
+b1000101 aaaac
+
+#710000
+1aaaaa
+
+#715000
+0aaaaa
+b1000110 aaaac
+
+#720000
+1aaaaa
+
+#725000
+0aaaaa
+b1000111 aaaac
+
+#730000
+1aaaaa
+
+#735000
+0aaaaa
+b1001000 aaaac
+
+#740000
+1aaaaa
+
+#745000
+0aaaaa
+b1001001 aaaac
+
+#750000
+1aaaaa
+
+#755000
+0aaaaa
+b1001010 aaaac
+
+#760000
+1aaaaa
+
+#765000
+0aaaaa
+b1001011 aaaac
+
+#770000
+1aaaaa
+
+#775000
+0aaaaa
+b1001100 aaaac
+
+#780000
+1aaaaa
+
+#785000
+0aaaaa
+b1001101 aaaac
+
+#790000
+1aaaaa
+
+#795000
+0aaaaa
+b1001110 aaaac
+
+#800000
+1aaaaa
+
+#805000
+0aaaaa
+b1001111 aaaac
+
+#810000
+1aaaaa
+
+#815000
+0aaaaa
+b1010000 aaaac
+
+#820000
+1aaaaa
+
+#825000
+0aaaaa
+b1010001 aaaac
+
+#830000
+1aaaaa
+
+#835000
+0aaaaa
+b1010010 aaaac
+
+#840000
+1aaaaa
+
+#845000
+0aaaaa
+b1010011 aaaac
+
+#850000
+1aaaaa
+
+#855000
+0aaaaa
+b1010100 aaaac
+
+#860000
+1aaaaa
+
+#865000
+0aaaaa
+b1010101 aaaac
+
+#870000
+1aaaaa
+
+#875000
+0aaaaa
+b1010110 aaaac
+
+#880000
+1aaaaa
+
+#885000
+0aaaaa
+b1010111 aaaac
+
+#890000
+1aaaaa
+
+#895000
+0aaaaa
+b1011000 aaaac
+
+#900000
+1aaaaa
+
+#905000
+0aaaaa
+b1011001 aaaac
+
+#910000
+1aaaaa
+
+#915000
+0aaaaa
+b1011010 aaaac
+
+#920000
+1aaaaa
+
+#925000
+0aaaaa
+b1011011 aaaac
+
+#930000
+1aaaaa
+
+#935000
+0aaaaa
+b1011100 aaaac
+
+#940000
+1aaaaa
+
+#945000
+0aaaaa
+b1011101 aaaac
+
+#950000
+1aaaaa
+
+#955000
+0aaaaa
+b1011110 aaaac
+
+#960000
+1aaaaa
+
+#965000
+0aaaaa
+b1011111 aaaac
+
+#970000
+1aaaaa
+
+#975000
+0aaaaa
+b1100000 aaaac
+
+#980000
+1aaaaa
+
+#985000
+0aaaaa
+b1100001 aaaac
+
+#990000
+1aaaaa
+
+#995000
+0aaaaa
+b1100010 aaaac
+
+#1000000
+1aaaaa
+
+#1005000
+0aaaaa
+b1100011 aaaac
+
+#1010000
+1aaaaa
+
+#1015000
+0aaaaa
+b1100100 aaaac
+
+#1020000
+1aaaaa
+
+#1025000
+0aaaaa
+b1100101 aaaac
+
+#1030000
+1aaaaa
+
+#1035000
+0aaaaa
+b1100110 aaaac
+
+#1040000
+1aaaaa
+
+#1045000
+0aaaaa
+b1100111 aaaac
+
+#1050000
+1aaaaa
+
+#1055000
+0aaaaa
+b1101000 aaaac
+
+#1060000
+1aaaaa
+
+#1065000
+0aaaaa
+b1101001 aaaac
+
+#1070000
+1aaaaa
+
+#1075000
+0aaaaa
+b1101010 aaaac
+
+#1080000
+1aaaaa
+
+#1085000
+0aaaaa
+b1101011 aaaac
+
+#1090000
+1aaaaa
+
+#1095000
+0aaaaa
+b1101100 aaaac
+
+#1100000
+1aaaaa
+
+#1105000
+0aaaaa
+b1101101 aaaac
+
+#1110000
+1aaaaa
+
+#1115000
+0aaaaa
+b1101110 aaaac
+
+#1120000
+1aaaaa
+
+#1125000
+0aaaaa
+b1101111 aaaac
+
+#1130000
+1aaaaa
+
+#1135000
+0aaaaa
+b1110000 aaaac
+
+#1140000
+1aaaaa
+
+#1145000
+0aaaaa
+b1110001 aaaac
+
+#1150000
+1aaaaa
+
+#1155000
+0aaaaa
+b1110010 aaaac
+
+#1160000
+1aaaaa
+
+#1165000
+0aaaaa
+b1110011 aaaac
+
+#1170000
+1aaaaa
+
+#1175000
+0aaaaa
+b1110100 aaaac
+
+#1180000
+1aaaaa
+
+#1185000
+0aaaaa
+b1110101 aaaac
+
+#1190000
+1aaaaa
+
+#1195000
+0aaaaa
+b1110110 aaaac
+
+#1200000
+1aaaaa
+
+#1205000
+0aaaaa
+b1110111 aaaac
+
+#1210000
+1aaaaa
+
+#1215000
+0aaaaa
+b1111000 aaaac
+
+#1220000
+1aaaaa
+
+#1225000
+0aaaaa
+b1111001 aaaac
+
+#1230000
+1aaaaa
+
+#1235000
+0aaaaa
+b1111010 aaaac
+
+#1240000
+1aaaaa
+
+#1245000
+0aaaaa
+b1111011 aaaac
+
+#1250000
+1aaaaa
+
+#1255000
+0aaaaa
+b1111100 aaaac
+
+#1260000
+1aaaaa
+
+#1265000
+0aaaaa
+b1111101 aaaac
+
+#1270000
+1aaaaa
+
+#1275000
+0aaaaa
+b1111110 aaaac
+
+#1280000
+1aaaaa
+
+#1285000
+0aaaaa
+b1111111 aaaac
+
+#1290000
+1aaaaa
+
+#1295000
+0aaaaa
+b10000000 aaaac
+
+#1300000
+1aaaaa
+
+#1305000
+0aaaaa
+b10000001 aaaac
+
+#1310000
+1aaaaa
+
+#1315000
+0aaaaa
+b10000010 aaaac
+
+#1320000
+1aaaaa
+
+#1325000
+0aaaaa
+b10000011 aaaac
+
+#1330000
+1aaaaa
+
+#1335000
+0aaaaa
+b10000100 aaaac
+
+#1340000
+1aaaaa
+
+#1345000
+0aaaaa
+b10000101 aaaac
+
+#1350000
+1aaaaa
+
+#1355000
+0aaaaa
+b10000110 aaaac
+
+#1360000
+1aaaaa
+
+#1365000
+0aaaaa
+b10000111 aaaac
+
+#1370000
+1aaaaa
+
+#1375000
+0aaaaa
+b10001000 aaaac
+
+#1380000
+1aaaaa
+
+#1385000
+0aaaaa
+b10001001 aaaac
+
+#1390000
+1aaaaa
+
+#1395000
+0aaaaa
+b10001010 aaaac
+
+#1400000
+1aaaaa
+
+#1405000
+0aaaaa
+b10001011 aaaac
+
+#1410000
+1aaaaa
+
+#1415000
+0aaaaa
+b10001100 aaaac
+
+#1420000
+1aaaaa
+
+#1425000
+0aaaaa
+b10001101 aaaac
+
+#1430000
+1aaaaa
+
+#1435000
+0aaaaa
+b10001110 aaaac
+
+#1440000
+1aaaaa
+
+#1445000
+0aaaaa
+b10001111 aaaac
+
+#1450000
+1aaaaa
+
+#1455000
+0aaaaa
+b10010000 aaaac
+
+#1460000
+1aaaaa
+
+#1465000
+0aaaaa
+b10010001 aaaac
+
+#1470000
+1aaaaa
+
+#1475000
+0aaaaa
+b10010010 aaaac
+
+#1480000
+1aaaaa
+
+#1485000
+0aaaaa
+b10010011 aaaac
+
+#1490000
+1aaaaa
+
+#1495000
+0aaaaa
+b10010100 aaaac
+
+#1500000
+1aaaaa
+
+#1505000
+0aaaaa
+b10010101 aaaac
+
+#1510000
+1aaaaa
+
+#1515000
+0aaaaa
+b10010110 aaaac
+
+#1520000
+1aaaaa
+
+#1525000
+0aaaaa
+b10010111 aaaac
+
+#1530000
+1aaaaa
+
+#1535000
+0aaaaa
+b10011000 aaaac
+
+#1540000
+1aaaaa
+
+#1545000
+0aaaaa
+b10011001 aaaac
+
+#1550000
+1aaaaa
+
+#1555000
+0aaaaa
+b10011010 aaaac
+
+#1560000
+1aaaaa
+
+#1565000
+0aaaaa
+b10011011 aaaac
+
+#1570000
+1aaaaa
+
+#1575000
+0aaaaa
+b10011100 aaaac
+
+#1580000
+1aaaaa
+
+#1585000
+0aaaaa
+b10011101 aaaac
+
+#1590000
+1aaaaa
+
+#1595000
+0aaaaa
+b10011110 aaaac
+
+#1600000
+1aaaaa
+
+#1605000
+0aaaaa
+b10011111 aaaac
+
+#1610000
+1aaaaa
+
+#1615000
+0aaaaa
+b10100000 aaaac
+
+#1620000
+1aaaaa
+
+#1625000
+0aaaaa
+
+#1630000
+1aaaaa
+
+#1635000
+0aaaaa
+
+#1640000
+1aaaaa
+
+#1645000
+0aaaaa
+
+#1650000
+1aaaaa
+
+#1655000
+0aaaaa
+
+#1660000
+1aaaaa
+
+#1665000
+0aaaaa
+
+#1670000
+1aaaaa
+
+#1675000
+0aaaaa
+
+#1680000
+1aaaaa
+
+#1685000
+0aaaaa
+
+#1690000
+1aaaaa
+
+#1695000
+0aaaaa
+
+#1700000
+1aaaaa
+
+#1705000
+0aaaaa
+
+#1710000
+1aaaaa
+
+#1715000
+0aaaaa
+
+#1720000

@@ -1,0 +1,6 @@
+PASS: default flow and all three optional views exit 0 for both routing modes.
+PASS: identical measured timing summaries in all four views; 4/4 flits, latency 13 cycles.
+PASS: all payload/order/path/protocol and controlled-credit checks.
+PASS: 292 chronological flow rows across both modes; fixed column positions 0/13/25/48; maximum width 112.
+PASS: reconstructed internal transfer edges match saved HEAD traces and per-flit post-transfer credits.
+PASS: build verifies all 21 include headers byte for byte against original ZIP.

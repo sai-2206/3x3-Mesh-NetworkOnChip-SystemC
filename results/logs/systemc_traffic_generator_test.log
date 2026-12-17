@@ -1,0 +1,56 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_traffic_generator_test
+
+====================================
+ SYSTEMC TRAFFIC SCHEDULER TEST
+====================================
+
+[TEST 1] Reset verification
+[PASS] Generated packet counter reset
+[PASS] Completed packet counter reset
+[PASS] Injected flit counter reset
+[PASS] Injection opportunity counter reset
+
+[TEST 2] Four-flit packet generation
+
+[DEBUG] Four-flit phase
+Generated packets: 18
+Completed packets: 18
+Injected flits: 72
+Collected flits: 72
+Expected flits: 72
+Format validation: VALID
+[PASS] Four-flit packets generated
+[PASS] All four-flit packets completed
+[PASS] Generated packet count is consistent
+[PASS] Four-flit packet format and output count verified
+[PASS] Exactly four flits injected per generated packet
+
+[TEST 3] Eight-flit packet generation
+
+[DEBUG] Eight-flit phase
+Generated packets: 18
+Completed packets: 18
+Injected flits: 144
+Collected flits: 144
+Expected flits: 144
+Format validation: VALID
+[PASS] Eight-flit packets generated
+[PASS] All eight-flit packets completed
+[PASS] Eight-flit packet format and output count verified
+[PASS] Exactly eight flits injected per generated packet
+
+--- Scheduler Statistics ---
+Generated packets: 36
+Completed packets: 36
+Injected flits: 216
+Injection opportunities: 144
+
+====================================
+Total Passed: 13
+Total Failed: 0
+SYSTEMC TRAFFIC SCHEDULER TEST: PASS
+====================================

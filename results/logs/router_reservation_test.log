@@ -1,0 +1,37 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: router_reservation_test
+
+====================================
+  WORMHOLE RESERVATION TESTS
+====================================
+
+[PASS] First packet HEAD accepted at LOCAL
+[PASS] First packet HEAD forwarded EAST
+[PASS] Correct first packet forwarded
+[PASS] First packet acquires EAST reservation
+[PASS] First packet BODY accepted at LOCAL
+[PASS] Second packet HEAD accepted at SOUTH
+[PASS] First packet BODY forwarded EAST
+[PASS] First packet retains EAST output ownership
+[PASS] Second packet remains buffered at SOUTH
+[PASS] EAST reservation remains active after BODY
+[PASS] First packet TAIL accepted at LOCAL
+[PASS] First packet TAIL forwarded EAST
+[PASS] Correct TAIL forwarded
+[PASS] EAST reservation released after TAIL
+[PASS] Second packet remains buffered until reservation release
+[PASS] Second packet forwarded after reservation release
+[PASS] Second packet is the packet forwarded
+[PASS] Second packet acquires EAST reservation
+
+====================================
+          TEST SUMMARY
+====================================
+Passed : 18
+Failed : 0
+Total  : 18
+
+ALL WORMHOLE RESERVATION TESTS PASSED!

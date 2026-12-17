@@ -1,0 +1,16 @@
+{
+  "configurations": [
+    {
+      "name": "MSYS2-UCRT64-SystemC",
+      "includePath": [
+        "${workspaceFolder}/include",
+        "C:/Users/thali/OneDrive/Desktop/systemc-3.0.2/install/include"
+      ],
+      "compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
+      "cStandard": "c17",
+      "cppStandard": "c++20",
+      "intelliSenseMode": "windows-gcc-x64"
+    }
+  ],
+  "version": 4
+}

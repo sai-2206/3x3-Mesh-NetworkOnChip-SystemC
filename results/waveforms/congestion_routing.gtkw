@@ -1,0 +1,32 @@
+[*]
+[*] GTKWave Analyzer v3.3.127 (w)1999-2026 BSI
+[*] Mon Nov  9 17:32:48 2026
+[*]
+[dumpfile] "congestion_routing.vcd"
+[savefile] "congestion_routing.gtkw"
+[timestart] 0
+[size] 1280 800
+[pos] 50 50
+*-15.205309 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 310
+[signals_width] 378
+[sst_expanded] 1
+[sst_vpaned_height] 304
+@28
+SystemC.clk
+SystemC.reset
+@22
+SystemC.cycle[31:0]
+@28
+SystemC.congestion_active
+SystemC.target_head_valid
+@22
+SystemC.east_available_credits[31:0]
+SystemC.south_available_credits[31:0]
+SystemC.selected_output[31:0]
+@28
+SystemC.adaptive_alternative_selected
+@29
+SystemC.head_route_committed
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,57 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: crossbar_test
+
+====================================
+       5x5 CROSSBAR TESTS
+====================================
+
+[PASS] No connections initially
+[PASS] LOCAL input initially disconnected
+[PASS] EAST output initially unused
+[PASS] Unconnected input returns -1
+[PASS] LOCAL input connects to EAST output
+[PASS] LOCAL input connection detected
+[PASS] EAST output marked as used
+[PASS] Connected output correctly identified
+[PASS] Connection count equals one
+[PASS] Already connected input cannot connect again
+[PASS] Connection count unchanged after input conflict
+[PASS] Two inputs cannot use the same output
+[PASS] Original connection remains unchanged
+[PASS] Conflicting input remains disconnected
+[PASS] LOCAL to EAST connection established
+[PASS] NORTH to SOUTH connection established
+[PASS] WEST to LOCAL connection established
+[PASS] Three independent connections established
+[PASS] Three simultaneous transfers completed
+[PASS] Correct input transfer flags set
+[PASS] Unconnected inputs do not transfer
+[PASS] LOCAL input flit delivered to EAST output
+[PASS] NORTH input flit delivered to SOUTH output
+[PASS] WEST input flit delivered to LOCAL output
+[PASS] LOCAL input connection removed
+[PASS] LOCAL input now disconnected
+[PASS] EAST output becomes available
+[PASS] Connection count decreases after disconnect
+[PASS] Released EAST output can be reused
+[PASS] Invalid input index rejected
+[PASS] Invalid output index rejected
+[PASS] Invalid input connection query handled
+[PASS] Invalid output query handled
+[PASS] Invalid input output lookup returns -1
+[PASS] Invalid disconnect request rejected
+[PASS] Reset clears all connections
+[PASS] All inputs disconnected after reset
+[PASS] All outputs available after reset
+
+====================================
+          TEST SUMMARY
+====================================
+Passed : 38
+Failed : 0
+Total  : 38
+
+ALL CROSSBAR TESTS PASSED!

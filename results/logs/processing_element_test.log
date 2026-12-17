@@ -1,0 +1,37 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: processing_element_test
+
+====================================
+ PROCESSING ELEMENT TEST
+====================================
+
+[TEST 1] Initial credits
+[PASS] Initial credits = 4
+
+[TEST 2] Flit transmission
+[PASS] Four flits transmitted correctly
+[PASS] Injection credits exhausted correctly
+
+[TEST 3] Injection backpressure
+[PASS] Transmission blocked at zero credits
+[PASS] Transmission resumed after credit return
+
+[TEST 4] Flit reception
+[PASS] Received flit delivered correctly
+[PASS] Receive credit returned correctly
+
+[TEST 5] Receive backpressure
+[PASS] PE retained flit under receive backpressure
+
+--- PE Statistics ---
+Transmitted flits: 5
+Received flits: 2
+Available TX credits: 0/4
+Protocol errors: 0
+
+====================================
+ PROCESSING ELEMENT TEST: PASS
+====================================

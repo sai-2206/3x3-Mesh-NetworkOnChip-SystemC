@@ -1,0 +1,463 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+============================================================
+XY R6 -> R4 PACKET WALKTHROUGH
+============================================================
+R6=(0,2), R4=(1,1); displacement dx=+1, dy=-1.
+Packet 66: HEAD[0], BODY[1], BODY[2], TAIL[3].
+Clock 10 ns. No background traffic in this full-mesh experiment.
+XY: finish horizontal displacement before vertical displacement.
+LINK events below are successful FIFO-channel transfers.
+Data path: PE -> transport FIFO -> staging -> core FIFO -> output.
+SAMPLE observations are taken after clock activity.
+They are not new pipeline stages or clock edges.
+
+HEAD establishes the reservation; BODY follows it; TAIL releases it.
+HOW TO READ            Read the numbered steps in order. Router sections
+                       overlap in simulation time: different flits can move at
+                       different routers together.
+MEASURED               Channel-operation times, HEAD routing decisions, FIFO
+                       occupancy and credits come from this simulation.
+CODE EXPLANATION       Request, arbitration, crossbar and reservation
+                       descriptions explain the unchanged RouterCore code. They
+                       are not separately timestamped probes or one clock cycle
+                       per row.
+
+===============================================================================
+STEP 1 - PREPARE THE PACKET AND INJECT IT FROM PE6
+-------------------------------------------------------------------------------
+Packet generation      The testbench creates packet 66 for PE4 and queues HEAD,
+                       BODY, BODY, TAIL for PE6. This demonstration does not
+                       use random traffic.
+PE injection           PE6 uses injection credits to write each flit into the
+                       transport FIFO connected to R6 LOCAL input.
+FLIT          PE6 WRITES FIFO   NEXT BUFFER
+HEAD[0]       30 ns             R6 LOCAL transport FIFO
+BODY[1]       40 ns             R6 LOCAL transport FIFO
+BODY[2]       50 ns             R6 LOCAL transport FIFO
+TAIL[3]       60 ns             R6 LOCAL transport FIFO
+
+===============================================================================
+STEP 2 - R6: LOCAL INPUT -> EAST OUTPUT
+-------------------------------------------------------------------------------
+1. Input buffering     HEAD is read from the transport FIFO into wrapper
+                       staging at 40 ns. It then enters the router core input
+                       FIFO.
+   FIFO observation    At 45 ns, the LOCAL core FIFO contains 1/4 flits.
+2. HEAD routing        R6=(0,2), R4=(1,1). XY first changes X: EAST takes the
+                       packet toward X=1.
+   Saved decision      Legal outputs={EAST}; chosen=EAST; available
+                       chosen-output credits=4.
+3. Eligibility         For HEAD, the output reservation must be free and
+                       downstream credit must be available. These checks allow
+                       a request in this run.
+4. Router request      LOCAL input requests EAST output. PE packet generation
+                       and this internal router request are different
+                       operations.
+5. Arbitration         The EAST output arbiter selects LOCAL input. This
+                       demonstration has one packet, so there is no competing
+                       input request.
+6. Crossbar            The crossbar connects LOCAL input to EAST output and
+                       transfers HEAD inside the router core.
+7. HEAD commit         Pop HEAD from the input FIFO, spend one downstream
+                       credit, and reserve EAST for this packet. Freeing the
+                       input slot also notifies the upstream sender through the
+                       credit-return path.
+8. Output channel      The wrapper later writes HEAD into the output transport
+                       FIFO at 60 ns. This is the measured channel transfer,
+                       after the internal crossbar transfer.
+9. BODY and TAIL       BODY[1], BODY[2] and TAIL[3] use the existing
+                       reservation. Each still needs credit, an arbiter grant
+                       and crossbar transfer. No fresh HEAD route is computed
+                       for them.
+   Release             TAIL releases this router's output reservation when its
+                       core transfer commits. It need not have reached PE4 yet.
+
+FLIT          FIFO -> INPUT STAGING   OUTPUT CHANNEL WRITE
+HEAD[0]       40 ns                   60 ns
+BODY[1]       50 ns                   70 ns
+BODY[2]       60 ns                   80 ns
+TAIL[3]       70 ns                   90 ns
+Read this table        The left time is wrapper input acceptance; the right
+                       time is output-channel transmission. Internal FIFO and
+                       crossbar actions occur between them.
+
+===============================================================================
+STEP 3 - R7: WEST INPUT -> SOUTH OUTPUT
+-------------------------------------------------------------------------------
+1. Input buffering     HEAD is read from the transport FIFO into wrapper
+                       staging at 70 ns. It then enters the router core input
+                       FIFO.
+   FIFO observation    At 75 ns, the WEST core FIFO contains 1/4 flits.
+2. HEAD routing        R7=(1,2) already has destination X=1. Move SOUTH to
+                       reach destination Y=1.
+   Saved decision      Legal outputs={SOUTH}; chosen=SOUTH; available
+                       chosen-output credits=4.
+3. Eligibility         For HEAD, the output reservation must be free and
+                       downstream credit must be available. These checks allow
+                       a request in this run.
+4. Router request      WEST input requests SOUTH output. PE packet generation
+                       and this internal router request are different
+                       operations.
+5. Arbitration         The SOUTH output arbiter selects WEST input. This
+                       demonstration has one packet, so there is no competing
+                       input request.
+6. Crossbar            The crossbar connects WEST input to SOUTH output and
+                       transfers HEAD inside the router core.
+7. HEAD commit         Pop HEAD from the input FIFO, spend one downstream
+                       credit, and reserve SOUTH for this packet. Freeing the
+                       input slot also notifies the upstream sender through the
+                       credit-return path.
+8. Output channel      The wrapper later writes HEAD into the output transport
+                       FIFO at 90 ns. This is the measured channel transfer,
+                       after the internal crossbar transfer.
+9. BODY and TAIL       BODY[1], BODY[2] and TAIL[3] use the existing
+                       reservation. Each still needs credit, an arbiter grant
+                       and crossbar transfer. No fresh HEAD route is computed
+                       for them.
+   Release             TAIL releases this router's output reservation when its
+                       core transfer commits. It need not have reached PE4 yet.
+
+FLIT          FIFO -> INPUT STAGING   OUTPUT CHANNEL WRITE
+HEAD[0]       70 ns                   90 ns
+BODY[1]       80 ns                   100 ns
+BODY[2]       90 ns                   110 ns
+TAIL[3]       100 ns                  120 ns
+Read this table        The left time is wrapper input acceptance; the right
+                       time is output-channel transmission. Internal FIFO and
+                       crossbar actions occur between them.
+
+===============================================================================
+STEP 4 - R4: NORTH INPUT -> LOCAL OUTPUT
+-------------------------------------------------------------------------------
+1. Input buffering     HEAD is read from the transport FIFO into wrapper
+                       staging at 100 ns. It then enters the router core input
+                       FIFO.
+   FIFO observation    At 105 ns, the NORTH core FIFO contains 1/4 flits.
+2. HEAD routing        R4 is the destination router. Select LOCAL to reach PE4.
+   Saved decision      Legal outputs={LOCAL}; chosen=LOCAL; available
+                       chosen-output credits=4.
+3. Eligibility         For HEAD, the output reservation must be free and
+                       downstream credit must be available. These checks allow
+                       a request in this run.
+4. Router request      NORTH input requests LOCAL output. PE packet generation
+                       and this internal router request are different
+                       operations.
+5. Arbitration         The LOCAL output arbiter selects NORTH input. This
+                       demonstration has one packet, so there is no competing
+                       input request.
+6. Crossbar            The crossbar connects NORTH input to LOCAL output and
+                       transfers HEAD inside the router core.
+7. HEAD commit         Pop HEAD from the input FIFO, spend one downstream
+                       credit, and reserve LOCAL for this packet. Freeing the
+                       input slot also notifies the upstream sender through the
+                       credit-return path.
+8. Output channel      The wrapper later writes HEAD into the output transport
+                       FIFO at 120 ns. This is the measured channel transfer,
+                       after the internal crossbar transfer.
+9. BODY and TAIL       BODY[1], BODY[2] and TAIL[3] use the existing
+                       reservation. Each still needs credit, an arbiter grant
+                       and crossbar transfer. No fresh HEAD route is computed
+                       for them.
+   Release             TAIL releases this router's output reservation when its
+                       core transfer commits. It need not have reached PE4 yet.
+
+FLIT          FIFO -> INPUT STAGING   OUTPUT CHANNEL WRITE
+HEAD[0]       100 ns                  120 ns
+BODY[1]       110 ns                  130 ns
+BODY[2]       120 ns                  140 ns
+TAIL[3]       130 ns                  150 ns
+Read this table        The left time is wrapper input acceptance; the right
+                       time is output-channel transmission. Internal FIFO and
+                       crossbar actions occur between them.
+
+===============================================================================
+STEP 5 - PE4 RECEIVES THE COMPLETE PACKET
+-------------------------------------------------------------------------------
+Destination PE         PE4 reads its incoming router channel and writes each
+                       flit into the external receive FIFO. That successful
+                       write is delivery in this testbench.
+HEAD[0]                Delivered to PE4 receive FIFO at 130 ns.
+BODY[1]                Delivered to PE4 receive FIFO at 140 ns.
+BODY[2]                Delivered to PE4 receive FIFO at 150 ns.
+TAIL[3]                Delivered to PE4 receive FIFO at 160 ns.
+
+===============================================================================
+STEP 6 - CREDIT BOOKKEEPING FINISHES AFTER DELIVERY
+-------------------------------------------------------------------------------
+Credit manager         A credit is permission to send into a downstream buffer
+                       slot. Sending spends one; downstream removal returns one
+                       through registered stages. Credits and reservations are
+                       controls, not extra places a flit visits.
+OUTPUT            FIRST 0/4 SAMPLE      RESTORED 4/4 SAMPLE
+R6 EAST           85 ns                 145 ns
+R7 SOUTH          115 ns                175 ns
+R4 LOCAL          145 ns                195 ns
+Packet latency         Measured from HEAD injection to TAIL delivery, divided
+                       by the 10 ns clock period. The later credit-recovery
+                       samples do not extend packet latency. See the measured
+                       summary below.
+
+[PASS] seq=0 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=1 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=2 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=3 complete 72-bit encoding, payload, QoS and order
+
+PER-FLIT TIMING SUMMARY (ns; successful channel operations)
+FLIT        INJECT    R6 LINK   R7 LINK   EJECT     DELIVER   
+HEAD[0]     30 ns     60 ns     90 ns     120 ns    130 ns    
+BODY[1]     40 ns     70 ns     100 ns    130 ns    140 ns    
+BODY[2]     50 ns     80 ns     110 ns    140 ns    150 ns    
+TAIL[3]     60 ns     90 ns     120 ns    150 ns    160 ns    
+Received 4/4 flits; packet latency=13 cycles.
+[PASS] Full-mesh packet path, delivery, integrity and protocol checks
+
+CONTROLLED ROUTER-ONLY CREDIT EXPERIMENT
+Separate from the full-mesh packet delivery above.
+  Background seq=0 -> EAST; available EAST credits=3
+  Background seq=1 -> EAST; available EAST credits=2
+  Background seq=2 -> EAST; available EAST credits=1
+  Background seq=3 -> EAST; available EAST credits=0
+  Background TAIL released EAST reservation. Downstream dequeues are withheld.
+  Target HEAD: R6 -> R4. EAST credits=0; SOUTH credits=4.
+  XY: EAST is the only legal output -> WAIT. HEAD remains queued; no credit.
+[PASS] Controlled credit experiment
+
+============================================================
+WEST-FIRST R6 -> R4 PACKET WALKTHROUGH
+============================================================
+R6=(0,2), R4=(1,1); displacement dx=+1, dy=-1.
+Packet 66: HEAD[0], BODY[1], BODY[2], TAIL[3].
+Clock 10 ns. No background traffic in this full-mesh experiment.
+West-First: obey legal turns, then use the highest-credit eligible output.
+At R6, EAST and SOUTH are legal; equal credits use EAST tie priority.
+LINK events below are successful FIFO-channel transfers.
+Data path: PE -> transport FIFO -> staging -> core FIFO -> output.
+SAMPLE observations are taken after clock activity.
+They are not new pipeline stages or clock edges.
+
+HEAD establishes the reservation; BODY follows it; TAIL releases it.
+HOW TO READ            Read the numbered steps in order. Router sections
+                       overlap in simulation time: different flits can move at
+                       different routers together.
+MEASURED               Channel-operation times, HEAD routing decisions, FIFO
+                       occupancy and credits come from this simulation.
+CODE EXPLANATION       Request, arbitration, crossbar and reservation
+                       descriptions explain the unchanged RouterCore code. They
+                       are not separately timestamped probes or one clock cycle
+                       per row.
+
+===============================================================================
+STEP 1 - PREPARE THE PACKET AND INJECT IT FROM PE6
+-------------------------------------------------------------------------------
+Packet generation      The testbench creates packet 66 for PE4 and queues HEAD,
+                       BODY, BODY, TAIL for PE6. This demonstration does not
+                       use random traffic.
+PE injection           PE6 uses injection credits to write each flit into the
+                       transport FIFO connected to R6 LOCAL input.
+FLIT          PE6 WRITES FIFO   NEXT BUFFER
+HEAD[0]       30 ns             R6 LOCAL transport FIFO
+BODY[1]       40 ns             R6 LOCAL transport FIFO
+BODY[2]       50 ns             R6 LOCAL transport FIFO
+TAIL[3]       60 ns             R6 LOCAL transport FIFO
+
+===============================================================================
+STEP 2 - R6: LOCAL INPUT -> EAST OUTPUT
+-------------------------------------------------------------------------------
+1. Input buffering     HEAD is read from the transport FIFO into wrapper
+                       staging at 40 ns. It then enters the router core input
+                       FIFO.
+   FIFO observation    At 45 ns, the LOCAL core FIFO contains 1/4 flits.
+2. HEAD routing        R6=(0,2), R4=(1,1). West-First permits EAST and SOUTH
+                       here. Both have 4 credits; the tie priority selects
+                       EAST.
+   Saved decision      Legal outputs={EAST,SOUTH}; chosen=EAST; available
+                       chosen-output credits=4.
+3. Eligibility         For HEAD, the output reservation must be free and
+                       downstream credit must be available. These checks allow
+                       a request in this run.
+4. Router request      LOCAL input requests EAST output. PE packet generation
+                       and this internal router request are different
+                       operations.
+5. Arbitration         The EAST output arbiter selects LOCAL input. This
+                       demonstration has one packet, so there is no competing
+                       input request.
+6. Crossbar            The crossbar connects LOCAL input to EAST output and
+                       transfers HEAD inside the router core.
+7. HEAD commit         Pop HEAD from the input FIFO, spend one downstream
+                       credit, and reserve EAST for this packet. Freeing the
+                       input slot also notifies the upstream sender through the
+                       credit-return path.
+8. Output channel      The wrapper later writes HEAD into the output transport
+                       FIFO at 60 ns. This is the measured channel transfer,
+                       after the internal crossbar transfer.
+9. BODY and TAIL       BODY[1], BODY[2] and TAIL[3] use the existing
+                       reservation. Each still needs credit, an arbiter grant
+                       and crossbar transfer. No fresh HEAD route is computed
+                       for them.
+   Release             TAIL releases this router's output reservation when its
+                       core transfer commits. It need not have reached PE4 yet.
+
+FLIT          FIFO -> INPUT STAGING   OUTPUT CHANNEL WRITE
+HEAD[0]       40 ns                   60 ns
+BODY[1]       50 ns                   70 ns
+BODY[2]       60 ns                   80 ns
+TAIL[3]       70 ns                   90 ns
+Read this table        The left time is wrapper input acceptance; the right
+                       time is output-channel transmission. Internal FIFO and
+                       crossbar actions occur between them.
+
+===============================================================================
+STEP 3 - R7: WEST INPUT -> SOUTH OUTPUT
+-------------------------------------------------------------------------------
+1. Input buffering     HEAD is read from the transport FIFO into wrapper
+                       staging at 70 ns. It then enters the router core input
+                       FIFO.
+   FIFO observation    At 75 ns, the WEST core FIFO contains 1/4 flits.
+2. HEAD routing        R7=(1,2) already has destination X=1. Move SOUTH to
+                       reach destination Y=1.
+   Saved decision      Legal outputs={SOUTH}; chosen=SOUTH; available
+                       chosen-output credits=4.
+3. Eligibility         For HEAD, the output reservation must be free and
+                       downstream credit must be available. These checks allow
+                       a request in this run.
+4. Router request      WEST input requests SOUTH output. PE packet generation
+                       and this internal router request are different
+                       operations.
+5. Arbitration         The SOUTH output arbiter selects WEST input. This
+                       demonstration has one packet, so there is no competing
+                       input request.
+6. Crossbar            The crossbar connects WEST input to SOUTH output and
+                       transfers HEAD inside the router core.
+7. HEAD commit         Pop HEAD from the input FIFO, spend one downstream
+                       credit, and reserve SOUTH for this packet. Freeing the
+                       input slot also notifies the upstream sender through the
+                       credit-return path.
+8. Output channel      The wrapper later writes HEAD into the output transport
+                       FIFO at 90 ns. This is the measured channel transfer,
+                       after the internal crossbar transfer.
+9. BODY and TAIL       BODY[1], BODY[2] and TAIL[3] use the existing
+                       reservation. Each still needs credit, an arbiter grant
+                       and crossbar transfer. No fresh HEAD route is computed
+                       for them.
+   Release             TAIL releases this router's output reservation when its
+                       core transfer commits. It need not have reached PE4 yet.
+
+FLIT          FIFO -> INPUT STAGING   OUTPUT CHANNEL WRITE
+HEAD[0]       70 ns                   90 ns
+BODY[1]       80 ns                   100 ns
+BODY[2]       90 ns                   110 ns
+TAIL[3]       100 ns                  120 ns
+Read this table        The left time is wrapper input acceptance; the right
+                       time is output-channel transmission. Internal FIFO and
+                       crossbar actions occur between them.
+
+===============================================================================
+STEP 4 - R4: NORTH INPUT -> LOCAL OUTPUT
+-------------------------------------------------------------------------------
+1. Input buffering     HEAD is read from the transport FIFO into wrapper
+                       staging at 100 ns. It then enters the router core input
+                       FIFO.
+   FIFO observation    At 105 ns, the NORTH core FIFO contains 1/4 flits.
+2. HEAD routing        R4 is the destination router. Select LOCAL to reach PE4.
+   Saved decision      Legal outputs={LOCAL}; chosen=LOCAL; available
+                       chosen-output credits=4.
+3. Eligibility         For HEAD, the output reservation must be free and
+                       downstream credit must be available. These checks allow
+                       a request in this run.
+4. Router request      NORTH input requests LOCAL output. PE packet generation
+                       and this internal router request are different
+                       operations.
+5. Arbitration         The LOCAL output arbiter selects NORTH input. This
+                       demonstration has one packet, so there is no competing
+                       input request.
+6. Crossbar            The crossbar connects NORTH input to LOCAL output and
+                       transfers HEAD inside the router core.
+7. HEAD commit         Pop HEAD from the input FIFO, spend one downstream
+                       credit, and reserve LOCAL for this packet. Freeing the
+                       input slot also notifies the upstream sender through the
+                       credit-return path.
+8. Output channel      The wrapper later writes HEAD into the output transport
+                       FIFO at 120 ns. This is the measured channel transfer,
+                       after the internal crossbar transfer.
+9. BODY and TAIL       BODY[1], BODY[2] and TAIL[3] use the existing
+                       reservation. Each still needs credit, an arbiter grant
+                       and crossbar transfer. No fresh HEAD route is computed
+                       for them.
+   Release             TAIL releases this router's output reservation when its
+                       core transfer commits. It need not have reached PE4 yet.
+
+FLIT          FIFO -> INPUT STAGING   OUTPUT CHANNEL WRITE
+HEAD[0]       100 ns                  120 ns
+BODY[1]       110 ns                  130 ns
+BODY[2]       120 ns                  140 ns
+TAIL[3]       130 ns                  150 ns
+Read this table        The left time is wrapper input acceptance; the right
+                       time is output-channel transmission. Internal FIFO and
+                       crossbar actions occur between them.
+
+===============================================================================
+STEP 5 - PE4 RECEIVES THE COMPLETE PACKET
+-------------------------------------------------------------------------------
+Destination PE         PE4 reads its incoming router channel and writes each
+                       flit into the external receive FIFO. That successful
+                       write is delivery in this testbench.
+HEAD[0]                Delivered to PE4 receive FIFO at 130 ns.
+BODY[1]                Delivered to PE4 receive FIFO at 140 ns.
+BODY[2]                Delivered to PE4 receive FIFO at 150 ns.
+TAIL[3]                Delivered to PE4 receive FIFO at 160 ns.
+
+===============================================================================
+STEP 6 - CREDIT BOOKKEEPING FINISHES AFTER DELIVERY
+-------------------------------------------------------------------------------
+Credit manager         A credit is permission to send into a downstream buffer
+                       slot. Sending spends one; downstream removal returns one
+                       through registered stages. Credits and reservations are
+                       controls, not extra places a flit visits.
+OUTPUT            FIRST 0/4 SAMPLE      RESTORED 4/4 SAMPLE
+R6 EAST           85 ns                 145 ns
+R7 SOUTH          115 ns                175 ns
+R4 LOCAL          145 ns                195 ns
+Packet latency         Measured from HEAD injection to TAIL delivery, divided
+                       by the 10 ns clock period. The later credit-recovery
+                       samples do not extend packet latency. See the measured
+                       summary below.
+
+[PASS] seq=0 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=1 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=2 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=3 complete 72-bit encoding, payload, QoS and order
+
+PER-FLIT TIMING SUMMARY (ns; successful channel operations)
+FLIT        INJECT    R6 LINK   R7 LINK   EJECT     DELIVER   
+HEAD[0]     30 ns     60 ns     90 ns     120 ns    130 ns    
+BODY[1]     40 ns     70 ns     100 ns    130 ns    140 ns    
+BODY[2]     50 ns     80 ns     110 ns    140 ns    150 ns    
+TAIL[3]     60 ns     90 ns     120 ns    150 ns    160 ns    
+Received 4/4 flits; packet latency=13 cycles.
+[PASS] Full-mesh packet path, delivery, integrity and protocol checks
+
+CONTROLLED ROUTER-ONLY CREDIT EXPERIMENT
+Separate from the full-mesh packet delivery above.
+  Background seq=0 -> EAST; available EAST credits=3
+  Background seq=1 -> EAST; available EAST credits=2
+  Background seq=2 -> EAST; available EAST credits=1
+  Background seq=3 -> EAST; available EAST credits=0
+  Background TAIL released EAST reservation. Downstream dequeues are withheld.
+  Target HEAD: R6 -> R4. EAST credits=0; SOUTH credits=4.
+  West-First: legal outputs {EAST,SOUTH} -> SOUTH transfers the HEAD.
+  This verifies a legal credit-aware alternative, not end-to-end congested delivery.
+[PASS] Controlled credit experiment
+
+PACKET WALKTHROUGH OVERALL: PASS

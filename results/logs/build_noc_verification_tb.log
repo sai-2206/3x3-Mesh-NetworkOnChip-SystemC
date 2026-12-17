@@ -1,0 +1,22 @@
+In file included from C:\Users\thali\OneDrive\Desktop\systemc-3.0.2\install\include/sysc/kernel/sc_initializer_function.h:35,
+                 from C:\Users\thali\OneDrive\Desktop\systemc-3.0.2\install\include/systemc:75,
+                 from include/processing_element.h:5,
+                 from src/noc_verification_tb.cpp:9:
+C:\Users\thali\OneDrive\Desktop\systemc-3.0.2\install\include/sysc/kernel/sc_module.h:418:28: warning: 'sc_core::sc_has_process_used' is deprecated: SC_HAS_PROCESS(user_module_name) is obsolete in IEEE 1666-2023, define SC_ALLOW_DEPRECATED_IEEE_API to suppress. [-Wdeprecated-declarations]
+  418 |     static_assert(sc_core::sc_has_process_used, "no-op to avoid stray ';'")
+      |                            ^~~~~~~~~~~~~~~~~~~
+src/noc_verification_tb.cpp:4898:5: note: in expansion of macro 'SC_HAS_PROCESS'
+ 4898 |     SC_HAS_PROCESS(MeshWaveformBench);
+      |     ^~~~~~~~~~~~~~
+C:\Users\thali\OneDrive\Desktop\systemc-3.0.2\install\include/sysc/kernel/sc_module.h:416:30: note: declared here
+  416 | static inline constexpr bool sc_has_process_used = true;
+      |                              ^~~~~~~~~~~~~~~~~~~
+C:\Users\thali\OneDrive\Desktop\systemc-3.0.2\install\include/sysc/kernel/sc_module.h:418:28: warning: 'sc_core::sc_has_process_used' is deprecated: SC_HAS_PROCESS(user_module_name) is obsolete in IEEE 1666-2023, define SC_ALLOW_DEPRECATED_IEEE_API to suppress. [-Wdeprecated-declarations]
+  418 |     static_assert(sc_core::sc_has_process_used, "no-op to avoid stray ';'")
+      |                            ^~~~~~~~~~~~~~~~~~~
+src/noc_verification_tb.cpp:6924:5: note: in expansion of macro 'SC_HAS_PROCESS'
+ 6924 |     SC_HAS_PROCESS(RouterWaveformBench);
+      |     ^~~~~~~~~~~~~~
+C:\Users\thali\OneDrive\Desktop\systemc-3.0.2\install\include/sysc/kernel/sc_module.h:416:30: note: declared here
+  416 | static inline constexpr bool sc_has_process_used = true;
+      |                              ^~~~~~~~~~~~~~~~~~~

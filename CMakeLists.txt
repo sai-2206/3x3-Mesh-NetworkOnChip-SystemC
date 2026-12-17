@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.20)
+project(NoC_Consolidated LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(SYSTEMC_ROOT "$ENV{SYSTEMC_ROOT}" CACHE PATH "SystemC installation prefix")
+find_path(SYSTEMC_INCLUDE_DIR NAMES systemc HINTS "${SYSTEMC_ROOT}/include" /usr/include /usr/local/include REQUIRED)
+find_library(SYSTEMC_LIBRARY NAMES systemc HINTS "${SYSTEMC_ROOT}/lib" "${SYSTEMC_ROOT}/lib-linux64" /usr/lib /usr/local/lib REQUIRED)
+
+# Portable QCA-WF novelty extension (builds on Windows, Linux, and macOS)
+add_executable(noc_qca_novelty_tb novelty/src/noc_qca_novelty_tb.cpp)
+target_include_directories(noc_qca_novelty_tb PRIVATE include novelty/include "${SYSTEMC_INCLUDE_DIR}")
+target_link_libraries(noc_qca_novelty_tb PRIVATE "${SYSTEMC_LIBRARY}")
+set_target_properties(noc_qca_novelty_tb PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${PROJECT_SOURCE_DIR}/bin>")
+
+# Legacy frozen v1.0 Windows testbenches (use Win32 process runner APIs)
+if(WIN32)
+  foreach(target IN ITEMS noc_verification_tb noc_manifest_tb noc_packet_walkthrough_tb)
+    add_executable(${target} src/${target}.cpp)
+    target_include_directories(${target} PRIVATE include "${SYSTEMC_INCLUDE_DIR}")
+    target_link_libraries(${target} PRIVATE "${SYSTEMC_LIBRARY}")
+    set_target_properties(${target} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${PROJECT_SOURCE_DIR}/bin>")
+  endforeach()
+else()
+  message(STATUS "Non-Windows host: building portable noc_qca_novelty_tb only (frozen v1.0 src/*.cpp runners target Win32).")
+endif()

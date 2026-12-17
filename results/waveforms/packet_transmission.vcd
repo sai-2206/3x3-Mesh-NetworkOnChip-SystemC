@@ -1,0 +1,279 @@
+$date
+     Nov 14, 2026       01:44:47
+$end
+
+$version
+ SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+$end
+
+$timescale
+     1 ps
+$end
+
+$scope module SystemC $end
+$var wire    1  aaaaa  clk       $end
+$var wire    1  aaaab  reset       $end
+$var wire   32  aaaac  cycle [31:0]  $end
+$var wire    1  aaaad  input_valid       $end
+$var wire   32  aaaae  input_flit_type [31:0]  $end
+$var wire   32  aaaaf  input_sequence [31:0]  $end
+$var wire   32  aaaag  input_packet_id [31:0]  $end
+$var wire    1  aaaah  output_valid       $end
+$var wire   32  aaaai  output_port [31:0]  $end
+$var wire   32  aaaaj  output_flit_type [31:0]  $end
+$var wire   32  aaaak  output_sequence [31:0]  $end
+$var wire   32  aaaal  output_packet_id [31:0]  $end
+$upscope $end
+$enddefinitions  $end
+
+$comment
+All initial values are dumped below at time 0 sec = 0 timescale units.
+$end
+
+$dumpvars
+1aaaaa
+1aaaab
+b0 aaaac
+0aaaad
+b0 aaaae
+b0 aaaaf
+b0 aaaag
+0aaaah
+b0 aaaai
+b0 aaaaj
+b0 aaaak
+b0 aaaal
+$end
+
+#5000
+0aaaaa
+
+#10000
+1aaaaa
+
+#15000
+0aaaaa
+
+#20000
+1aaaaa
+0aaaab
+
+#25000
+0aaaaa
+
+#30000
+1aaaaa
+b1 aaaac
+1aaaad
+b100000000 aaaag
+
+#35000
+0aaaaa
+
+#40000
+1aaaaa
+b10 aaaac
+0aaaad
+1aaaah
+b10 aaaai
+b100000000 aaaal
+
+#45000
+0aaaaa
+
+#50000
+1aaaaa
+b11 aaaac
+0aaaah
+
+#55000
+0aaaaa
+
+#60000
+1aaaaa
+b100 aaaac
+1aaaad
+b1 aaaae
+b1 aaaaf
+
+#65000
+0aaaaa
+
+#70000
+1aaaaa
+b101 aaaac
+0aaaad
+1aaaah
+b1 aaaaj
+b1 aaaak
+
+#75000
+0aaaaa
+
+#80000
+1aaaaa
+b110 aaaac
+0aaaah
+
+#85000
+0aaaaa
+
+#90000
+1aaaaa
+b111 aaaac
+1aaaad
+b10 aaaaf
+
+#95000
+0aaaaa
+
+#100000
+1aaaaa
+b1000 aaaac
+0aaaad
+1aaaah
+b10 aaaak
+
+#105000
+0aaaaa
+
+#110000
+1aaaaa
+b1001 aaaac
+0aaaah
+
+#115000
+0aaaaa
+
+#120000
+1aaaaa
+b1010 aaaac
+1aaaad
+b10 aaaae
+b11 aaaaf
+
+#125000
+0aaaaa
+
+#130000
+1aaaaa
+b1011 aaaac
+0aaaad
+1aaaah
+b10 aaaaj
+b11 aaaak
+
+#135000
+0aaaaa
+
+#140000
+1aaaaa
+b1100 aaaac
+0aaaah
+
+#145000
+0aaaaa
+
+#150000
+1aaaaa
+b1101 aaaac
+
+#155000
+0aaaaa
+
+#160000
+1aaaaa
+b1110 aaaac
+1aaaad
+b0 aaaae
+b0 aaaaf
+b1000010 aaaag
+
+#165000
+0aaaaa
+
+#170000
+1aaaaa
+b1111 aaaac
+0aaaad
+1aaaah
+b11 aaaai
+b0 aaaaj
+b0 aaaak
+b1000010 aaaal
+
+#175000
+0aaaaa
+
+#180000
+1aaaaa
+b10000 aaaac
+0aaaah
+
+#185000
+0aaaaa
+
+#190000
+1aaaaa
+b10001 aaaac
+
+#195000
+0aaaaa
+
+#200000
+1aaaaa
+b10010 aaaac
+
+#205000
+0aaaaa
+
+#210000
+1aaaaa
+b10011 aaaac
+
+#215000
+0aaaaa
+
+#220000
+1aaaaa
+b10100 aaaac
+
+#225000
+0aaaaa
+
+#230000
+1aaaaa
+b10101 aaaac
+
+#235000
+0aaaaa
+
+#240000
+1aaaaa
+b10110 aaaac
+
+#245000
+0aaaaa
+
+#250000
+1aaaaa
+b10111 aaaac
+
+#255000
+0aaaaa
+
+#260000
+1aaaaa
+b11000 aaaac
+
+#265000
+0aaaaa
+
+#270000
+1aaaaa
+b11001 aaaac
+
+#275000
+0aaaaa
+
+#280000

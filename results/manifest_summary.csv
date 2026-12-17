@@ -1,0 +1,3 @@
+case,status,exit_code,log
+fixed_manifest_xy_020,PASS,0,results/logs/fixed_manifest_xy_020.log
+fixed_manifest_west_first_020,PASS,0,results/logs/fixed_manifest_west_first_020.log

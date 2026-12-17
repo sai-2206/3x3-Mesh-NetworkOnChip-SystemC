@@ -1,0 +1,20 @@
+[size] 1400 850
+[timestart] 0
+[sst_width] 160
+[signals_width] 350
+@28
+SystemC.clk
+@28
+SystemC.reset
+@22
+SystemC.cycle[31:0]
+@22
+SystemC.east_available_credits[31:0]
+@22
+SystemC.south_available_credits[31:0]
+@22
+SystemC.east_credits_consumed[31:0]
+@28
+SystemC.east_credit_return_request
+@22
+SystemC.local_fifo_occupancy[31:0]

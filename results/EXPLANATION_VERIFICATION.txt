@@ -1,0 +1,6 @@
+PASS: explanation, timeline and compact launchers exit 0.
+PASS: both routing modes deliver 4/4 flits in 13 cycles in all three views.
+PASS: all three views have identical measured per-flit timing summaries.
+PASS: payload/order/path/protocol and controlled credit checks pass in all views.
+PASS: teaching sections fit within 79 columns.
+PASS: build verifies all 21 original include headers byte for byte.

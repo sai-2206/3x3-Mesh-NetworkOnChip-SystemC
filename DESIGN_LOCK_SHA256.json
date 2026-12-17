@@ -1,0 +1,274 @@
+[
+  {
+    "path": ".vscode/c_cpp_properties.json",
+    "sha256": "5d3121f2d200e7f3993842ffad235d50c2f0323c65655f9049d3cb9ac6c9c803"
+  },
+  {
+    "path": ".vscode/settings.json",
+    "sha256": "6ac0674db3a1e1b473212e711b2d8c56737f4914a309e2f936c471600b117b31"
+  },
+  {
+    "path": ".vscode/tasks.json",
+    "sha256": "a2dd8625328cead35d132847af66c27373991cc91b370f8e62bcc9415a5c5034"
+  },
+  {
+    "path": "build.bat",
+    "sha256": "b3095013e28cf5d00d8ac00aa670c7e2aff27e0a1dfb349b372ea8878613baaa"
+  },
+  {
+    "path": "build.ps1",
+    "sha256": "d6993451f5d4750885d25b21dc2dac0f8b2b04fbc837df6e4e78be848b8127aa"
+  },
+  {
+    "path": "DESIGN_FREEZE.md",
+    "sha256": "d69e51f386bc00f17a26a44f9d3a06a917aaf475c6842ebfe492d9524490d071"
+  },
+  {
+    "path": "generate_packet_graphs.bat",
+    "sha256": "0452b9307124cfa1bdf563fa13e923af6b0af30d07e3eb95920882b91bb607c5"
+  },
+  {
+    "path": "generate_teaching_waveforms.bat",
+    "sha256": "3f6129777c9f6eed9deeaffdbc213627cb9cc8baf002e6afd594a22cdc1752e0"
+  },
+  {
+    "path": "generate_waveforms.bat",
+    "sha256": "3c9abdb8ec899c89e81bc21caf2c914558914cf7affd93aa6b4e03163cf74114"
+  },
+  {
+    "path": "include/arbiter.h",
+    "sha256": "5d075ed5d725b36d8c2fb89cbd99b6ad83cfc72aa91abae633e53092d37a0826"
+  },
+  {
+    "path": "include/credit_manager.h",
+    "sha256": "0546d93df52ffd8653beeb9cd2a79bc5f5967e739049b62503ebfba88b1dcf16"
+  },
+  {
+    "path": "include/crossbar.h",
+    "sha256": "88aa3a1d6a92def1f6243ac567975782045351b86d74992ec30ca886f6e1367f"
+  },
+  {
+    "path": "include/flit.h",
+    "sha256": "98a3316881a41baa08e622f3173456f49b2198dc0990b0bd58cece6a8163925b"
+  },
+  {
+    "path": "include/input_fifo.h",
+    "sha256": "380e8823b083e24fcc288b6a598efb5320cf290fca3daeeddd5336f57da87b79"
+  },
+  {
+    "path": "include/output_reservation.h",
+    "sha256": "58b7ce215789f4e9982cf4a39ce8df40404edf84e7d77b4a02419016b8e1b72b"
+  },
+  {
+    "path": "include/packet_latency.h",
+    "sha256": "6680fd8f911fe639dd2b6a64969225e35a56489391022f78d8d9936f2bb16c9f"
+  },
+  {
+    "path": "include/packet_scoreboard.h",
+    "sha256": "f13ff73c9bb2c2d6dd3e8243da7d509ce4b2d2b968d89fe8b8fae4ab1b9a184f"
+  },
+  {
+    "path": "include/packet_scoreboard_manifest.h",
+    "sha256": "59ba9af13a651d619efcefd8008ab1038fb704fef028764cfa41eabca7ddc452"
+  },
+  {
+    "path": "include/processing_element.h",
+    "sha256": "23352f705eb39c4e9a5fbf2559055ebc7e1aa254dd4ac10f6203263aab4f6fc3"
+  },
+  {
+    "path": "include/router.h",
+    "sha256": "54c1e3a23761e8ad0f3e03ed62842b7b206b8f523ea09b7fcc15c9e7a31ae66c"
+  },
+  {
+    "path": "include/routing.h",
+    "sha256": "a62f44c6fcc5145eb2476ede125670fc8840c51ee9a2b38e80ceeac8f0e05901"
+  },
+  {
+    "path": "include/systemc_mesh.h",
+    "sha256": "6b490dfc37c697e9e8051920826fd575b5f11249fc690ddf370cc7e1c0d81e58"
+  },
+  {
+    "path": "include/systemc_noc.h",
+    "sha256": "1d9f812c510f9aa687fa503016ce55df2604f53c76b62b4b8cab31d4247a3fcd"
+  },
+  {
+    "path": "include/systemc_noc_traffic.h",
+    "sha256": "419a501d81de7f5ac53730754054cdcdf747a6aaee5a9be6201d5872ff20fe65"
+  },
+  {
+    "path": "include/systemc_noc_traffic_manifest.h",
+    "sha256": "65a1530ce1ff31c52bc9162df74a61049557f67036c25c2bb0195be23bfa9496"
+  },
+  {
+    "path": "include/systemc_router.h",
+    "sha256": "97c828643f6c445adf1076b80b4a9a28dc0f00c716f0d5fee86d026c352e9ecc"
+  },
+  {
+    "path": "include/systemc_traffic_generator.h",
+    "sha256": "47a3825637acdd828d54ef82fee74920aee2a06744eb5cdfaed5465527af42a0"
+  },
+  {
+    "path": "include/systemc_traffic_generator_manifest.h",
+    "sha256": "09c86b55e75f4fea78d2c6865506038ba10990cc9e3bdbd24ff399d2716232e8"
+  },
+  {
+    "path": "include/traffic_generator.h",
+    "sha256": "86a4fa92b837b86e494c78e61c19411eb6eb36368020fb0eb00df48cb25367f5"
+  },
+  {
+    "path": "include/traffic_manifest.h",
+    "sha256": "1bbef0ae54a235ba674790ef97bda427c25cef1ef6c609d36cfa432dc78675de"
+  },
+  {
+    "path": "include_sha256.json",
+    "sha256": "bc5cc15be83361fd7d12ec27875f34cea9aca437c43ffb79560ab16286ddab0e"
+  },
+  {
+    "path": "MECHANISM_WAVEFORMS.md",
+    "sha256": "e56d033d9ca7837e76bcdbcb813047920439b249c06c7ca0a7a0849d824bc5a2"
+  },
+  {
+    "path": "open_packet_graphs.bat",
+    "sha256": "60d133187587ebb50c09dfd293ec09e06571b1685334ca0500807bf7d5ad9881"
+  },
+  {
+    "path": "open_waveforms.bat",
+    "sha256": "1085645547cdb0e76a586e067a6043043579b3be9192e455c86d14a7a0524dfc"
+  },
+  {
+    "path": "packet_demo.bat",
+    "sha256": "1fedc8d1aebf4b43a4140fe837809844817052bede7ab51518e6fe4da98d85a8"
+  },
+  {
+    "path": "PACKET_WALKTHROUGH.md",
+    "sha256": "93d444a57ce83024ae6fec221396bdb5f2f646af2d00981165d08d55d036aedf"
+  },
+  {
+    "path": "README.md",
+    "sha256": "aa40f8b0d0587afdc01b4bff52adb9e797fb0ff1d437ef11fcd895e7e6449e09"
+  },
+  {
+    "path": "reference/dynamic_uniform_sweep.csv",
+    "sha256": "6e6a11ee933c5c0c289e61c6deacd4ef7fd051777ef999b1d8a6b83d59b41c7d"
+  },
+  {
+    "path": "reference/fixed_manifest_comparison.csv",
+    "sha256": "cae372cd41d12aaf9d5f3f83fc94601dbf2e8530ea3f4b523b8176efc4b93499"
+  },
+  {
+    "path": "reference/legacy_scenario_metrics.json",
+    "sha256": "67f75311dc16660c0c48f5b89c84d0c2e26cd078ea012257fce8f839915242d3"
+  },
+  {
+    "path": "reference/waveform_sha256.json",
+    "sha256": "117e8065b8fa7cc054ed9bf90ddedf86e2107460f05560e3ef64aae78fdc7c26"
+  },
+  {
+    "path": "run_all.bat",
+    "sha256": "0a3c3aa57d02e0471840be67eb7aaaa84433f8d27bd5d51e6dd9bd62b5291a95"
+  },
+  {
+    "path": "run_all.ps1",
+    "sha256": "64ced500d4175456ca383e472689d36547657996bb9ffbd7d64ba13d68a1f3b1"
+  },
+  {
+    "path": "run_analysis.bat",
+    "sha256": "f8469e27965271876cab2ca78dae23baf3c8ed43fcb058ed1e443a21e6981169"
+  },
+  {
+    "path": "run_full.bat",
+    "sha256": "30c687268322cd3ac0d999fb40853d2309862d0ea8e3d70e8087107a80698119"
+  },
+  {
+    "path": "run_quick.bat",
+    "sha256": "03bce831210c2a19d80637f5f6253c7630b80689a5758620f345b9d08c1fa339"
+  },
+  {
+    "path": "scripts/analyze_single.ps1",
+    "sha256": "897a4b3827ce2130b18c42f939c99f2e10122ce84b4e919deec94184951d646a"
+  },
+  {
+    "path": "scripts/analyze_traffic.ps1",
+    "sha256": "ec41be7bb98432ee67ab3e1a8f51d28e21dd7649529ed0d68bcc87e83c423663"
+  },
+  {
+    "path": "scripts/audit_waveforms.py",
+    "sha256": "bd430c2d0d4f27b1da23d51ed43d2cf1ab79e0987f9e42f3e4a70e24322a1065"
+  },
+  {
+    "path": "scripts/draw_packet_explanation.ps1",
+    "sha256": "0470b45ea798888ccfffc90c6ce361931240f0e65efa38acbfb93bfb25df5209"
+  },
+  {
+    "path": "scripts/generate_results.ps1",
+    "sha256": "d9e9dac10b233c3588a0f363d73340335e6705f679ac520a329dfd04f7934174"
+  },
+  {
+    "path": "scripts/generate_teaching_waveforms.ps1",
+    "sha256": "6eee527f7623dedfb661f69dd973c0a7d367181c21361104b7ead72ea559d379"
+  },
+  {
+    "path": "scripts/generate_waveforms.ps1",
+    "sha256": "bd3937145bdd22f9fc4b94aec6121117c0f8977271875c5635ca64e2143f598d"
+  },
+  {
+    "path": "scripts/open_waveforms.ps1",
+    "sha256": "bda154478b3f74e93b9f34e3d118cafe2d4c9bf9e08028e30b272c1f01392e84"
+  },
+  {
+    "path": "scripts/packet_demo.ps1",
+    "sha256": "880d88e1ca7cc9a5c7ebeacb2c312d4c4b1fab55d85a37ce147ebf9a3516d2db"
+  },
+  {
+    "path": "scripts/plot_packet.ps1",
+    "sha256": "0074e585ec497637f3e20999862d5a42aa122561d8118c7b886b2c98447873bd"
+  },
+  {
+    "path": "scripts/run_analysis.ps1",
+    "sha256": "9d7255ae337b29ee66ac2cf94987ee4ec1e8df561f5eac0640607bd717742202"
+  },
+  {
+    "path": "scripts/run_native.ps1",
+    "sha256": "5c196ec4b4bd83894c11d33a8a6cea98fa46f88474f7fce6de8d0d3000a3c059"
+  },
+  {
+    "path": "scripts/verify_design_lock.ps1",
+    "sha256": "6e7f389327d4183fd9e244257641549e75b827f3fcc7e9e8bc96764f52dbe0e2"
+  },
+  {
+    "path": "scripts/verify_headers.ps1",
+    "sha256": "80b03ab15eae1e80751b47f7f4a3fdfe335f4aac0ed7433a4ea73e4d40d9c6a6"
+  },
+  {
+    "path": "scripts/verify_refactor.ps1",
+    "sha256": "fe6953164cc3e33e173f17e65f7cc13a23b49ca08488393f7cb4eeeb827a4339"
+  },
+  {
+    "path": "scripts/verify_results.ps1",
+    "sha256": "63746e01e936aa37a6e2934e30042f9c4e2572991d697fd107007acf520c24a2"
+  },
+  {
+    "path": "scripts/verify_waveforms.ps1",
+    "sha256": "537746aadc782c72385f22e262c330e8b0ebf5d9187176a5895a349f9449cfd4"
+  },
+  {
+    "path": "src/noc_manifest_tb.cpp",
+    "sha256": "117a59ed3c6993dd1ee58b55b8f5b4de5673ac35dc71bbe25fd7bd50e2e890af"
+  },
+  {
+    "path": "src/noc_packet_walkthrough_tb.cpp",
+    "sha256": "701ecbd81f45b5053544596f97f32fe3f7bcb278e6c1dccc2ddd3ee65f33b115"
+  },
+  {
+    "path": "src/noc_verification_tb.cpp",
+    "sha256": "34eb97181baecc55f728a196e11d8909f37383ab93c5412a401e708b7758c332"
+  },
+  {
+    "path": "TEST_COVERAGE.md",
+    "sha256": "849f543c68aea0f7b4d0fe9bf867d2f35b9d2157b02811b1795b845dd0663c00"
+  },
+  {
+    "path": "verify_design_lock.bat",
+    "sha256": "333b6e05c75c382066dce1fb2b8a67c78124e85bb3e73d825c9c20a9fdf35a35"
+  }
+]

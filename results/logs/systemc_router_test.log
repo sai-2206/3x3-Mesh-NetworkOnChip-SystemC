@@ -1,0 +1,22 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_router_test
+[PASS] HEAD accepted into input transport FIFO
+[PASS] HEAD appears at EAST output
+[PASS] TAIL accepted into input transport FIFO
+[PASS] Full EAST FIFO retains its one unread HEAD
+[PASS] HEAD identity and type remain stable during downstream backpressure
+[PASS] HEAD payload and all encoded bits preserved during stall
+[PASS] HEAD dequeue notification sent upstream
+[PASS] TAIL appears after HEAD is accepted
+[PASS] TAIL has the correct packet ID
+[PASS] Output flit type is TAIL
+[PASS] TAIL encoded bits preserved
+[PASS] TAIL dequeue notification sent upstream
+[PASS] EAST output empty after TAIL acceptance
+[PASS] All EAST credits restored
+[PASS] No router protocol errors
+Total Passed: 15
+Total Failed: 0

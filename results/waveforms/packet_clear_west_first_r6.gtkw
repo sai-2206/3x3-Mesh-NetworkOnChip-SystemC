@@ -1,0 +1,32 @@
+[size] 1500 800
+[timestart] 0
+[sst_width] 120
+[signals_width] 245
+@28
+R6.clk
+@22
+R6.direction
+@22
+R6.HEAD_0_stage
+@22
+R6.BODY_1_stage
+@22
+R6.BODY_2_stage
+@22
+R6.TAIL_3_stage
+@28
+R6.HEAD_routing_i
+@28
+R6.request_output_i
+@28
+R6.arbiter_grant_i
+@28
+R6.crossbar_transfer_i
+@28
+R6.output_reserved_i
+@22
+R6.FIFO_used_s[2:0]
+@22
+R6.credits_free_s[2:0]
+@28
+R6.credit_back_s

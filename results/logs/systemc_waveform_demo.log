@@ -1,0 +1,19 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_waveform_demo
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/packet_transmission.vcd)
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/credit_flow_control.vcd)
+
+Info: (I702) default timescale unit used for tracing: 1 ps (results/waveforms/congestion_routing.vcd)
+[WAVEFORM] Starting SystemC RouterCore trace experiment.
+[PASS] Background packet exhausted EAST credits.
+[PASS] Target HEAD selected SOUTH while EAST had zero credits.
+[PASS] EAST credits returned through the registered pipeline.
+[PASS] Router waveform experiment completed.
+
+Info: /OSCI/SystemC: Simulation stopped by user.
+[PASS] VCD files written to results/waveforms/.

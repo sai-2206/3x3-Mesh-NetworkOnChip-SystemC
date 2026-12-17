@@ -1,0 +1,6 @@
+PASS: packet_demo.bat -SkipBuild exits 0 and generates six diagrams plus HTML viewer.
+PASS: four observed input-read and four reconstructed core-transfer events per router.
+PASS: every diagram output-channel time matches its measured CSV event.
+PASS: per-flit credit transitions match observed sampled credits.
+PASS: 4/4 flits, 13-cycle latency in both modes.
+PASS: XY R6 and West-First R4 visually reviewed for alignment and clipping.

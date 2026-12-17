@@ -1,0 +1,28 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: systemc_two_router_smoke
+
+====================================
+ TWO-ROUTER SYSTEMC TEST
+====================================
+
+[INFO] R0 and R1 initialized.
+
+Injecting packet into R0 LOCAL input...
+[PASS] Four flits injected into R0.
+
+Checking R1 LOCAL output...
+[PASS] All four flits received at R1 LOCAL.
+[PASS] Packet contents preserved.
+
+Checking R0 EAST credits...
+Available credits: 4/4
+[PASS] All four EAST credits returned.
+[PASS] R0 protocol errors: 0
+[PASS] R1 protocol errors: 0
+
+====================================
+ TWO-ROUTER SYSTEMC TEST: PASS
+====================================

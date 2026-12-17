@@ -1,0 +1,44 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+CASE: arbiter_test
+
+====================================
+  ROUND-ROBIN ARBITER TESTS
+====================================
+
+[PASS] Initial priority is input 0
+[PASS] No grant when there are no requests
+[PASS] Priority unchanged when no request exists
+[PASS] Single request from input 2 is granted
+[PASS] Selection alone does not advance priority
+[PASS] Successful grant can be committed
+[PASS] Priority advances to input 3 after input 2 wins
+[PASS] Input 0 wins when initial priority is 0
+[PASS] Input 2 wins after input 0
+[PASS] Input 4 wins after input 2
+[PASS] Priority wraps around to input 0
+[PASS] Input 1 selected
+[PASS] Pointer unchanged before transfer
+[PASS] Pointer remains unchanged after unsuccessful transfer
+[PASS] Same input retains priority when transfer fails
+[PASS] Round-robin grant follows expected input order
+[PASS] Round-robin grant follows expected input order
+[PASS] Round-robin grant follows expected input order
+[PASS] Round-robin grant follows expected input order
+[PASS] Input 4 selected before wraparound
+[PASS] Input 0 selected after wraparound
+[PASS] Out-of-range grant rejected
+[PASS] Invalid grant does not change priority
+[PASS] Arbiter A priority advances
+[PASS] Arbiter B priority remains independent
+
+====================================
+          TEST SUMMARY
+====================================
+Passed : 25
+Failed : 0
+Total  : 25
+
+ALL ARBITER TESTS PASSED!

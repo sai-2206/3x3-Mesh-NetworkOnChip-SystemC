@@ -1,0 +1,5 @@
+{
+  "files.associations": { "*.h": "cpp" },
+  "files.exclude": { "**/*.o": true },
+  "search.exclude": { "bin/**": true, "results/logs/**": true }
+}

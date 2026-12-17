@@ -1,0 +1,6 @@
+﻿PASS: 150 study simulations completed successfully.
+PASS: all 75 XY/West-First pairs match manifest hash, packet count, flit count and generation duration.
+PASS: all six routing/traffic combinations cover five probabilities and five seeds.
+PASS: 30 aggregate groups and 15 paired routing comparisons computed from actual runs.
+PASS: nine additional study PNG graphs generated.
+Mean and sample standard deviation are across per-seed results; no significance or universal-optimum claim.

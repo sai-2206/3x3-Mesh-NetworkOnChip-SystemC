@@ -1,0 +1,306 @@
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+        SystemC 3.0.2-Accellera --- Oct 30 2026 22:06:43
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED
+
+============================================================
+XY R6 -> R4 PACKET WALKTHROUGH
+============================================================
+R6=(0,2), R4=(1,1); displacement dx=+1, dy=-1.
+Packet 66: HEAD[0], BODY[1], BODY[2], TAIL[3].
+Clock 10 ns. No background traffic in this full-mesh experiment.
+XY: finish horizontal displacement before vertical displacement.
+LINK events below are successful FIFO-channel transfers.
+Data path: PE -> transport FIFO -> staging -> core FIFO -> output.
+SAMPLE observations are taken after clock activity.
+They are not new pipeline stages or clock edges.
+
+HEAD establishes the reservation; BODY follows it; TAIL releases it.
+Detailed chronological view: all flits, buffers, routes and credits.
+PE -> FIFO writes the transport FIFO; FIFO -> STAGING reads it.
+CORE FIFO and CREDIT rows are sampled internal state, not transfers.
+
+TIME         FLIT        STAGE / STATE    DETAILS
+[t=30 ns]    HEAD[0]     PE -> FIFO       PE6 -> R6 LOCAL transport FIFO
+[t=35 ns]    --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=35 ns]    --          CREDIT sample    R6 EAST available=4/4
+[t=35 ns]    --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=35 ns]    --          CREDIT sample    R7 SOUTH available=4/4
+[t=35 ns]    --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=35 ns]    --          CREDIT sample    R4 LOCAL available=4/4
+[t=40 ns]    HEAD[0]     FIFO -> STAGING  R6 LOCAL FIFO -> staging
+[t=40 ns]    BODY[1]     PE -> FIFO       PE6 -> R6 LOCAL transport FIFO
+[t=45 ns]    --          CORE FIFO sample R6 LOCAL occupancy=1/4
+[t=45 ns]    --          CREDIT sample    R6 EAST available=4/4
+[t=50 ns]    BODY[1]     FIFO -> STAGING  R6 LOCAL FIFO -> staging
+[t=50 ns]    BODY[2]     PE -> FIFO       PE6 -> R6 LOCAL transport FIFO
+[t=55 ns]    HEAD[0]     ROUTE (sample)   R6 LOCAL -> EAST
+                                          legal={EAST}; core_cycle=2
+                                          credits={EAST:4}
+[t=55 ns]    --          CORE FIFO sample R6 LOCAL occupancy=1/4
+[t=55 ns]    --          CREDIT sample    R6 EAST available=3/4
+[t=60 ns]    HEAD[0]     LINK TRANSFER    R6 EAST -> R7 WEST
+[t=60 ns]    BODY[2]     FIFO -> STAGING  R6 LOCAL FIFO -> staging
+[t=60 ns]    TAIL[3]     PE -> FIFO       PE6 -> R6 LOCAL transport FIFO
+[t=65 ns]    --          CORE FIFO sample R6 LOCAL occupancy=1/4
+[t=65 ns]    --          CREDIT sample    R6 EAST available=2/4
+[t=70 ns]    BODY[1]     LINK TRANSFER    R6 EAST -> R7 WEST
+[t=70 ns]    TAIL[3]     FIFO -> STAGING  R6 LOCAL FIFO -> staging
+[t=70 ns]    HEAD[0]     FIFO -> STAGING  R7 WEST FIFO -> staging
+[t=75 ns]    --          CORE FIFO sample R6 LOCAL occupancy=1/4
+[t=75 ns]    --          CREDIT sample    R6 EAST available=1/4
+[t=75 ns]    --          CORE FIFO sample R7 WEST occupancy=1/4
+[t=75 ns]    --          CREDIT sample    R7 SOUTH available=4/4
+[t=80 ns]    BODY[2]     LINK TRANSFER    R6 EAST -> R7 WEST
+[t=80 ns]    BODY[1]     FIFO -> STAGING  R7 WEST FIFO -> staging
+[t=85 ns]    --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=85 ns]    --          CREDIT sample    R6 EAST available=0/4
+[t=85 ns]    HEAD[0]     ROUTE (sample)   R7 WEST -> SOUTH
+                                          legal={SOUTH}; core_cycle=5
+                                          credits={SOUTH:4}
+[t=85 ns]    --          CORE FIFO sample R7 WEST occupancy=1/4
+[t=85 ns]    --          CREDIT sample    R7 SOUTH available=3/4
+[t=90 ns]    TAIL[3]     LINK TRANSFER    R6 EAST -> R7 WEST
+[t=90 ns]    HEAD[0]     LINK TRANSFER    R7 SOUTH -> R4 NORTH
+[t=90 ns]    BODY[2]     FIFO -> STAGING  R7 WEST FIFO -> staging
+[t=95 ns]    --          CORE FIFO sample R7 WEST occupancy=1/4
+[t=95 ns]    --          CREDIT sample    R7 SOUTH available=2/4
+[t=100 ns]   HEAD[0]     FIFO -> STAGING  R4 NORTH FIFO -> staging
+[t=100 ns]   BODY[1]     LINK TRANSFER    R7 SOUTH -> R4 NORTH
+[t=100 ns]   TAIL[3]     FIFO -> STAGING  R7 WEST FIFO -> staging
+[t=105 ns]   --          CORE FIFO sample R7 WEST occupancy=1/4
+[t=105 ns]   --          CREDIT sample    R7 SOUTH available=1/4
+[t=105 ns]   --          CORE FIFO sample R4 NORTH occupancy=1/4
+[t=105 ns]   --          CREDIT sample    R4 LOCAL available=4/4
+[t=110 ns]   BODY[1]     FIFO -> STAGING  R4 NORTH FIFO -> staging
+[t=110 ns]   BODY[2]     LINK TRANSFER    R7 SOUTH -> R4 NORTH
+[t=115 ns]   --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=115 ns]   --          CREDIT sample    R6 EAST available=1/4
+[t=115 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=115 ns]   --          CREDIT sample    R7 SOUTH available=0/4
+[t=115 ns]   HEAD[0]     ROUTE (sample)   R4 NORTH -> LOCAL
+                                          legal={LOCAL}; core_cycle=8
+                                          credits={LOCAL:4}
+[t=115 ns]   --          CORE FIFO sample R4 NORTH occupancy=1/4
+[t=115 ns]   --          CREDIT sample    R4 LOCAL available=3/4
+[t=120 ns]   HEAD[0]     ROUTER -> PE     R4 LOCAL -> PE4
+[t=120 ns]   BODY[2]     FIFO -> STAGING  R4 NORTH FIFO -> staging
+[t=120 ns]   TAIL[3]     LINK TRANSFER    R7 SOUTH -> R4 NORTH
+[t=125 ns]   --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=125 ns]   --          CREDIT sample    R6 EAST available=2/4
+[t=125 ns]   --          CORE FIFO sample R4 NORTH occupancy=1/4
+[t=125 ns]   --          CREDIT sample    R4 LOCAL available=2/4
+[t=130 ns]   BODY[1]     ROUTER -> PE     R4 LOCAL -> PE4
+[t=130 ns]   TAIL[3]     FIFO -> STAGING  R4 NORTH FIFO -> staging
+[t=130 ns]   HEAD[0]     PE -> RX FIFO    PE4 -> receive FIFO
+[t=135 ns]   --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=135 ns]   --          CREDIT sample    R6 EAST available=3/4
+[t=135 ns]   --          CORE FIFO sample R4 NORTH occupancy=1/4
+[t=135 ns]   --          CREDIT sample    R4 LOCAL available=1/4
+[t=140 ns]   BODY[2]     ROUTER -> PE     R4 LOCAL -> PE4
+[t=140 ns]   BODY[1]     PE -> RX FIFO    PE4 -> receive FIFO
+[t=145 ns]   --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=145 ns]   --          CREDIT sample    R6 EAST available=4/4
+[t=145 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=145 ns]   --          CREDIT sample    R7 SOUTH available=1/4
+[t=145 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=145 ns]   --          CREDIT sample    R4 LOCAL available=0/4
+[t=150 ns]   TAIL[3]     ROUTER -> PE     R4 LOCAL -> PE4
+[t=150 ns]   BODY[2]     PE -> RX FIFO    PE4 -> receive FIFO
+[t=155 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=155 ns]   --          CREDIT sample    R7 SOUTH available=2/4
+[t=160 ns]   TAIL[3]     PE -> RX FIFO    PE4 -> receive FIFO
+[t=165 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=165 ns]   --          CREDIT sample    R7 SOUTH available=3/4
+[t=165 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=165 ns]   --          CREDIT sample    R4 LOCAL available=1/4
+[t=175 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=175 ns]   --          CREDIT sample    R7 SOUTH available=4/4
+[t=175 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=175 ns]   --          CREDIT sample    R4 LOCAL available=2/4
+[t=185 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=185 ns]   --          CREDIT sample    R4 LOCAL available=3/4
+[t=195 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=195 ns]   --          CREDIT sample    R4 LOCAL available=4/4
+[PASS] seq=0 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=1 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=2 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=3 complete 72-bit encoding, payload, QoS and order
+
+PER-FLIT TIMING SUMMARY (ns; successful channel operations)
+FLIT        INJECT    R6 LINK   R7 LINK   EJECT     DELIVER   
+HEAD[0]     30 ns     60 ns     90 ns     120 ns    130 ns    
+BODY[1]     40 ns     70 ns     100 ns    130 ns    140 ns    
+BODY[2]     50 ns     80 ns     110 ns    140 ns    150 ns    
+TAIL[3]     60 ns     90 ns     120 ns    150 ns    160 ns    
+Received 4/4 flits; packet latency=13 cycles.
+[PASS] Full-mesh packet path, delivery, integrity and protocol checks
+
+CONTROLLED ROUTER-ONLY CREDIT EXPERIMENT
+Separate from the full-mesh packet delivery above.
+  Background seq=0 -> EAST; available EAST credits=3
+  Background seq=1 -> EAST; available EAST credits=2
+  Background seq=2 -> EAST; available EAST credits=1
+  Background seq=3 -> EAST; available EAST credits=0
+  Background TAIL released EAST reservation. Downstream dequeues are withheld.
+  Target HEAD: R6 -> R4. EAST credits=0; SOUTH credits=4.
+  XY: EAST is the only legal output -> WAIT. HEAD remains queued; no credit.
+[PASS] Controlled credit experiment
+
+============================================================
+WEST-FIRST R6 -> R4 PACKET WALKTHROUGH
+============================================================
+R6=(0,2), R4=(1,1); displacement dx=+1, dy=-1.
+Packet 66: HEAD[0], BODY[1], BODY[2], TAIL[3].
+Clock 10 ns. No background traffic in this full-mesh experiment.
+West-First: obey legal turns, then use the highest-credit eligible output.
+At R6, EAST and SOUTH are legal; equal credits use EAST tie priority.
+LINK events below are successful FIFO-channel transfers.
+Data path: PE -> transport FIFO -> staging -> core FIFO -> output.
+SAMPLE observations are taken after clock activity.
+They are not new pipeline stages or clock edges.
+
+HEAD establishes the reservation; BODY follows it; TAIL releases it.
+Detailed chronological view: all flits, buffers, routes and credits.
+PE -> FIFO writes the transport FIFO; FIFO -> STAGING reads it.
+CORE FIFO and CREDIT rows are sampled internal state, not transfers.
+
+TIME         FLIT        STAGE / STATE    DETAILS
+[t=30 ns]    HEAD[0]     PE -> FIFO       PE6 -> R6 LOCAL transport FIFO
+[t=35 ns]    --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=35 ns]    --          CREDIT sample    R6 EAST available=4/4
+[t=35 ns]    --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=35 ns]    --          CREDIT sample    R7 SOUTH available=4/4
+[t=35 ns]    --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=35 ns]    --          CREDIT sample    R4 LOCAL available=4/4
+[t=40 ns]    HEAD[0]     FIFO -> STAGING  R6 LOCAL FIFO -> staging
+[t=40 ns]    BODY[1]     PE -> FIFO       PE6 -> R6 LOCAL transport FIFO
+[t=45 ns]    --          CORE FIFO sample R6 LOCAL occupancy=1/4
+[t=45 ns]    --          CREDIT sample    R6 EAST available=4/4
+[t=50 ns]    BODY[1]     FIFO -> STAGING  R6 LOCAL FIFO -> staging
+[t=50 ns]    BODY[2]     PE -> FIFO       PE6 -> R6 LOCAL transport FIFO
+[t=55 ns]    HEAD[0]     ROUTE (sample)   R6 LOCAL -> EAST
+                                          legal={EAST,SOUTH}; core_cycle=2
+                                          credits={EAST:4,SOUTH:4}
+[t=55 ns]    --          CORE FIFO sample R6 LOCAL occupancy=1/4
+[t=55 ns]    --          CREDIT sample    R6 EAST available=3/4
+[t=60 ns]    HEAD[0]     LINK TRANSFER    R6 EAST -> R7 WEST
+[t=60 ns]    BODY[2]     FIFO -> STAGING  R6 LOCAL FIFO -> staging
+[t=60 ns]    TAIL[3]     PE -> FIFO       PE6 -> R6 LOCAL transport FIFO
+[t=65 ns]    --          CORE FIFO sample R6 LOCAL occupancy=1/4
+[t=65 ns]    --          CREDIT sample    R6 EAST available=2/4
+[t=70 ns]    BODY[1]     LINK TRANSFER    R6 EAST -> R7 WEST
+[t=70 ns]    TAIL[3]     FIFO -> STAGING  R6 LOCAL FIFO -> staging
+[t=70 ns]    HEAD[0]     FIFO -> STAGING  R7 WEST FIFO -> staging
+[t=75 ns]    --          CORE FIFO sample R6 LOCAL occupancy=1/4
+[t=75 ns]    --          CREDIT sample    R6 EAST available=1/4
+[t=75 ns]    --          CORE FIFO sample R7 WEST occupancy=1/4
+[t=75 ns]    --          CREDIT sample    R7 SOUTH available=4/4
+[t=80 ns]    BODY[2]     LINK TRANSFER    R6 EAST -> R7 WEST
+[t=80 ns]    BODY[1]     FIFO -> STAGING  R7 WEST FIFO -> staging
+[t=85 ns]    --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=85 ns]    --          CREDIT sample    R6 EAST available=0/4
+[t=85 ns]    HEAD[0]     ROUTE (sample)   R7 WEST -> SOUTH
+                                          legal={SOUTH}; core_cycle=5
+                                          credits={SOUTH:4}
+[t=85 ns]    --          CORE FIFO sample R7 WEST occupancy=1/4
+[t=85 ns]    --          CREDIT sample    R7 SOUTH available=3/4
+[t=90 ns]    TAIL[3]     LINK TRANSFER    R6 EAST -> R7 WEST
+[t=90 ns]    HEAD[0]     LINK TRANSFER    R7 SOUTH -> R4 NORTH
+[t=90 ns]    BODY[2]     FIFO -> STAGING  R7 WEST FIFO -> staging
+[t=95 ns]    --          CORE FIFO sample R7 WEST occupancy=1/4
+[t=95 ns]    --          CREDIT sample    R7 SOUTH available=2/4
+[t=100 ns]   HEAD[0]     FIFO -> STAGING  R4 NORTH FIFO -> staging
+[t=100 ns]   BODY[1]     LINK TRANSFER    R7 SOUTH -> R4 NORTH
+[t=100 ns]   TAIL[3]     FIFO -> STAGING  R7 WEST FIFO -> staging
+[t=105 ns]   --          CORE FIFO sample R7 WEST occupancy=1/4
+[t=105 ns]   --          CREDIT sample    R7 SOUTH available=1/4
+[t=105 ns]   --          CORE FIFO sample R4 NORTH occupancy=1/4
+[t=105 ns]   --          CREDIT sample    R4 LOCAL available=4/4
+[t=110 ns]   BODY[1]     FIFO -> STAGING  R4 NORTH FIFO -> staging
+[t=110 ns]   BODY[2]     LINK TRANSFER    R7 SOUTH -> R4 NORTH
+[t=115 ns]   --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=115 ns]   --          CREDIT sample    R6 EAST available=1/4
+[t=115 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=115 ns]   --          CREDIT sample    R7 SOUTH available=0/4
+[t=115 ns]   HEAD[0]     ROUTE (sample)   R4 NORTH -> LOCAL
+                                          legal={LOCAL}; core_cycle=8
+                                          credits={LOCAL:4}
+[t=115 ns]   --          CORE FIFO sample R4 NORTH occupancy=1/4
+[t=115 ns]   --          CREDIT sample    R4 LOCAL available=3/4
+[t=120 ns]   HEAD[0]     ROUTER -> PE     R4 LOCAL -> PE4
+[t=120 ns]   BODY[2]     FIFO -> STAGING  R4 NORTH FIFO -> staging
+[t=120 ns]   TAIL[3]     LINK TRANSFER    R7 SOUTH -> R4 NORTH
+[t=125 ns]   --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=125 ns]   --          CREDIT sample    R6 EAST available=2/4
+[t=125 ns]   --          CORE FIFO sample R4 NORTH occupancy=1/4
+[t=125 ns]   --          CREDIT sample    R4 LOCAL available=2/4
+[t=130 ns]   BODY[1]     ROUTER -> PE     R4 LOCAL -> PE4
+[t=130 ns]   TAIL[3]     FIFO -> STAGING  R4 NORTH FIFO -> staging
+[t=130 ns]   HEAD[0]     PE -> RX FIFO    PE4 -> receive FIFO
+[t=135 ns]   --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=135 ns]   --          CREDIT sample    R6 EAST available=3/4
+[t=135 ns]   --          CORE FIFO sample R4 NORTH occupancy=1/4
+[t=135 ns]   --          CREDIT sample    R4 LOCAL available=1/4
+[t=140 ns]   BODY[2]     ROUTER -> PE     R4 LOCAL -> PE4
+[t=140 ns]   BODY[1]     PE -> RX FIFO    PE4 -> receive FIFO
+[t=145 ns]   --          CORE FIFO sample R6 LOCAL occupancy=0/4
+[t=145 ns]   --          CREDIT sample    R6 EAST available=4/4
+[t=145 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=145 ns]   --          CREDIT sample    R7 SOUTH available=1/4
+[t=145 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=145 ns]   --          CREDIT sample    R4 LOCAL available=0/4
+[t=150 ns]   TAIL[3]     ROUTER -> PE     R4 LOCAL -> PE4
+[t=150 ns]   BODY[2]     PE -> RX FIFO    PE4 -> receive FIFO
+[t=155 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=155 ns]   --          CREDIT sample    R7 SOUTH available=2/4
+[t=160 ns]   TAIL[3]     PE -> RX FIFO    PE4 -> receive FIFO
+[t=165 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=165 ns]   --          CREDIT sample    R7 SOUTH available=3/4
+[t=165 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=165 ns]   --          CREDIT sample    R4 LOCAL available=1/4
+[t=175 ns]   --          CORE FIFO sample R7 WEST occupancy=0/4
+[t=175 ns]   --          CREDIT sample    R7 SOUTH available=4/4
+[t=175 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=175 ns]   --          CREDIT sample    R4 LOCAL available=2/4
+[t=185 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=185 ns]   --          CREDIT sample    R4 LOCAL available=3/4
+[t=195 ns]   --          CORE FIFO sample R4 NORTH occupancy=0/4
+[t=195 ns]   --          CREDIT sample    R4 LOCAL available=4/4
+[PASS] seq=0 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=1 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=2 complete 72-bit encoding, payload, QoS and order
+[PASS] seq=3 complete 72-bit encoding, payload, QoS and order
+
+PER-FLIT TIMING SUMMARY (ns; successful channel operations)
+FLIT        INJECT    R6 LINK   R7 LINK   EJECT     DELIVER   
+HEAD[0]     30 ns     60 ns     90 ns     120 ns    130 ns    
+BODY[1]     40 ns     70 ns     100 ns    130 ns    140 ns    
+BODY[2]     50 ns     80 ns     110 ns    140 ns    150 ns    
+TAIL[3]     60 ns     90 ns     120 ns    150 ns    160 ns    
+Received 4/4 flits; packet latency=13 cycles.
+[PASS] Full-mesh packet path, delivery, integrity and protocol checks
+
+CONTROLLED ROUTER-ONLY CREDIT EXPERIMENT
+Separate from the full-mesh packet delivery above.
+  Background seq=0 -> EAST; available EAST credits=3
+  Background seq=1 -> EAST; available EAST credits=2
+  Background seq=2 -> EAST; available EAST credits=1
+  Background seq=3 -> EAST; available EAST credits=0
+  Background TAIL released EAST reservation. Downstream dequeues are withheld.
+  Target HEAD: R6 -> R4. EAST credits=0; SOUTH credits=4.
+  West-First: legal outputs {EAST,SOUTH} -> SOUTH transfers the HEAD.
+  This verifies a legal credit-aware alternative, not end-to-end congested delivery.
+[PASS] Controlled credit experiment
+
+PACKET WALKTHROUGH OVERALL: PASS
+
+Walkthrough log: C:\Users\thali\OneDrive\Desktop\Soc_proj\Codex\NoC_Consolidated\results\logs\packet_walkthrough_both_timeline.log
