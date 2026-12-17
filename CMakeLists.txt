@@ -6,12 +6,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(SYSTEMC_ROOT "$ENV{SYSTEMC_ROOT}" CACHE PATH "SystemC installation prefix")
 find_path(SYSTEMC_INCLUDE_DIR NAMES systemc HINTS "${SYSTEMC_ROOT}/include" /usr/include /usr/local/include REQUIRED)
-find_library(SYSTEMC_LIBRARY NAMES systemc HINTS "${SYSTEMC_ROOT}/lib" "${SYSTEMC_ROOT}/lib-linux64" /usr/lib /usr/local/lib REQUIRED)
+find_library(SYSTEMC_LIBRARY NAMES systemc HINTS "${SYSTEMC_ROOT}/lib" "${SYSTEMC_ROOT}/lib64" "${SYSTEMC_ROOT}/lib/x86_64-linux-gnu" "${SYSTEMC_ROOT}/lib-linux64" /usr/lib /usr/local/lib REQUIRED)
+find_package(Threads REQUIRED)
 
 # Portable QCA-WF novelty extension (builds on Windows, Linux, and macOS)
 add_executable(noc_qca_novelty_tb novelty/src/noc_qca_novelty_tb.cpp)
 target_include_directories(noc_qca_novelty_tb PRIVATE include novelty/include "${SYSTEMC_INCLUDE_DIR}")
-target_link_libraries(noc_qca_novelty_tb PRIVATE "${SYSTEMC_LIBRARY}")
+target_link_libraries(noc_qca_novelty_tb PRIVATE "${SYSTEMC_LIBRARY}" Threads::Threads)
 set_target_properties(noc_qca_novelty_tb PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${PROJECT_SOURCE_DIR}/bin>")
 
 # Legacy frozen v1.0 Windows testbenches (use Win32 process runner APIs)

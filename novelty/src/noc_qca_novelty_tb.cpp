@@ -136,13 +136,13 @@ struct MeshBenchHarness {
     std::string label;
     noc::PacketLatencyMonitor latency_mon;
     std::unique_ptr<MeshType> mesh;
-    sc_core::sc_vector<noc::ProcessingElement> pes{"pes"};
-    sc_core::sc_vector<sc_core::sc_fifo<Flit>> tx_fifos{"tx_fifos", 9};
-    sc_core::sc_vector<sc_core::sc_fifo<Flit>> rx_fifos{"rx_fifos", 9};
-    sc_core::sc_vector<sc_core::sc_fifo<Flit>> pe_to_r{"pe_to_r", 9};
-    sc_core::sc_vector<sc_core::sc_fifo<Flit>> r_to_pe{"r_to_pe", 9};
-    sc_core::sc_vector<sc_core::sc_fifo<unsigned>> pe_cred_ret{"pe_cred_ret", 9};
-    sc_core::sc_vector<sc_core::sc_fifo<unsigned>> r_cred_out{"r_cred_out", 9};
+    sc_core::sc_vector<noc::ProcessingElement> pes;
+    sc_core::sc_vector<sc_core::sc_fifo<Flit>> tx_fifos;
+    sc_core::sc_vector<sc_core::sc_fifo<Flit>> rx_fifos;
+    sc_core::sc_vector<sc_core::sc_fifo<Flit>> pe_to_r;
+    sc_core::sc_vector<sc_core::sc_fifo<Flit>> r_to_pe;
+    sc_core::sc_vector<sc_core::sc_fifo<unsigned>> pe_cred_ret;
+    sc_core::sc_vector<sc_core::sc_fifo<unsigned>> r_cred_out;
 
     std::array<std::vector<MixedPacketSpec>, 9> by_pe{};
     std::array<std::size_t, 9> pe_idx{};
@@ -157,6 +157,13 @@ struct MeshBenchHarness {
         const std::vector<MixedPacketSpec>& workload,
         noc::RoutingMode legacy_mode = noc::RoutingMode::XY)
         : label(lbl),
+          pes((std::string(inst_name) + "_pes").c_str()),
+          tx_fifos((std::string(inst_name) + "_tx_fifos").c_str(), 9),
+          rx_fifos((std::string(inst_name) + "_rx_fifos").c_str(), 9),
+          pe_to_r((std::string(inst_name) + "_pe_to_r").c_str(), 9),
+          r_to_pe((std::string(inst_name) + "_r_to_pe").c_str(), 9),
+          pe_cred_ret((std::string(inst_name) + "_pe_cred_ret").c_str(), 9),
+          r_cred_out((std::string(inst_name) + "_r_cred_out").c_str(), 9),
           expected_flits(workload.size() * 4) {
         if constexpr (std::is_same_v<MeshType, SystemCQCAMesh>) {
             (void)legacy_mode;

@@ -35,23 +35,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install build tools and SystemC
+      - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake g++ libsystemc-dev || true
-      - name: Configure and build portable QCA-WF SystemC testbench (if SystemC available)
+          sudo apt-get install -y cmake g++
+      - name: Cache SystemC 3.0.2 (C++20)
+        id: cache-systemc
+        uses: actions/cache@v4
+        with:
+          path: /tmp/systemc
+          key: ${{ runner.os }}-systemc-3.0.2-cxx20-static
+      - name: Build SystemC 3.0.2 from source (cache miss)
+        if: steps.cache-systemc.outputs.cache-hit != 'true'
         run: |
-          if [ -f /usr/include/systemc ] || [ -f /usr/include/systemc.h ]; then
-            cmake -B build -DCMAKE_BUILD_TYPE=Release
-            cmake --build build --target noc_qca_novelty_tb
-            ./bin/noc_qca_novelty_tb --verify
-          else
-            echo "libsystemc-dev not packaged in runner apt; building from source..."
-            curl -sL https://github.com/accellera-official/systemc/archive/refs/tags/3.0.0.tar.gz | tar xz
-            cmake -S systemc-3.0.0 -B systemc-build -DCMAKE_CXX_STANDARD=20 -DCMAKE_INSTALL_PREFIX=/tmp/systemc
-            cmake --build systemc-build -j"$(nproc)"
-            cmake --install systemc-build
-            SYSTEMC_ROOT=/tmp/systemc cmake -B build -DCMAKE_BUILD_TYPE=Release
-            cmake --build build --target noc_qca_novelty_tb
-            LD_LIBRARY_PATH=/tmp/systemc/lib ./bin/noc_qca_novelty_tb --verify
-          fi
+          curl -sL https://github.com/accellera-official/systemc/archive/refs/tags/3.0.2.tar.gz | tar xz -C /tmp
+          cmake -S /tmp/systemc-3.0.2 -B /tmp/systemc-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=20 -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=/tmp/systemc
+          cmake --build /tmp/systemc-build -j"$(nproc)"
+          cmake --install /tmp/systemc-build
+      - name: Configure, build, and run portable QCA-WF SystemC testbench
+        run: |
+          SYSTEMC_ROOT=/tmp/systemc cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target noc_qca_novelty_tb
+          ./bin/noc_qca_novelty_tb --verify

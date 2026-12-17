@@ -1,0 +1,10 @@
+# Preserve exact byte-for-byte line endings for frozen v1.0 baseline files
+include/** -text
+src/** -text
+scripts/** -text
+reference/** -text
+.vscode/** -text
+*.bat -text
+*.ps1 -text
+*.md -text
+*.json -text
